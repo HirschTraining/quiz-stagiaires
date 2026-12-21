@@ -117,6 +117,8 @@ p.sm{font-size:13px;margin:6px 0 0}
 .hastip{cursor:default}.hastip .tip{display:none;position:absolute;left:50%;bottom:calc(100% + 10px);transform:translateX(-50%);background:#fff;color:#1b1446;font-size:15px;font-weight:700;line-height:1.4;padding:10px 14px;border-radius:12px;min-width:140px;max-width:320px;text-align:center;z-index:5;box-shadow:0 8px 24px #0006;white-space:normal}
 .hastip .tip::after{content:"";position:absolute;top:100%;left:50%;margin-left:-8px;border:8px solid transparent;border-top-color:#fff}
 .hastip:hover .tip,.hastip:focus .tip{display:block}.ans.dim.hastip:hover{opacity:.7}
+.warn{background:#ff5a4e;color:#fff;font-weight:800;padding:12px 16px;border-radius:14px}
+.waitp{background:light-dark(#eafaf4,#173f3a);padding:10px 14px;border-radius:14px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.waitp .chip{background:light-dark(#fff,#2a2360);border-radius:99px;font-weight:700}
 .note{font-size:13px;color:#c8c2f0;margin-top:14px}
 .hidden{display:none!important}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -566,12 +568,13 @@ function checkQuiz(qz){
   return errs;
 }
 
+function libPlayersHTML(){ const pl=hostPlayers(); return pl.length ? `<b>${pl.length} stagiaire${pl.length>1?"s":""} déjà dans la salle ${SALLE}</b> : ${pl.map(chip).join(" ")} · clique sur « Lancer » pour ouvrir la partie.` : `Salle ${SALLE} : aucun stagiaire connecté pour l'instant.`; }
 async function renderLib(){
   const list = await LIB.load();
   if (H.view === "editor") return renderEditor();
   app.innerHTML = `<section class="card lib"><div class="qhead"><h2 style="font-size:clamp(28px,4vw,40px)">Mes quiz</h2><button id="lnew">Nouveau quiz</button></div>
     <p class="muted">Enregistrés uniquement sur cet ordinateur, dans ce navigateur. Choisis le quiz à lancer.</p>
-    <p class="err" id="libmsg" hidden></p>
+    <p class="err" id="libmsg" hidden></p>${H.busy?`<p class="warn">La salle ${SALLE} est déjà ouverte dans un autre onglet ou sur un autre ordinateur : les stagiaires y sont connectés, pas ici. Ferme l'autre page animateur (elle sera reprise ici automatiquement) ou choisis une autre salle.</p>`:""}<p class="waitp" id="libplayers">${libPlayersHTML()}</p>
     <div class="qlist">${list.map(q=>`<div class="qitem ${q.id===H.quizId?"cur":""}"><div><b>${esc(q.titre)}</b><span class="muted">${q.questions.length} question${q.questions.length>1?"s":""} · modifié le ${new Date(q.maj).toLocaleDateString("fr-FR")}</span></div>
       <div class="row"><button data-act="play" data-id="${q.id}">Lancer</button><button class="alt" data-act="edit" data-id="${q.id}">Modifier</button><button class="alt" data-act="dup" data-id="${q.id}">Dupliquer</button><button class="alt danger" data-act="del" data-id="${q.id}">Supprimer</button></div></div>`).join("")}</div>
     <div class="row" style="margin-top:18px"><button class="alt" id="lexp">Sauvegarder tous les quiz dans un fichier</button><label class="alt btnlike" for="limp">Restaurer depuis un fichier</label><input type="file" id="limp" accept=".json,application/json" hidden></div></section>`;
@@ -637,7 +640,7 @@ function renderHost() {
   const nb = S.players.length;
   let body = "";
   if (S.phase==="lobby") {
-    body = heroHTML(`<div class="card"><h3 style="font-size:24px">Tu es l'animateur</h3><div class="row" style="margin-bottom:12px"><label for="salle" style="margin:0">Salle</label><select id="salle">${[1,2,3,4,5].map(n=>`<option value="${n}" ${n===SALLE?"selected":""}>Salle ${n}</option>`).join("")}</select><span class="muted">Plusieurs formations en même temps : ouvre ce fichier dans un autre onglet et choisis une autre salle. Le lien reste le même, les stagiaires choisiront leur salle en arrivant.</span></div><label for="plink">Lien à donner aux stagiaires</label><div class="link"><input id="plink" value="${esc(linkFor())}" placeholder="Colle ici l'adresse GitHub Pages, ex. https://ton-nom.github.io/quiz-stagiaires/"><button class="alt" type="button" id="cp">Copier</button></div><p class="muted"> Projette cet écran pour que tout le monde voie les questions. Clique sur « Activer le son » en haut pour lancer la musique d'ambiance.</p><p><b>${nb}</b> joueur${nb>1?"s":""} connecté${nb>1?"s":""}</p><div class="players">${S.players.map(chip).join("")}</div><div class="row" style="margin-top:16px"><label for="dur" style="margin:0">Temps par question</label><select id="dur">${DUREES.map(d=>`<option value="${d}" ${d*1000===DUR?"selected":""}>${d} secondes</option>`).join("")}</select></div><label class="chk"><input type="checkbox" id="dbl" ${DOUBLE?"checked":""}> Dernière question compte double !</label><div class="row" style="margin-top:16px"><button id="go" ${nb?"":"disabled"}>Lancer la partie</button><button class="alt" id="solo">Tester seul</button><button class="alt" id="chq">Changer de quiz</button></div></div>`);
+    body = heroHTML(`<div class="card"><h3 style="font-size:24px">Tu es l'animateur</h3>${H.busy?`<p class="warn">La salle ${SALLE} est déjà ouverte dans un autre onglet ou sur un autre ordinateur : les stagiaires y sont connectés, pas ici. Ferme l'autre page animateur (elle sera reprise ici automatiquement) ou choisis une autre salle.</p>`:""}<div class="row" style="margin-bottom:12px"><label for="salle" style="margin:0">Salle</label><select id="salle">${[1,2,3,4,5].map(n=>`<option value="${n}" ${n===SALLE?"selected":""}>Salle ${n}</option>`).join("")}</select><span class="muted">Plusieurs formations en même temps : ouvre ce fichier dans un autre onglet et choisis une autre salle. Le lien reste le même, les stagiaires choisiront leur salle en arrivant.</span></div><label for="plink">Lien à donner aux stagiaires</label><div class="link"><input id="plink" value="${esc(linkFor())}" placeholder="Colle ici l'adresse GitHub Pages, ex. https://ton-nom.github.io/quiz-stagiaires/"><button class="alt" type="button" id="cp">Copier</button></div><p class="muted"> Projette cet écran pour que tout le monde voie les questions. Clique sur « Activer le son » en haut pour lancer la musique d'ambiance.</p><p><b>${nb}</b> joueur${nb>1?"s":""} connecté${nb>1?"s":""}</p><div class="players">${S.players.map(chip).join("")}</div><div class="row" style="margin-top:16px"><label for="dur" style="margin:0">Temps par question</label><select id="dur">${DUREES.map(d=>`<option value="${d}" ${d*1000===DUR?"selected":""}>${d} secondes</option>`).join("")}</select></div><label class="chk"><input type="checkbox" id="dbl" ${DOUBLE?"checked":""}> Dernière question compte double !</label><div class="row" style="margin-top:16px"><button id="go" ${nb?"":"disabled"}>Lancer la partie</button><button class="alt" id="solo">Tester seul</button><button class="alt" id="chq">Changer de quiz</button></div></div>`);
   } else if (S.phase==="countdown") {
     body = cdHTML(S.left);
   } else if (S.phase==="question") {
@@ -737,7 +740,7 @@ function makeRoom(host){
     if (host) {
       const start = (tries=0) => {
         const peer = new Peer(HOST_ID, peerOpts());
-        peer.on("open", id => { me=id; setConn(true); done(); });
+        peer.on("open", id => { me=id; setConn(true); done(); if (H.busy) { H.busy=false; render(); } });
         peer.on("connection", c => {
           c.on("open", () => { conns.set(c.peer, c); firePeers([{peer:c.peer}]); });
           c.on("data", raw => { try { const m = typeof raw==="string"?JSON.parse(raw):raw; if (m && typeof m.p==="object" && m.p) { pres[c.peer]=m.p; firePeers(); } } catch {} });
@@ -746,7 +749,7 @@ function makeRoom(host){
         });
         peer.on("disconnected", () => { setConn(false); setTimeout(()=>{ try{peer.reconnect()}catch{} }, 1500); });
         peer.on("error", e => {
-          if (e.type==="unavailable-id") { peer.destroy(); if (tries<10) setTimeout(()=>start(tries+1), 3000); else { $("#conn").textContent="Un animateur est déjà connecté"; done(); } }
+          if (e.type==="unavailable-id") { peer.destroy(); if (!H.busy) { H.busy=true; done(); setTimeout(()=>{ $("#conn").textContent="Salle "+SALLE+" déjà ouverte ailleurs"; render(); }, 50); } setTimeout(()=>start(tries+1), 3000); }
           else if (e.type==="network" || e.type==="server-error" || e.type==="socket-error") setConn(false);
         });
       };
@@ -801,7 +804,7 @@ function makeRoom(host){
   room.onConnection(c => { conn.textContent = c ? (isHost ? "Animateur · salle "+SALLE+" · en ligne" : "Connecté · salle "+SALLE) : (isHost ? "Connexion…" : "En attente de l'animateur…"); conn.classList.toggle("ok", c); }, () => { conn.textContent="Salle indisponible"; });
   room.onPeers(ch => {
     const me = ch.peers.find(p=>p.sameTab); if (me) myPeer = me.peer;
-    if (isHost) { if (ch.joined.length) { sendImg(); broadcast(); } if (S.phase==="lobby") { hostState(); if(!solo && !H.view) renderHost(); } else collect(); }
+    if (isHost) { if (ch.joined.length) { sendImg(); broadcast(); } if (S.phase==="lobby") { hostState(); if(!solo && !H.view) renderHost(); else if (H.view==="library" && $("#libplayers")) $("#libplayers").innerHTML = libPlayersHTML(); } else collect(); }
   });
   if (isHost) {
     room.presence({host:true});
