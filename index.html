@@ -55,6 +55,7 @@ button:disabled{opacity:.45;cursor:default}.ans:disabled{opacity:1}.ans.dim{opac
 .board .r{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 14px;border-radius:14px;background:light-dark(#f4f2fd,#262059)}
 .board .r.me{outline:3px solid #ffc928}
 .board .pos{font-family:"Baloo 2";font-size:22px}
+.board .sc{text-align:right;display:grid;line-height:1.25}.board .sc small{font-size:14px;font-weight:700}
 .board .w{height:8px;border-radius:9px;background:#2f8cff;margin-top:4px}
 .feedback{text-align:center;padding:26px}.feedback .big{font-size:clamp(34px,6vw,54px)}
 .ok{color:#16b98a}.ko{color:#ff5a4e}
@@ -67,6 +68,7 @@ header .alt{color:#fff;min-height:40px;font-size:15px;padding:6px 14px}
 .stand{padding:clamp(20px,4vw,40px)}.sttl{font-size:clamp(30px,5vw,46px);margin:4px 0 14px}.meline{font-size:20px;margin:0 0 14px}
 .stand .board .r{font-size:18px;padding:12px 16px}
 .link input{flex:1 1 260px}.link{margin-bottom:8px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:18px;overflow-wrap:anywhere}.link button{min-height:40px;padding:6px 14px;font-size:15px}
+.chooser{position:fixed;inset:0;background:#0e0a26e6;display:grid;place-items:center;padding:16px;z-index:9}.chooser .card{max-width:520px;width:100%}
 .note{font-size:13px;color:#c8c2f0;margin-top:14px}
 .hidden{display:none!important}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -119,7 +121,7 @@ const timerHTML = (left) => `<div class="qhead"><span class="pill">Question ${S.
 const boardHTML = (players, max=999) => {
   const top = [...players].sort((a,b)=>b.score-a.score).slice(0,max);
   const best = Math.max(1, ...top.map(p=>p.score));
-  return `<div class="board">${top.map((p,i)=>`<div class="r ${p.peer===myPeer?"me":""}"><span class="pos">${i+1}</span><div><b>${esc(p.name)}</b><div class="w" style="width:${100*p.score/best}%"></div></div><span><b>${p.score}</b>${p.last?.pts?` <small class="ok">+${p.last.pts}</small>`:""}</span></div>`).join("") || '<p class="muted">Aucun joueur pour l\'instant.</p>'}</div>`;
+  return `<div class="board">${top.map((p,i)=>`<div class="r ${p.peer===myPeer?"me":""}"><span class="pos">${i+1}</span><div><b>${esc(p.name)}</b><div class="w" style="width:${100*p.score/best}%"></div></div><span class="sc"><b>${p.score} pts</b>${p.last?`<small class="${p.last.ok?"ok":"ko"}">${p.last.ok?`+${p.last.pts} pts`:(p.last.t==null?"pas de réponse":"0 pt")}${p.last.t!=null?` · ${String(p.last.t).replace(".",",")} s`:""}</small>`:""}</span></div>`).join("") || '<p class="muted">Aucun joueur pour l\'instant.</p>'}</div>`;
 };
 
 function render() {
@@ -318,12 +320,12 @@ function reveal() {
   const q = QUIZ.questions[S.qi], A = H.answers[S.qi]||{}; H.lastRes={};
   for (const [peer,x] of Object.entries(A)) {
     const ok = x.i===q.ok, pts = ok ? Math.round(100*(1-Math.min(x.t,DUR)/DUR/2)) : 0;
-    H.scores[peer]=(H.scores[peer]||0)+pts; H.lastRes[peer]={ok,pts};
+    H.scores[peer]=(H.scores[peer]||0)+pts; H.lastRes[peer]={ok,pts,t:Math.round(Math.min(x.t,DUR)/100)/10};
   }
   for (const peer of Object.keys(H.names)) if(!H.lastRes[peer]) H.lastRes[peer]={ok:false,pts:0};
   S.phase="reveal"; H.revAt=Date.now(); S.correct=q.ok; M.reveal(); broadcast(); renderHost();
 }
-function linkFor(){ const u=playerUrl(); if(!u) return ""; return SALLE>1 ? u.replace(/[?#].*$/,"")+"?salle="+SALLE : u.replace(/[?#].*$/,""); }
+function linkFor(){ const u=playerUrl(); if(!u) return ""; return u.replace(/[?#].*$/,""); }
 function playerUrl(){ try{ const v=localStorage.getItem("quiz-lien"); if(v) return v; }catch{} return PLAYER_URL==="LIEN-JOUEURS"?"":PLAYER_URL; }
 function showBoard(){ if(S.phase!=="reveal") return; S.phase="board"; broadcast(); renderHost(); }
 function renderHost() {
@@ -332,7 +334,7 @@ function renderHost() {
   const nb = S.players.length;
   let body = "";
   if (S.phase==="lobby") {
-    body = heroHTML(`<div class="card"><h3 style="font-size:24px">Tu es l'animateur</h3><p class="muted">Donne ce lien aux stagiaires. Chacun l'ouvre sur son téléphone ou son PC, entre son prénom, puis tu lances la partie. Garde cette page ouverte pendant tout le quiz.</p><div class="row" style="margin-bottom:12px"><label for="salle" style="margin:0">Salle</label><select id="salle">${[1,2,3,4,5].map(n=>`<option value="${n}" ${n===SALLE?"selected":""}>Salle ${n}</option>`).join("")}</select><span class="muted">Plusieurs formations en même temps : ouvre ce fichier dans un autre onglet et choisis une autre salle.</span></div><label for="plink">Lien à donner aux stagiaires (salle ${SALLE})</label><div class="link"><input id="plink" value="${esc(linkFor())}" placeholder="Colle ici l'adresse GitHub Pages, ex. https://ton-nom.github.io/quiz-stagiaires/"><button class="alt" type="button" id="cp">Copier</button></div><p class="muted"> Projette cet écran pour que tout le monde voie les questions. Clique sur « Activer le son » en haut pour lancer la musique d'ambiance.</p><p><b>${nb}</b> joueur${nb>1?"s":""} connecté${nb>1?"s":""}</p><div class="players">${S.players.map(p=>`<span>${esc(p.name)}</span>`).join("")}</div><div class="row" style="margin-top:16px"><label for="dur" style="margin:0">Temps par question</label><select id="dur">${DUREES.map(d=>`<option value="${d}" ${d*1000===DUR?"selected":""}>${d} secondes</option>`).join("")}</select></div><div class="row" style="margin-top:16px"><button id="go" ${nb?"":"disabled"}>Lancer la partie</button><button class="alt" id="solo">Tester seul</button></div></div>`);
+    body = heroHTML(`<div class="card"><h3 style="font-size:24px">Tu es l'animateur</h3><p class="muted">Donne ce lien aux stagiaires. Chacun l'ouvre sur son téléphone ou son PC, entre son prénom, puis tu lances la partie. Garde cette page ouverte pendant tout le quiz.</p><div class="row" style="margin-bottom:12px"><label for="salle" style="margin:0">Salle</label><select id="salle">${[1,2,3,4,5].map(n=>`<option value="${n}" ${n===SALLE?"selected":""}>Salle ${n}</option>`).join("")}</select><span class="muted">Plusieurs formations en même temps : ouvre ce fichier dans un autre onglet et choisis une autre salle. Le lien reste le même, les stagiaires choisiront leur salle en arrivant.</span></div><label for="plink">Lien à donner aux stagiaires</label><div class="link"><input id="plink" value="${esc(linkFor())}" placeholder="Colle ici l'adresse GitHub Pages, ex. https://ton-nom.github.io/quiz-stagiaires/"><button class="alt" type="button" id="cp">Copier</button></div><p class="muted"> Projette cet écran pour que tout le monde voie les questions. Clique sur « Activer le son » en haut pour lancer la musique d'ambiance.</p><p><b>${nb}</b> joueur${nb>1?"s":""} connecté${nb>1?"s":""}</p><div class="players">${S.players.map(p=>`<span>${esc(p.name)}</span>`).join("")}</div><div class="row" style="margin-top:16px"><label for="dur" style="margin:0">Temps par question</label><select id="dur">${DUREES.map(d=>`<option value="${d}" ${d*1000===DUR?"selected":""}>${d} secondes</option>`).join("")}</select></div><div class="row" style="margin-top:16px"><button id="go" ${nb?"":"disabled"}>Lancer la partie</button><button class="alt" id="solo">Tester seul</button></div></div>`);
   } else if (S.phase==="countdown") {
     body = cdHTML(S.left);
   } else if (S.phase==="question") {
@@ -364,7 +366,7 @@ function startSolo(){ solo={qi:0,score:0,pick:null,start:Date.now(),phase:"quest
 function renderSolo(){
   const q = QUIZ.questions[solo.qi];
   if (solo.phase==="board") {
-    app.innerHTML = standHTML([{peer:"solo",name:myName||"Toi",score:solo.score,last:{pts:solo.gain}}], `Score après la question ${solo.qi+1} / ${N}`) + `<p style="text-align:center"><button id="nx">${solo.qi+1<N?"Question suivante":"Voir mon score final"}</button></p>`;
+    app.innerHTML = standHTML([{peer:"solo",name:myName||"Toi",score:solo.score,last:{ok:solo.gain>0,pts:solo.gain,t:solo.t??null}}], `Score après la question ${solo.qi+1} / ${N}`) + `<p style="text-align:center"><button id="nx">${solo.qi+1<N?"Question suivante":"Voir mon score final"}</button></p>`;
     $("#nx").addEventListener("click",()=>{ if(solo.qi+1<N){solo.qi++;solo.pick=null;solo.phase="question";solo.start=Date.now();} else solo.phase="end"; render(); });
     return;
   }
@@ -379,11 +381,11 @@ function renderSolo(){
   app.querySelectorAll(".ans").forEach(b=>b.addEventListener("click",()=>{ if(rev) return; soloAnswer(+b.dataset.i); }));
   $("#bd")?.addEventListener("click",()=>{ solo.phase="board"; render(); });
 }
-function soloAnswer(i){ const q=QUIZ.questions[solo.qi]; const t=Date.now()-solo.start; solo.pick=i; solo.gain = i===q.ok ? Math.round(100*(1-Math.min(t,DUR)/DUR/2)) : 0; solo.score+=solo.gain; solo.phase="reveal"; M.jingle(i===q.ok); render(); }
+function soloAnswer(i){ const q=QUIZ.questions[solo.qi]; const t=Date.now()-solo.start; solo.pick=i; solo.t=Math.round(Math.min(t,DUR)/100)/10; solo.gain = i===q.ok ? Math.round(100*(1-Math.min(t,DUR)/DUR/2)) : 0; solo.score+=solo.gain; solo.phase="reveal"; M.jingle(i===q.ok); render(); }
 
 /* Minuteur local (affichage fluide) */
 setInterval(()=>{
-  if (solo) { if(solo.phase==="question"){ const left=Math.max(0,solo.start+DUR-Date.now()); if(left<=0){ solo.pick=null; solo.gain=0; solo.phase="reveal"; render(); } else { const t=$("#tm"),b=$("#tb"); if(t){t.textContent=Math.ceil(left/1000); b.style.width=100*left/DUR+"%";} } } return; }
+  if (solo) { if(solo.phase==="question"){ const left=Math.max(0,solo.start+DUR-Date.now()); if(left<=0){ solo.pick=null; solo.gain=0; solo.t=null; solo.phase="reveal"; render(); } else { const t=$("#tm"),b=$("#tb"); if(t){t.textContent=Math.ceil(left/1000); b.style.width=100*left/DUR+"%";} } } return; }
   if (S.phase==="countdown") {
     const left = isHost ? H.cdEnd-Date.now() : S.left-(Date.now()-recvAt);
     const sec = Math.max(0,Math.ceil(left/1000)), el=$("#cdn");
@@ -403,9 +405,11 @@ render();
 /* ===== Réseau sans compte : PeerJS (WebRTC) =====
    L'animateur ouvre la page avec #animateur : son navigateur devient l'arbitre de la partie.
    Les stagiaires ouvrent la page normale et se connectent à lui. */
-const SALLE = (()=>{ const v=+new URLSearchParams(location.search).get("salle"); return Number.isInteger(v)&&v>=1&&v<=5?v:1; })();
-const HOST_ID = "tilquiz-n1-k7r2m9x4" + (SALLE>1 ? "-s"+SALLE : "");
-const PLAYER_URL = "LIEN-JOUEURS"; // adresse publique de la page joueurs
+const SALLE_URL = new URLSearchParams(location.search).has("salle");
+let SALLE = (()=>{ const v=+new URLSearchParams(location.search).get("salle"); return Number.isInteger(v)&&v>=1&&v<=5?v:1; })();
+const hostId = n => "tilquiz-n1-k7r2m9x4" + (n>1 ? "-s"+n : "");
+const HOST_ID = hostId(SALLE);
+const PLAYER_URL = "https://hirschtraining.github.io/quiz-stagiaires/"; // adresse publique de la page joueurs
 const peerOpts = () => { const q=new URLSearchParams(location.search); return q.get("ps") ? {host:q.get("ps"),port:+q.get("pp")||9000,path:"/",secure:false} : {}; };
 function makeRoom(host){
   return new Promise(resolve => {
@@ -444,14 +448,37 @@ function makeRoom(host){
       start();
     } else {
       const peer = new Peer(peerOpts());
-      const link = () => {
-        const c = peer.connect(HOST_ID, {reliable:true, serialization:"raw"});
-        c.on("open", () => { hostConn=c; setConn(true); c.send(JSON.stringify({p:myPres})); });
-        c.on("data", raw => { try { const m = typeof raw==="string"?JSON.parse(raw):raw; if (m && typeof m.t==="string") (L.topics[m.t]||[]).forEach(f=>f({isMe:false, data:m.d})); } catch {} });
-        c.on("close", () => { hostConn=null; setConn(false); setTimeout(link, 2000); });
+      const onData = c => raw => { if (c!==hostConn) return; try { const m = typeof raw==="string"?JSON.parse(raw):raw; if (m && typeof m.t==="string") (L.topics[m.t]||[]).forEach(f=>f({isMe:false, data:m.d})); } catch {} };
+      const adopt = (n, c) => {
+        SALLE = n; hostConn = c; setConn(true); c.send(JSON.stringify({p:myPres}));
+        c.on("close", () => { if (c!==hostConn) return; hostConn=null; setConn(false); setTimeout(()=>link(n), 2000); });
       };
-      peer.on("open", id => { me=id; firePeers(); done(); link(); });
-      peer.on("error", e => { if (e.type==="peer-unavailable") { setConn(false); $("#conn").textContent="En attente de l'animateur…"; setTimeout(link, 3000); } });
+      // Connexion à une salle précise (lien ?salle=N, ou reconnexion)
+      const link = n => {
+        const c = peer.connect(hostId(n), {reliable:true, serialization:"raw"});
+        c.on("data", onData(c));
+        c.on("open", () => adopt(n, c));
+        setTimeout(() => { if (!c.open && !hostConn) { try{c.close()}catch{} link(n); } }, 5000);
+      };
+      // Sans salle dans le lien : on cherche les parties ouvertes, et on demande si plusieurs
+      const probe = () => {
+        const found = [], tries = [1,2,3,4,5].map(n => { const c = peer.connect(hostId(n), {reliable:true, serialization:"raw"}); c.on("data", onData(c)); c.on("open", () => found.push({n,c})); return c; });
+        setTimeout(() => {
+          const drop = keep => tries.forEach(c => { if (c!==keep) try{c.close()}catch{} });
+          found.sort((x,y)=>x.n-y.n);
+          if (!found.length) { drop(null); setConn(false); $("#conn").textContent="En attente de l'animateur…"; setTimeout(probe, 3000); return; }
+          if (found.length===1) { drop(found[0].c); adopt(found[0].n, found[0].c); return; }
+          const box = document.createElement("div"); box.className="chooser";
+          box.innerHTML = `<div class="card"><h2 style="font-size:32px">Choisis ta salle</h2><p class="muted">Plusieurs quiz ont lieu en ce moment. Demande à ton formateur laquelle est la tienne.</p><div class="row">${found.map(f=>`<button data-n="${f.n}">Salle ${f.n}</button>`).join("")}</div></div>`;
+          document.body.append(box);
+          box.querySelectorAll("button").forEach(btn => btn.addEventListener("click", () => {
+            const f = found.find(x=>x.n===+btn.dataset.n); box.remove(); drop(f.c);
+            if (f.c.open) adopt(f.n, f.c); else link(f.n);
+          }));
+        }, 3500);
+      };
+      peer.on("open", id => { me=id; firePeers(); done(); SALLE_URL ? link(SALLE) : probe(); });
+      peer.on("error", e => { if (e.type!=="peer-unavailable") setConn(false); });
       peer.on("disconnected", () => setTimeout(()=>{ try{peer.reconnect()}catch{} }, 1500));
     }
     setTimeout(()=>{ if(!resolved){ resolved=true; resolve(api); } }, 15000);
@@ -472,7 +499,7 @@ function makeRoom(host){
   });
   if (isHost) {
     room.presence({host:true});
-    setInterval(()=>{ if(!solo && S.phase==="reveal" && Date.now()-H.revAt>6000) return showBoard(); if(!solo && S.phase==="question") hostTick(); else if(!solo) broadcast(); }, 1000);
+    setInterval(()=>{ if(!solo && S.phase==="question") hostTick(); else if(!solo) broadcast(); }, 1000);
   } else {
     if (myName) room.presence({name:myName,a:null});
     room.on("img", msg => { const d=msg.data; if (d && typeof d.id==="string" && typeof d.src==="string" && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(d.src)) IMG[d.id]=d.src; });
@@ -487,7 +514,7 @@ function makeRoom(host){
       }
       const prevQ = S.qi, prevPhase = S.phase;
       S = {phase:["lobby","countdown","question","reveal","board","end"].includes(d.phase)?d.phase:"lobby", qi:Number.isInteger(d.qi)?Math.min(Math.max(d.qi,-1),N-1):-1, left:+d.left||0,
-           players:Array.isArray(d.players)?d.players.filter(p=>p&&typeof p.name==="string").map(p=>({peer:String(p.peer),name:p.name.slice(0,16),score:+p.score||0,last:p.last&&{ok:!!p.last.ok,pts:+p.last.pts||0}})):[],
+           players:Array.isArray(d.players)?d.players.filter(p=>p&&typeof p.name==="string").map(p=>({peer:String(p.peer),name:p.name.slice(0,16),score:+p.score||0,last:p.last&&{ok:!!p.last.ok,pts:+p.last.pts||0,t:Number.isFinite(p.last.t)?Math.round(p.last.t*10)/10:null}})):[],
            counts:Array.isArray(d.counts)?d.counts.map(n=>+n||0):[0,0,0,0], answered:+d.answered||0, correct:Number.isInteger(d.correct)?d.correct:null};
       if (Number.isFinite(+d.dur) && +d.dur>=5000 && +d.dur<=120000) DUR=+d.dur;
       recvAt = Date.now();
