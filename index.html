@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz des stagiaires</title>
+<script src="peerjs.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#1b1446,#0e0a26);--panel:light-dark(#ffffff,#1d1747);--ink:light-dark(#1b1446,#f3f0ff);--sub:light-dark(#5b5680,#b5aedc);--on:#fff;--a:#ff5a4e;--b:#2f8cff;--c:#f5b700;--d:#16b98a;--line:light-dark(#e6e3f5,#332c6b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--on);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3,.big{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px clamp(16px,4vw,40px);flex-wrap:wrap}
+header h1{font-size:clamp(26px,4vw,36px)}
+.pill{font-size:13px;padding:5px 12px;border-radius:99px;background:#ffffff1f}
+.pill.ok{background:#16b98a33}
+main{max-width:1100px;margin:0 auto;padding:8px clamp(16px,4vw,40px) 48px}
+.card{background:var(--panel);color:var(--ink);border-radius:22px;padding:clamp(18px,4vw,32px)}
+.stage{display:grid;gap:18px}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+.hero h2{font-size:clamp(34px,6vw,52px);color:var(--on)}
+.hero p{color:#d9d4ff;font-size:17px;max-width:60ch}
+.shapes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.shapes div{aspect-ratio:1.4;border-radius:20px;display:grid;place-items:center}
+.shapes svg{width:42%;height:auto}
+select{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--ink)}
+label{display:block;font-weight:800;margin-bottom:6px}
+input{font:inherit;font-size:18px;width:100%;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:transparent;color:var(--ink)}
+button{font:inherit;font-weight:800;font-size:17px;min-height:48px;padding:10px 22px;border:0;border-radius:14px;cursor:pointer;background:#ffc928;color:#1b1446}
+button.alt{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+button:focus-visible,input:focus-visible{outline:3px solid #ffc928;outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}.ans:disabled{opacity:1}.ans.dim{opacity:.28}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.muted{color:var(--sub);font-size:15px}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.qtext{font-size:clamp(24px,4vw,38px);color:var(--on);text-align:center;padding:10px 0}
+.qimg{display:block;margin:4px auto 0;max-height:min(30vh,240px);max-width:100%;border-radius:14px}
+.timer{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;font-family:"Baloo 2";font-size:28px;background:#ffffff;color:#1b1446;flex:none}
+.bar{height:10px;border-radius:9px;background:#ffffff26;overflow:hidden}.bar i{display:block;height:100%;background:#ffc928;transition:width .25s linear}
+.answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:560px){.answers{grid-template-columns:minmax(0,1fr)}}
+.ans{display:flex;align-items:center;gap:14px;text-align:left;min-height:84px;font-size:clamp(17px,2.4vw,22px);color:#fff;border-radius:18px;padding:14px 18px;position:relative}
+.ans svg{width:34px;height:34px;flex:none}
+.ans.a0{background:var(--a)}.ans.a1{background:var(--b)}.ans.a2{background:var(--c);color:#1b1446}.ans.a3{background:var(--d)}
+.ans.dim{opacity:.28}.ans.pick{outline:4px solid #fff;outline-offset:3px}
+.ans .n{margin-left:auto;font-family:"Baloo 2";font-size:24px}
+.ans.good::after{content:"✓";position:absolute;right:14px;top:6px;font-size:22px}
+.players{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.players span{background:light-dark(#efedfb,#2a2360);padding:6px 12px;border-radius:99px;font-weight:700}
+.board{display:grid;gap:8px;margin-top:8px}
+.board .r{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 14px;border-radius:14px;background:light-dark(#f4f2fd,#262059)}
+.board .r.me{outline:3px solid #ffc928}
+.board .pos{font-family:"Baloo 2";font-size:22px}
+.board .w{height:8px;border-radius:9px;background:#2f8cff;margin-top:4px}
+.feedback{text-align:center;padding:26px}.feedback .big{font-size:clamp(34px,6vw,54px)}
+.ok{color:#16b98a}.ko{color:#ff5a4e}
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:10px;text-align:center;margin:10px 0 20px}
+.podium div{border-radius:16px 16px 0 0;color:#1b1446;padding:10px 6px;font-weight:800;overflow-wrap:anywhere}
+.p1{background:#ffc928;height:170px}.p2{background:#c9c4ef;height:130px}.p3{background:#ff9d73;height:100px}
+.cd{padding:40px 20px}.cdn{font-family:"Baloo 2";font-size:clamp(110px,22vw,200px);line-height:1;margin:10px 0;color:#ffc928;animation:pop 1s ease-out infinite}
+@keyframes pop{0%{transform:scale(1.25)}30%{transform:scale(1)}}
+header .alt{color:#fff;min-height:40px;font-size:15px;padding:6px 14px}
+.stand{padding:clamp(20px,4vw,40px)}.sttl{font-size:clamp(30px,5vw,46px);margin:4px 0 14px}.meline{font-size:20px;margin:0 0 14px}
+.stand .board .r{font-size:18px;padding:12px 16px}
+.link input{flex:1 1 260px}.link{margin-bottom:8px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:18px;overflow-wrap:anywhere}.link button{min-height:40px;padding:6px 14px;font-size:15px}
+.note{font-size:13px;color:#c8c2f0;margin-top:14px}
+.hidden{display:none!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header><h1>Quiz des stagiaires</h1><div class="row"><button id="snd" class="alt" type="button">Activer le son</button><span id="conn" class="pill">Connexion…</span></div></header>
+<main id="app" class="stage"></main>
+
+<script>
+{
+/* ===== Questions (dans animateur.html uniquement) ===== */
+const IMG = {};
+const QUIZ = {titre:"Quiz", duree:20, questions:[]};
+
+const SH = [ // formes des réponses
+ '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="currentColor"/></svg>',
+ '<svg viewBox="0 0 40 40"><rect x="5" y="5" width="30" height="30" rx="5" fill="currentColor"/></svg>',
+ '<svg viewBox="0 0 40 40"><path d="M20 3l15 8.5v17L20 37 5 28.5v-17z" fill="currentColor"/></svg>',
+ '<svg viewBox="0 0 40 40"><path d="M20 3l5 11 12 1.3-9 8 2.6 11.7L20 29l-10.6 6 2.6-11.7-9-8L15 14z" fill="currentColor"/></svg>'
+];
+const L = "ABCD";
+const $ = s => document.querySelector(s);
+const app = $("#app");
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const qHTML = q => (q.img&&IMG[q.img]?`<img class="qimg" src="${IMG[q.img]}" alt="">`:"") + `<h2 class="qtext">${esc(q.q)}</h2>`;
+let N = QUIZ.questions.length; const CD = 5000, HAS_Q = N>0;
+let DUR = QUIZ.duree * 1000;
+try { const v=+localStorage.getItem("quiz-duree"); if (v>=5 && v<=120) DUR=v*1000; } catch {}
+const DUREES=[10,15,20,30,45,60];
+let lastBeep = null;
+
+let room = null, isHost = false, myPeer = null, myName = "";
+try { myName = localStorage.getItem("quiz-pseudo") || ""; } catch {}
+let S = {phase:"lobby", qi:-1, left:0, players:[], counts:[0,0,0,0], answered:0, correct:null}; // état reçu
+let localPick = null, recvAt = 0, solo = null;
+
+/* ===== Rendu ===== */
+const ansHTML = (qi, mode) => {
+  const q = QUIZ.questions[qi];
+  return `<div class="answers">${q.r.map((t,i)=>{
+    let cl = `ans a${i}`;
+    if (mode.reveal) cl += i===mode.correct ? " good" : " dim";
+    if (mode.pick===i) cl += " pick";
+    const n = mode.counts ? `<span class="n">${mode.counts[i]||0}</span>` : "";
+    return `<button class="${cl}" data-i="${i}" ${mode.click?"":"disabled"} aria-label="Réponse ${L[i]} : ${esc(t)}">${SH[i]}<span>${esc(t)}</span>${n}</button>`;
+  }).join("")}</div>`;
+};
+const timerHTML = (left) => `<div class="qhead"><span class="pill">Question ${S.qi+1} / ${N}</span><div class="timer" id="tm">${Math.ceil(left/1000)}</div></div><div class="bar"><i id="tb" style="width:${100*left/DUR}%"></i></div>`;
+const boardHTML = (players, max=999) => {
+  const top = [...players].sort((a,b)=>b.score-a.score).slice(0,max);
+  const best = Math.max(1, ...top.map(p=>p.score));
+  return `<div class="board">${top.map((p,i)=>`<div class="r ${p.peer===myPeer?"me":""}"><span class="pos">${i+1}</span><div><b>${esc(p.name)}</b><div class="w" style="width:${100*p.score/best}%"></div></div><span><b>${p.score}</b>${p.last?.pts?` <small class="ok">+${p.last.pts}</small>`:""}</span></div>`).join("") || '<p class="muted">Aucun joueur pour l\'instant.</p>'}</div>`;
+};
+
+function render() {
+  syncMusic();
+  if (solo) return renderSolo();
+  if (isHost) return renderHost();
+  renderPlayer();
+}
+
+const cdHTML = left => `<div class="card feedback cd"><p class="muted">${esc(QUIZ.titre)}</p><p class="cdn" id="cdn">${Math.max(1,Math.ceil(left/1000))}</p><p class="big">Préparez-vous !</p><p class="muted">${N} questions · ${DUR/1000} s chacune</p></div>`;
+function heroHTML(inner) {
+  return `<section class="hero"><div><h2>${esc(QUIZ.titre)}</h2><p>${N?`${N} questions, ${DUR/1000} secondes chacune. `:""} Bonne réponse : de 50 à 100 points selon ta rapidité. Mauvaise réponse : 0 point.</p>${inner}</div>
+  <div class="shapes" aria-hidden="true">${SH.map((s,i)=>`<div class="ans a${i}" style="min-height:0">${s}</div>`).join("")}</div></section>`;
+}
+
+/* ----- Joueur ----- */
+function renderPlayer() {
+  const me = S.players.find(p=>p.peer===myPeer);
+  if (!myName || !room) {
+    app.innerHTML = heroHTML(`<form class="card" id="join"><label for="pseudo">Ton prénom</label><input id="pseudo" maxlength="16" autocomplete="nickname" value="${esc(myName)}" autocapitalize="words" placeholder="Ex. Camille"><div class="row" style="margin-top:12px"><button type="submit" ${room?"":"disabled"}>Rejoindre la partie</button>${HAS_Q?`<button type="button" class="alt" id="solo">S'entraîner seul</button>`:""}</div><p class="muted" id="jmsg">${room?"":"Connexion à la salle en cours…"}</p></form>`);
+    $("#join").addEventListener("submit", e => { e.preventDefault(); const v = $("#pseudo").value.trim().slice(0,16); if(!v) return; myName=v; try{localStorage.setItem("quiz-pseudo",v)}catch{} room.presence({name:v,a:null}); render(); });
+    $("#solo")?.addEventListener("click", startSolo);
+    return;
+  }
+  if (S.phase==="lobby") {
+    app.innerHTML = `<div class="card feedback"><p class="big">Bienvenue ${esc(myName)} !</p><p class="muted">Tu es dans la salle. La partie démarre dès que l'animateur la lance.</p><div class="players">${S.players.map(p=>`<span>${esc(p.name)}</span>`).join("")}</div><p><button class="alt" id="rename" style="margin-top:16px">Changer de prénom</button></p></div>`;
+    $("#rename").addEventListener("click", ()=>{ myName=""; room.presence({name:null}); render(); });
+    return;
+  }
+  if (S.phase==="countdown") { app.innerHTML = cdHTML(S.left); return; }
+  if (S.phase==="question") {
+    const q = QUIZ.questions[S.qi];
+    app.innerHTML = timerHTML(S.left) + qHTML(q) + ansHTML(S.qi,{click:localPick===null, pick:localPick}) + (localPick!==null?`<p class="pill" style="text-align:center">Réponse envoyée, attends la fin du temps…</p>`:"");
+    app.querySelectorAll(".ans").forEach(b=>b.addEventListener("click",()=>{ if(localPick!==null) return; localPick=+b.dataset.i; room.presence({a:{q:S.qi,i:localPick}}); render(); }));
+    return;
+  }
+  if (S.phase==="reveal") {
+    const last = me?.last;
+    app.innerHTML = `<div class="card feedback">${last?.ok?`<p class="big ok">Bonne réponse ! +${last.pts}</p>`:`<p class="big ko">${localPick===null?"Pas de réponse":"Raté !"}</p>`}<p class="muted">Bonne réponse : <b>${L[S.correct]}. ${esc(QUIZ.questions[S.qi].r[S.correct])}</b></p><p>Ton score : <b>${me?.score??0}</b></p></div>` + `<div class="card"><h3 style="font-size:26px">Classement après la question ${S.qi+1}</h3>${boardHTML(S.players)}</div>`;
+    return;
+  }
+  if (S.phase==="board") {
+    const rk = rankOf(S.players, myPeer);
+    app.innerHTML = standHTML(S.players, `Classement après la question ${S.qi+1} / ${N}`, rk?`<p class="meline">Tu es <b>${rk}${rk===1?"er":"e"}</b> sur ${S.players.length} avec <b>${me?.score??0} points</b></p>`:"");
+    return;
+  }
+  if (S.phase==="end") { app.innerHTML = endHTML(); return; }
+}
+
+function standHTML(players, title, meLine){
+  return `<div class="card stand"><p class="muted" style="margin:0">${esc(QUIZ.titre)}</p><h2 class="sttl">${title}</h2>${meLine||""}${boardHTML(players)}</div>`;
+}
+const rankOf = (players, peer) => { const r=[...players].sort((a,b)=>b.score-a.score); const i=r.findIndex(p=>p.peer===peer); return i<0?null:i+1; };
+function endHTML() {
+  const r = [...S.players].sort((a,b)=>b.score-a.score);
+  const p = i => r[i] ? `${esc(r[i].name)}<br>${r[i].score}` : "—";
+  return `<div class="card"><h2 style="font-size:40px;text-align:center">Classement final</h2><div class="podium"><div class="p2">2<br>${p(1)}</div><div class="p1">1<br>${p(0)}</div><div class="p3">3<br>${p(2)}</div></div>${boardHTML(r,50)}</div>`;
+}
+
+/* ===== Musique (générée en direct, Web Audio) ===== */
+const M = (() => {
+  let ctx=null, out=null, mode="off", step=0, next=0, timer=null, noise=null, on=false;
+  const hz = n => 440*2**((n-69)/12);
+  function init(){
+    if (ctx) return true;
+    const AC = window.AudioContext||window.webkitAudioContext; if(!AC) return false;
+    ctx = new AC(); out = ctx.createGain(); out.gain.value = .5;
+    const comp = ctx.createDynamicsCompressor(); out.connect(comp); comp.connect(ctx.destination);
+    noise = ctx.createBuffer(1, ctx.sampleRate*.3, ctx.sampleRate); const d=noise.getChannelData(0); for(let i=0;i<d.length;i++) d[i]=Math.random()*2-1;
+    return true;
+  }
+  function tone(n,t,dur,type="sine",vol=.2,cut=0){
+    const o=ctx.createOscillator(), g=ctx.createGain(); o.type=type; o.frequency.value=hz(n);
+    let last=o; if(cut){ const f=ctx.createBiquadFilter(); f.type="lowpass"; f.frequency.value=cut; o.connect(f); last=f; }
+    last.connect(g); g.connect(out);
+    g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(vol,t+.01); g.gain.exponentialRampToValueAtTime(.0008,t+dur);
+    o.start(t); o.stop(t+dur+.05);
+  }
+  function kick(t,vol=.6){ const o=ctx.createOscillator(),g=ctx.createGain(); o.frequency.setValueAtTime(140,t); o.frequency.exponentialRampToValueAtTime(40,t+.15); g.gain.setValueAtTime(vol,t); g.gain.exponentialRampToValueAtTime(.001,t+.25); o.connect(g); g.connect(out); o.start(t); o.stop(t+.3); }
+  function hat(t,vol=.08,len=.04){ const b=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain(); b.buffer=noise; f.type="highpass"; f.frequency.value=7000; g.gain.setValueAtTime(vol,t); g.gain.exponentialRampToValueAtTime(.001,t+len); b.connect(f); f.connect(g); g.connect(out); b.start(t); b.stop(t+len+.02); }
+  // Ambiance : groove détendu, 104 bpm, Am - F - C - G
+  const CH=[[57,60,64],[53,57,60],[48,52,55],[55,59,62]], BASS=[45,41,48,43];
+  function lobby(i,t,sx){
+    const bar=Math.floor(i/16)%4, k=i%16, c=CH[bar];
+    if(k%4===0) kick(t,.35);
+    if(k%4===2) hat(t,.05);
+    if(k===0||k===10) tone(BASS[bar],t,sx*5,"triangle",.22,600);
+    if(k===0) c.forEach(n=>tone(n+12,t,sx*14,"triangle",.045,1800));
+    const arp=[0,1,2,1,2,0,2,1][k%8]; if(k%2===0) tone(c[arp]+24,t,sx*1.8,"sine",.06);
+  }
+  // Suspense : ostinato grave + tic-tac, accélère à la fin
+  const OST=[45,45,57,45,46,45,56,45];
+  function suspense(i,t,sx,urg){
+    const k=i%8;
+    tone(OST[k]-12+(urg?1:0),t,sx*.9,"sawtooth",.13,urg?900:500);
+    hat(t,k%2?.05:.1,.03);
+    if(k===0) kick(t,.45);
+    if(k===4 && urg) kick(t,.35);
+    if(i%32===0) tone(69,t,sx*30,"sine",.03);
+    if(urg && k%2===0) tone(81+(i%4?0:3),t,sx*.5,"square",.025,3000);
+  }
+  function tick(){
+    if(!ctx||mode==="off") return;
+    const bpm = mode==="lobby"?104:(urgent()?168:132), sx=60/bpm/4;
+    while(next < ctx.currentTime+.12){
+      if(mode==="lobby") lobby(step,next,sx); else suspense(step,next,sx,urgent());
+      step++; next+=sx;
+    }
+  }
+  let urgent=()=>false;
+  return {
+    get on(){return on},
+    toggle(){ if(!init()) return false; on=!on; if(on){ ctx.resume?.(); } else this.set("off"); return on; },
+    enable(){ if(!init()) return; on=true; ctx.resume?.(); },
+    set(m, urg){ if(urg) urgent=urg; if(!on||!ctx) { mode="off"; return; } if(m===mode) return; mode=m; step=0; next=ctx.currentTime+.05; clearInterval(timer); if(m!=="off") timer=setInterval(tick,25); },
+    beep(final){ if(!on||!ctx) return; const t=ctx.currentTime; tone(final?84:76,t,final?.8:.25,"square",.12,4000); tone(final?72:64,t,final?.8:.25,"triangle",.15); if(final) kick(t,.6); },
+    jingle(good){ if(!on||!ctx) return; const t=ctx.currentTime+.02;
+      if(good){ // bonne réponse : arpège majeur éclatant + carillon
+        [72,76,79,84].forEach((n,i)=>{ tone(n,t+i*.07,.5,"square",.09,5000); tone(n+12,t+i*.07,.6,"sine",.12); });
+        [96,100,103,108].forEach((n,i)=>tone(n,t+.32+i*.05,.9,"sine",.07));
+        tone(60,t+.28,.9,"triangle",.25); kick(t+.28,.7); hat(t+.28,.18,.3);
+      } else { // mauvaise réponse : buzzer grave qui descend
+        const o=ctx.createOscillator(),o2=ctx.createOscillator(),f=ctx.createBiquadFilter(),g=ctx.createGain();
+        o.type="sawtooth"; o2.type="square"; f.type="lowpass"; f.frequency.value=1400;
+        o.frequency.setValueAtTime(hz(50),t); o.frequency.linearRampToValueAtTime(hz(38),t+.9);
+        o2.frequency.setValueAtTime(hz(50)*1.03,t); o2.frequency.linearRampToValueAtTime(hz(38)*1.03,t+.9);
+        g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.32,t+.02); g.gain.setValueAtTime(.32,t+.75); g.gain.exponentialRampToValueAtTime(.001,t+1);
+        o.connect(f); o2.connect(f); f.connect(g); g.connect(out); o.start(t); o2.start(t); o.stop(t+1.05); o2.stop(t+1.05);
+        tone(55,t,.18,"square",.15,800); tone(54,t+.2,.18,"square",.15,800);
+      } },
+    reveal(){ if(!on||!ctx) return; const t=ctx.currentTime+.02; for(let i=0;i<8;i++) hat(t+i*.05,.04+i*.015,.05); kick(t+.42,.8); [60,64,67,72].forEach(n=>tone(n+12,t+.42,1,"sawtooth",.05,3000)); tone(36,t+.42,1,"triangle",.3); },
+    fanfare(){ if(!on||!ctx) return; const t=ctx.currentTime+.02; [[60,64,67],[62,65,69],[64,67,71],[65,69,72,77]].forEach((c,i)=>c.forEach(n=>tone(n+12,t+i*.22,i==3?1.6:.3,"sawtooth",.05,2500))); kick(t+.66,.6); }
+  };
+})();
+function syncMusic(){
+  const ph = solo ? (solo.phase==="question"?"question":"lobby") : S.phase;
+  const leftFn = () => solo ? solo.start+DUR-Date.now() : (isHost ? H.qStart+DUR-Date.now() : S.left-(Date.now()-recvAt));
+  if (ph==="question") M.set("suspense", ()=>leftFn()<6000);
+  else if (ph==="lobby" || ph==="end") M.set("lobby");
+  else M.set("off");
+}
+function sndLabel(){ const b=$("#snd"); if(b) b.textContent = M.on ? "Son activé" : "Activer le son"; }
+
+/* ----- Animateur ----- */
+const H = {qStart:0, answers:{}, scores:{}, names:{}, timer:null};
+function hostPlayers() {
+  const list = [];
+  for (const p of (room?.peers()??[])) {
+    if (p.sameTab || p.kind!=="viewer") continue;
+    const nm = typeof p.presence?.name==="string" ? p.presence.name.trim().slice(0,16) : "";
+    if (!nm) continue;
+    H.names[p.peer] = nm;
+  }
+  const live = new Set((room?.peers()??[]).map(p=>p.peer));
+  for (const [peer,name] of Object.entries(H.names)) {
+    if (!live.has(peer) && !(peer in H.scores)) continue;
+    list.push({peer, name, score:H.scores[peer]||0, last:H.lastRes?.[peer]});
+  }
+  return list;
+}
+function collect() {
+  if (S.phase!=="question") return;
+  const now = Date.now(), A = H.answers[S.qi] ||= {};
+  for (const p of (room?.peers()??[])) {
+    const a = p.presence?.a;
+    if (!a || a.q!==S.qi || !Number.isInteger(a.i) || a.i<0 || a.i>3 || A[p.peer]) continue;
+    if (!H.names[p.peer]) continue;
+    A[p.peer] = {i:a.i, t:now-H.qStart};
+  }
+}
+function hostState() {
+  const counts=[0,0,0,0]; const A = H.answers[S.qi]||{};
+  Object.values(A).forEach(x=>counts[x.i]++);
+  S.players = hostPlayers(); S.counts = counts; S.answered = Object.keys(A).length;
+  if (S.phase==="question") S.left = Math.max(0, H.qStart+DUR-Date.now());
+  if (S.phase==="countdown") S.left = Math.max(0, H.cdEnd-Date.now());
+}
+function sendImg(){ const im=QUIZ.questions[S.qi]?.img; if(im&&IMG[im]) room?.emit("img",{id:im,src:IMG[im]})?.catch(()=>{}); }
+function broadcast() {
+  hostState();
+  const players = S.players.map(p=>({peer:p.peer,name:p.name,score:p.score,last:p.last||null}));
+  const cq = QUIZ.questions[S.qi];
+  room?.emit("state",{titre:QUIZ.titre,n:N,qd:cq?{q:cq.q,r:cq.r,img:cq.img||null}:null,dur:DUR,phase:S.phase,qi:S.qi,left:S.left,players,counts:S.counts,answered:S.answered,correct:["reveal","board","end"].includes(S.phase)?S.correct:null})?.catch(()=>{});
+}
+function hostTick() {
+  collect(); hostState();
+  if (S.phase==="question" && (S.left<=0 || (S.players.length && S.answered>=S.players.length))) return reveal();
+  broadcast(); renderHost();
+}
+function startQ(i) {
+  S.phase="question"; S.qi=i; S.correct=null; H.qStart=Date.now(); H.answers[i]={}; H.lastRes={}; sendImg();
+  broadcast(); renderHost();
+}
+function reveal() {
+  collect();
+  const q = QUIZ.questions[S.qi], A = H.answers[S.qi]||{}; H.lastRes={};
+  for (const [peer,x] of Object.entries(A)) {
+    const ok = x.i===q.ok, pts = ok ? Math.round(100*(1-Math.min(x.t,DUR)/DUR/2)) : 0;
+    H.scores[peer]=(H.scores[peer]||0)+pts; H.lastRes[peer]={ok,pts};
+  }
+  for (const peer of Object.keys(H.names)) if(!H.lastRes[peer]) H.lastRes[peer]={ok:false,pts:0};
+  S.phase="reveal"; H.revAt=Date.now(); S.correct=q.ok; M.reveal(); broadcast(); renderHost();
+}
+function linkFor(){ const u=playerUrl(); if(!u) return ""; return SALLE>1 ? u.replace(/[?#].*$/,"")+"?salle="+SALLE : u.replace(/[?#].*$/,""); }
+function playerUrl(){ try{ const v=localStorage.getItem("quiz-lien"); if(v) return v; }catch{} return PLAYER_URL==="LIEN-JOUEURS"?"":PLAYER_URL; }
+function showBoard(){ if(S.phase!=="reveal") return; S.phase="board"; broadcast(); renderHost(); }
+function renderHost() {
+  syncMusic();
+  hostState();
+  const nb = S.players.length;
+  let body = "";
+  if (S.phase==="lobby") {
+    body = heroHTML(`<div class="card"><h3 style="font-size:24px">Tu es l'animateur</h3><p class="muted">Donne ce lien aux stagiaires. Chacun l'ouvre sur son téléphone ou son PC, entre son prénom, puis tu lances la partie. Garde cette page ouverte pendant tout le quiz.</p><div class="row" style="margin-bottom:12px"><label for="salle" style="margin:0">Salle</label><select id="salle">${[1,2,3,4,5].map(n=>`<option value="${n}" ${n===SALLE?"selected":""}>Salle ${n}</option>`).join("")}</select><span class="muted">Plusieurs formations en même temps : ouvre ce fichier dans un autre onglet et choisis une autre salle.</span></div><label for="plink">Lien à donner aux stagiaires (salle ${SALLE})</label><div class="link"><input id="plink" value="${esc(linkFor())}" placeholder="Colle ici l'adresse GitHub Pages, ex. https://ton-nom.github.io/quiz-stagiaires/"><button class="alt" type="button" id="cp">Copier</button></div><p class="muted"> Projette cet écran pour que tout le monde voie les questions. Clique sur « Activer le son » en haut pour lancer la musique d'ambiance.</p><p><b>${nb}</b> joueur${nb>1?"s":""} connecté${nb>1?"s":""}</p><div class="players">${S.players.map(p=>`<span>${esc(p.name)}</span>`).join("")}</div><div class="row" style="margin-top:16px"><label for="dur" style="margin:0">Temps par question</label><select id="dur">${DUREES.map(d=>`<option value="${d}" ${d*1000===DUR?"selected":""}>${d} secondes</option>`).join("")}</select></div><div class="row" style="margin-top:16px"><button id="go" ${nb?"":"disabled"}>Lancer la partie</button><button class="alt" id="solo">Tester seul</button></div></div>`);
+  } else if (S.phase==="countdown") {
+    body = cdHTML(S.left);
+  } else if (S.phase==="question") {
+    const q = QUIZ.questions[S.qi];
+    body = timerHTML(S.left) + qHTML(q) + ansHTML(S.qi,{}) + `<div class="row" style="justify-content:space-between"><span class="pill">${S.answered} / ${nb} réponses</span><button class="alt" id="rv">Révéler maintenant</button></div>`;
+  } else if (S.phase==="reveal") {
+    const q = QUIZ.questions[S.qi];
+    body = qHTML(q) + ansHTML(S.qi,{reveal:true,correct:S.correct,counts:S.counts}) + `<p style="text-align:center"><button id="bd">Voir le score et le classement</button></p>`;
+  } else if (S.phase==="board") {
+    body = standHTML(S.players, `Classement après la question ${S.qi+1} / ${N}`) + `<p style="text-align:center"><button id="nx">${S.qi+1<N?"Question suivante":"Voir le podium"}</button></p>`;
+  } else {
+    body = endHTML() + `<p style="text-align:center"><button class="alt" id="again">Nouvelle partie</button></p>`;
+  }
+  app.innerHTML = body;
+  $("#go")?.addEventListener("click",()=>{ M.enable(); sndLabel(); H.scores={}; H.answers={}; H.cdEnd=Date.now()+CD; S.phase="countdown"; S.qi=-1; lastBeep=null; broadcast(); renderHost(); });
+  $("#dur")?.addEventListener("change",e=>{ DUR=+e.target.value*1000; try{localStorage.setItem("quiz-duree",e.target.value)}catch{} broadcast(); renderHost(); });
+  $("#plink")?.addEventListener("input",e=>{ try{localStorage.setItem("quiz-lien",e.target.value.trim().replace(/[?#].*$/,""))}catch{} });
+  $("#salle")?.addEventListener("change",e=>{ const q=new URLSearchParams(location.search); q.set("salle",e.target.value); location.search=q.toString(); });
+  $("#cp")?.addEventListener("click",()=>{ const v=$("#plink").value.trim(); try{localStorage.setItem("quiz-lien",v.replace(/[?#].*$/,""))}catch{} navigator.clipboard?.writeText(v).then(()=>{$("#cp").textContent="Copié"}).catch(()=>{}); });
+  $("#solo")?.addEventListener("click",startSolo);
+  $("#rv")?.addEventListener("click",reveal);
+  $("#bd")?.addEventListener("click",showBoard);
+  $("#nx")?.addEventListener("click",()=>{ if(S.qi+1<N) startQ(S.qi+1); else { S.phase="end"; M.fanfare(); broadcast(); renderHost(); } });
+  $("#again")?.addEventListener("click",()=>{ H.scores={}; H.answers={}; H.lastRes={}; S.phase="lobby"; S.qi=-1; broadcast(); renderHost(); });
+}
+
+/* ----- Solo (entraînement / sans connexion) ----- */
+function startSolo(){ solo={qi:0,score:0,pick:null,start:Date.now(),phase:"question"}; render(); }
+function renderSolo(){
+  const q = QUIZ.questions[solo.qi];
+  if (solo.phase==="board") {
+    app.innerHTML = standHTML([{peer:"solo",name:myName||"Toi",score:solo.score,last:{pts:solo.gain}}], `Score après la question ${solo.qi+1} / ${N}`) + `<p style="text-align:center"><button id="nx">${solo.qi+1<N?"Question suivante":"Voir mon score final"}</button></p>`;
+    $("#nx").addEventListener("click",()=>{ if(solo.qi+1<N){solo.qi++;solo.pick=null;solo.phase="question";solo.start=Date.now();} else solo.phase="end"; render(); });
+    return;
+  }
+  if (solo.phase==="end") {
+    app.innerHTML = `<div class="card feedback"><p class="big">Score : ${solo.score}</p><p class="muted">Entraînement terminé.</p><button id="back">Revenir à la salle</button></div>`;
+    $("#back").addEventListener("click",()=>{solo=null;render();}); return;
+  }
+  const left = Math.max(0, solo.start+DUR-Date.now());
+  S.qi = solo.qi;
+  const rev = solo.phase==="reveal";
+  app.innerHTML = (rev?"":timerHTML(left)) + qHTML(q) + ansHTML(solo.qi,{click:!rev,reveal:rev,correct:q.ok,pick:solo.pick}) + (rev?`<div class="card feedback">${solo.gain?`<p class="big ok">Bonne réponse ! +${solo.gain}</p>`:`<p class="big ko">${solo.pick===null?"Temps écoulé":"Raté !"}</p>`}<p>Score total : <b>${solo.score}</b></p><button id="bd">Voir le score et le classement</button></div>`:"");
+  app.querySelectorAll(".ans").forEach(b=>b.addEventListener("click",()=>{ if(rev) return; soloAnswer(+b.dataset.i); }));
+  $("#bd")?.addEventListener("click",()=>{ solo.phase="board"; render(); });
+}
+function soloAnswer(i){ const q=QUIZ.questions[solo.qi]; const t=Date.now()-solo.start; solo.pick=i; solo.gain = i===q.ok ? Math.round(100*(1-Math.min(t,DUR)/DUR/2)) : 0; solo.score+=solo.gain; solo.phase="reveal"; M.jingle(i===q.ok); render(); }
+
+/* Minuteur local (affichage fluide) */
+setInterval(()=>{
+  if (solo) { if(solo.phase==="question"){ const left=Math.max(0,solo.start+DUR-Date.now()); if(left<=0){ solo.pick=null; solo.gain=0; solo.phase="reveal"; render(); } else { const t=$("#tm"),b=$("#tb"); if(t){t.textContent=Math.ceil(left/1000); b.style.width=100*left/DUR+"%";} } } return; }
+  if (S.phase==="countdown") {
+    const left = isHost ? H.cdEnd-Date.now() : S.left-(Date.now()-recvAt);
+    const sec = Math.max(0,Math.ceil(left/1000)), el=$("#cdn");
+    if (sec!==lastBeep && sec>0) { lastBeep=sec; M.beep(false); }
+    if (el) el.textContent = Math.max(1,sec);
+    if (isHost && left<=0) { M.beep(true); startQ(0); }
+    return;
+  }
+  if (S.phase!=="question") return;
+  const left = isHost ? Math.max(0,H.qStart+DUR-Date.now()) : Math.max(0, S.left-(Date.now()-recvAt));
+  const t=$("#tm"),b=$("#tb"); if(t){t.textContent=Math.ceil(left/1000); b.style.width=100*left/DUR+"%";}
+},250);
+
+$("#snd").addEventListener("click",()=>{ M.toggle(); sndLabel(); syncMusic(); });
+render();
+
+/* ===== Réseau sans compte : PeerJS (WebRTC) =====
+   L'animateur ouvre la page avec #animateur : son navigateur devient l'arbitre de la partie.
+   Les stagiaires ouvrent la page normale et se connectent à lui. */
+const SALLE = (()=>{ const v=+new URLSearchParams(location.search).get("salle"); return Number.isInteger(v)&&v>=1&&v<=5?v:1; })();
+const HOST_ID = "tilquiz-n1-k7r2m9x4" + (SALLE>1 ? "-s"+SALLE : "");
+const PLAYER_URL = "LIEN-JOUEURS"; // adresse publique de la page joueurs
+const peerOpts = () => { const q=new URLSearchParams(location.search); return q.get("ps") ? {host:q.get("ps"),port:+q.get("pp")||9000,path:"/",secure:false} : {}; };
+function makeRoom(host){
+  return new Promise(resolve => {
+    if (!window.Peer) return resolve(null);
+    const L = {peers:[], conn:[], topics:{}}, pres = {}, conns = new Map();
+    let me = null, connected = false, hostConn = null, myPres = {};
+    const setConn = c => { connected=c; L.conn.forEach(f=>f(c)); };
+    const list = () => [{peer:me, sameTab:true, isMe:true, kind:"viewer", presence:myPres},
+      ...[...conns.keys()].map(id=>({peer:id, sameTab:false, isMe:false, kind:"viewer", presence:pres[id]||{}}))];
+    const firePeers = (joined=[]) => { const peers=list(); L.peers.forEach(f=>f({peers, joined, left:[], updated:[]})); };
+    const api = {
+      on(t,f){ (L.topics[t] ||= []).push(f); return ()=>{}; },
+      onPeers(f){ L.peers.push(f); setTimeout(()=>f({peers:list(),joined:list(),left:[],updated:[]})); return ()=>{}; },
+      onConnection(f){ L.conn.push(f); setTimeout(()=>f(connected)); return ()=>{}; },
+      peers: list,
+      async emit(t,d){ const msg=JSON.stringify({t,d}); for (const c of conns.values()) if (c.open) try{c.send(msg)}catch{} },
+      async presence(patch){ for (const k in patch) { if (patch[k]===null) delete myPres[k]; else myPres[k]=patch[k]; } if (hostConn?.open) try{hostConn.send(JSON.stringify({p:myPres}))}catch{} }
+    };
+    let resolved = false; const done = () => { if(!resolved){ resolved=true; resolve(api); } };
+    if (host) {
+      const start = (tries=0) => {
+        const peer = new Peer(HOST_ID, peerOpts());
+        peer.on("open", id => { me=id; setConn(true); done(); });
+        peer.on("connection", c => {
+          c.on("open", () => { conns.set(c.peer, c); firePeers([{peer:c.peer}]); });
+          c.on("data", raw => { try { const m = typeof raw==="string"?JSON.parse(raw):raw; if (m && typeof m.p==="object" && m.p) { pres[c.peer]=m.p; firePeers(); } } catch {} });
+          const gone = () => { conns.delete(c.peer); delete pres[c.peer]; firePeers(); };
+          c.on("close", gone); c.on("error", gone);
+        });
+        peer.on("disconnected", () => { setConn(false); setTimeout(()=>{ try{peer.reconnect()}catch{} }, 1500); });
+        peer.on("error", e => {
+          if (e.type==="unavailable-id") { peer.destroy(); if (tries<10) setTimeout(()=>start(tries+1), 3000); else { $("#conn").textContent="Un animateur est déjà connecté"; done(); } }
+          else if (e.type==="network" || e.type==="server-error" || e.type==="socket-error") setConn(false);
+        });
+      };
+      start();
+    } else {
+      const peer = new Peer(peerOpts());
+      const link = () => {
+        const c = peer.connect(HOST_ID, {reliable:true, serialization:"raw"});
+        c.on("open", () => { hostConn=c; setConn(true); c.send(JSON.stringify({p:myPres})); });
+        c.on("data", raw => { try { const m = typeof raw==="string"?JSON.parse(raw):raw; if (m && typeof m.t==="string") (L.topics[m.t]||[]).forEach(f=>f({isMe:false, data:m.d})); } catch {} });
+        c.on("close", () => { hostConn=null; setConn(false); setTimeout(link, 2000); });
+      };
+      peer.on("open", id => { me=id; firePeers(); done(); link(); });
+      peer.on("error", e => { if (e.type==="peer-unavailable") { setConn(false); $("#conn").textContent="En attente de l'animateur…"; setTimeout(link, 3000); } });
+      peer.on("disconnected", () => setTimeout(()=>{ try{peer.reconnect()}catch{} }, 1500));
+    }
+    setTimeout(()=>{ if(!resolved){ resolved=true; resolve(api); } }, 15000);
+  });
+}
+
+/* ===== Connexion à la salle ===== */
+(async () => {
+  const conn = $("#conn");
+  isHost = HAS_Q;
+  render();
+  try { room = await makeRoom(isHost); } catch { room = null; }
+  if (!room) { conn.textContent = "Hors ligne : mode entraînement"; render(); return; }
+  room.onConnection(c => { conn.textContent = c ? (isHost ? "Animateur · salle "+SALLE+" · en ligne" : "Connecté · salle "+SALLE) : (isHost ? "Connexion…" : "En attente de l'animateur…"); conn.classList.toggle("ok", c); }, () => { conn.textContent="Salle indisponible"; });
+  room.onPeers(ch => {
+    const me = ch.peers.find(p=>p.sameTab); if (me) myPeer = me.peer;
+    if (isHost) { if (ch.joined.length) { sendImg(); broadcast(); } if (S.phase==="lobby") { hostState(); if(!solo) renderHost(); } else collect(); }
+  });
+  if (isHost) {
+    room.presence({host:true});
+    setInterval(()=>{ if(!solo && S.phase==="reveal" && Date.now()-H.revAt>6000) return showBoard(); if(!solo && S.phase==="question") hostTick(); else if(!solo) broadcast(); }, 1000);
+  } else {
+    if (myName) room.presence({name:myName,a:null});
+    room.on("img", msg => { const d=msg.data; if (d && typeof d.id==="string" && typeof d.src==="string" && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(d.src)) IMG[d.id]=d.src; });
+    room.on("state", msg => {
+      if (msg.isMe) return;
+      const d = msg.data; if (!d || typeof d!=="object") return;
+      if (!HAS_Q) {
+        if (typeof d.titre==="string") QUIZ.titre=d.titre.slice(0,80);
+        if (Number.isInteger(d.n) && d.n>0 && d.n<=100) N=d.n;
+        const qd=d.qd; if (Number.isInteger(d.qi) && d.qi>=0 && d.qi<N && qd && typeof qd.q==="string" && Array.isArray(qd.r))
+          QUIZ.questions[d.qi]={q:qd.q.slice(0,300), r:qd.r.slice(0,4).map(x=>String(x).slice(0,150)), img:typeof qd.img==="string"?qd.img:null};
+      }
+      const prevQ = S.qi, prevPhase = S.phase;
+      S = {phase:["lobby","countdown","question","reveal","board","end"].includes(d.phase)?d.phase:"lobby", qi:Number.isInteger(d.qi)?Math.min(Math.max(d.qi,-1),N-1):-1, left:+d.left||0,
+           players:Array.isArray(d.players)?d.players.filter(p=>p&&typeof p.name==="string").map(p=>({peer:String(p.peer),name:p.name.slice(0,16),score:+p.score||0,last:p.last&&{ok:!!p.last.ok,pts:+p.last.pts||0}})):[],
+           counts:Array.isArray(d.counts)?d.counts.map(n=>+n||0):[0,0,0,0], answered:+d.answered||0, correct:Number.isInteger(d.correct)?d.correct:null};
+      if (Number.isFinite(+d.dur) && +d.dur>=5000 && +d.dur<=120000) DUR=+d.dur;
+      recvAt = Date.now();
+      if (S.qi!==prevQ || (S.phase==="question" && prevPhase!=="question")) { localPick=null; if (S.phase==="question") room.presence({a:null}); }
+      if (solo || !myName) return;
+      if (S.phase==="reveal" && prevPhase!=="reveal") { const me=S.players.find(p=>p.peer===myPeer); M.jingle(!!me?.last?.ok); }
+      if (S.phase==="end" && prevPhase!=="end") M.fanfare();
+      if (S.phase!==prevPhase || S.qi!==prevQ || S.phase!=="question" ) render();
+    });
+  }
+  render();
+})();
+}
+</script>
+</body>
+</html>
