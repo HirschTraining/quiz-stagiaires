@@ -48,7 +48,7 @@ button:disabled{opacity:.45;cursor:default}.ans:disabled{opacity:1}.ans.dim{opac
 .ans.a0{background:var(--a)}.ans.a1{background:var(--b)}.ans.a2{background:var(--c);color:#1b1446}.ans.a3{background:var(--d)}
 .ans.dim{opacity:.28}.ans.pick{outline:4px solid #fff;outline-offset:3px}
 .ans .n{margin-left:auto;font-family:"Baloo 2";font-size:24px}
-.ans.good::after{content:"✓";position:absolute;right:14px;top:6px;font-size:22px}
+.cbx{font-size:30px;line-height:1;flex:none}.ans.good::after{content:"✓";position:absolute;right:14px;top:6px;font-size:22px}
 .players{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .players span{background:light-dark(#efedfb,#2a2360);padding:6px 12px;border-radius:99px;font-weight:700}
 .board{display:grid;gap:8px;margin-top:8px}
@@ -112,20 +112,24 @@ textarea{font:inherit;font-size:17px;width:100%;padding:10px 12px;border-radius:
 .edans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}@media(max-width:640px){.edans{grid-template-columns:minmax(0,1fr)}}
 .eda{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:12px;color:#fff;margin:0}.eda svg{width:22px;height:22px;flex:none}
 .eda.a0{background:var(--a)}.eda.a1{background:var(--b)}.eda.a2{background:var(--c);color:#1b1446}.eda.a3{background:var(--d)}
-.eda input[type=radio]{width:24px;height:24px;accent-color:#1b1446;flex:none}.eda input[type=text]{background:#fff;color:#1b1446;border:0;font-size:16px;padding:8px 10px}
+.eda input[type=checkbox]{width:24px;height:24px;accent-color:#1b1446;flex:none}.eda input[type=text]{background:#fff;color:#1b1446;border:0;font-size:16px;padding:8px 10px}
 p.sm{font-size:13px;margin:6px 0 0}
 .hastip{cursor:default}.hastip .tip{display:none;position:absolute;left:50%;bottom:calc(100% + 10px);transform:translateX(-50%);background:#fff;color:#1b1446;font-size:15px;font-weight:700;line-height:1.4;padding:10px 14px;border-radius:12px;min-width:140px;max-width:320px;text-align:center;z-index:5;box-shadow:0 8px 24px #0006;white-space:normal}
 .hastip .tip::after{content:"";position:absolute;top:100%;left:50%;margin-left:-8px;border:8px solid transparent;border-top-color:#fff}
 .hastip:hover .tip,.hastip:focus .tip{display:block}.ans.dim.hastip:hover{opacity:.7}
 .warn{background:#ff5a4e;color:#fff;font-weight:800;padding:12px 16px;border-radius:14px}
 .waitp{background:light-dark(#eafaf4,#173f3a);padding:10px 14px;border-radius:14px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.waitp .chip{background:light-dark(#fff,#2a2360);border-radius:99px;font-weight:700}
+.txtans{display:flex;gap:10px;max-width:560px;margin:10px auto}.txtans input{background:#fff;color:#1b1446;font-size:22px;font-weight:800;text-align:center;letter-spacing:.04em;flex:1}.txtans button{font-size:20px}
+.txtrev .big{font-size:clamp(32px,6vw,54px);margin:4px 0}.txtrev .r{grid-template-columns:2em minmax(0,auto) minmax(0,1fr)}.txtrev .r span:last-child{text-align:right;color:var(--sub)}
+.typ{margin:10px 0}.eda.txt{background:light-dark(#f1effa,#2a2360)}
+.multi{background:#ffc928;color:#1b1446;font-weight:800;text-align:center;padding:8px 16px;border-radius:99px;width:fit-content;max-width:100%;margin:-4px auto 12px}
 .note{font-size:13px;color:#c8c2f0;margin-top:14px}
 .hidden{display:none!important}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-<header><h1>Quiz des stagiaires</h1><div class="row"><button id="snd" class="alt" type="button">Activer le son</button><span id="conn" class="pill">Connexion…</span></div></header>
+<header><h1>Quiz des stagiaires</h1><div class="row"><select id="langsel" class="hidden"><option value="fr">Français</option><option value="en">English</option><option value="de">Deutsch</option></select><button id="snd" class="alt" type="button">Activer le son</button><span id="conn" class="pill">Connexion…</span></div></header>
 <main id="app" class="stage"></main>
 
 <script>
@@ -142,11 +146,155 @@ const SH = [ // formes des réponses
 ];
 const L = "ABCD";
 const $ = s => document.querySelector(s);
+/* ===== Langues de l'interface (FR / EN / DE) ===== */
+const I18N = {
+fr:{
+ title:"Quiz des stagiaires", colon:" : ", lang:"Langue", sndOn:"Son activé", sndOff:"Activer le son", connecting:"Connexion…",
+ multi:"Plusieurs bonnes réponses : choisis-en une, chacune rapporte les points.",
+ cases:"Plusieurs réponses à cocher : coche toutes les bonnes puis valide. Points seulement si ta sélection est exacte.",
+ nobody:"Personne", ansAria:(l,t)=>`Réponse ${l} : ${t}`, ansPh:"TA RÉPONSE", ansPhAria:"Ta réponse (en majuscules)", validate:"Valider",
+ qOf:(i,n)=>`Question ${i} / ${n}`, dblBadge:"Dernière question : points doublés !", pts:"pts", noAnsSmall:"pas de réponse", zeroPt:"0 pt", noPlayers:"Aucun joueur pour l'instant.",
+ getReady:"Préparez-vous !", cdInfo:(n,s,d)=>`${n} questions · ${s} s chacune${d?" · dernière question à points doublés":""}`,
+ heroInfo:(n,s)=>`${n} questions, ${s} secondes chacune. `, rules:"Bonne réponse : de 50 à 100 points selon ta rapidité. Mauvaise réponse : 0 point.",
+ tabChar:"Personnage", tabAcc:"Accessoire", firstName:"Ton prénom", namePh:"Ex. Camille", avatar:"Ton avatar", join:"Rejoindre la partie", practice:"S'entraîner seul", joining:"Connexion à la salle en cours…",
+ inRoom:"Et voilà, tu es dans la salle ! Ton prénom s'affiche sur l'écran du formateur. La partie démarre dès qu'il la lance.", rename:"Changer de prénom ou d'avatar",
+ sentTxt:v=>`Réponse envoyée : <b>${v}</b>. Attends la fin du temps…`, sent:"Réponse envoyée, attends la fin du temps…", validSel:"Valider ma sélection",
+ good:"Bonne réponse !", noAnswer:"Pas de réponse", miss:"Raté !", goodAns1:"Bonne réponse", goodAnsN:"Bonnes réponses", or:" ou ", yourScore:"Ton score", ansTime:"Temps de réponse",
+ rankAfter:i=>`Classement après la question ${i}`, meLine:(rk,n,sc)=>`Tu es <b>${rk}${rk===1?"er":"e"}</b> sur ${n} avec <b>${sc} points</b>`, final:"Classement final",
+ youHost:"Tu es l'animateur", busy:n=>`La salle ${n} est déjà ouverte dans un autre onglet ou sur un autre ordinateur : les stagiaires y sont connectés, pas ici. Ferme l'autre page animateur (elle sera reprise ici automatiquement) ou choisis une autre salle.`,
+ room:n=>`Salle ${n}`, roomLbl:"Salle", roomHelp:"Plusieurs formations en même temps : ouvre ce fichier dans un autre onglet et choisis une autre salle. Le lien reste le même, les stagiaires choisiront leur salle en arrivant.",
+ linkLbl:"Lien à donner aux stagiaires", linkPh:"Colle ici l'adresse GitHub Pages, ex. https://ton-nom.github.io/quiz-stagiaires/", copy:"Copier", copied:"Copié",
+ projectHelp:"Projette cet écran pour que tout le monde voie les questions. Clique sur « Activer le son » en haut pour lancer la musique d'ambiance.",
+ nPlayers:n=>`<b>${n}</b> joueur${n>1?"s":""} connecté${n>1?"s":""}`, timePerQ:"Temps par question", secs:d=>`${d} secondes`, dblOpt:"Dernière question compte double !",
+ launch:"Lancer la partie", testAlone:"Tester seul", changeQuiz:"Changer de quiz", typeOnDevice:"Réponse libre en majuscules, à taper sur votre appareil",
+ nAnswers:(a,n)=>`${a} / ${n} réponses`, revealNow:"Révéler maintenant", seeBoard:"Voir le score et le classement", nextQ:"Question suivante", podium:"Voir le podium", newGame:"Nouvelle partie",
+ alsoOk:"Aussi acceptées", noAnswers:"Aucune réponse.",
+ libPlayers:(n,r,c)=>`<b>${n} stagiaire${n>1?"s":""} déjà dans la salle ${r}</b> : ${c} · clique sur « Lancer » pour ouvrir la partie.`, libNone:r=>`Salle ${r} : aucun stagiaire connecté pour l'instant.`,
+ myQuiz:"Mes quiz", newQuiz:"Nouveau quiz", libHelp:"Enregistrés uniquement sur cet ordinateur, dans ce navigateur. Choisis le quiz à lancer.",
+ qCount:(n,d)=>`${n} question${n>1?"s":""} · modifié le ${d}`, play:"Lancer", edit:"Modifier", dup:"Dupliquer", del:"Supprimer", confirmDel:"Confirmer la suppression",
+ exportAll:"Sauvegarder tous les quiz dans un fichier", importF:"Restaurer depuis un fichier", notReady:"Ce quiz n'est pas prêt : ", copySuffix:" (copie)",
+ restored:n=>`${n} quiz restauré${n>1?"s":""}.`, badFile:"Ce fichier n'est pas une sauvegarde de quiz.", memFull:"Mémoire pleine : sauvegarde dans un fichier puis retire des images.",
+ saved:"Enregistré", saving:"Enregistrement…", back:"← Mes quiz", quizTitle:"Titre du quiz", up:"Monter", down:"Descendre", qTextPh:"Texte de la question",
+ changeImg:"Changer l'image", addImg:"Ajouter une image", removeImg:"Retirer l'image", typeChoice:"Choix multiple", typeCases:"Cases à cocher (plusieurs réponses)", typeText:"Réponse libre en majuscule",
+ expectPh:"Réponse attendue", altPh:"Autre écriture acceptée (facultative)", txtHelp:"Le stagiaire tape sa réponse, automatiquement en majuscules. Les accents et les espaces ne comptent pas : « AB 12 » vaut « AB12 ».",
+ okAria:l=>`Bonne réponse ${l}`, rPh:(l,opt)=>`Réponse ${l}${opt?" (facultative)":""}`,
+ casesHelp:"Coche toutes les bonnes réponses. Le stagiaire doit cocher exactement les mêmes puis valider : sinon 0 point.",
+ choiceHelp:"Coche la bonne réponse. Tu peux en cocher plusieurs : le stagiaire en choisit une et chacune comptera comme juste.",
+ addQ:"Ajouter une question", testQuiz:"Tester ce quiz seul", imgErr:"Cette image n'a pas pu être lue.", confirm:"Confirmer",
+ errNoQ:"Ajoute au moins une question.", errEmpty:n=>`Question ${n} : le texte est vide.`, errExpect:n=>`Question ${n} : indique la réponse attendue.`, err2:n=>`Question ${n} : il faut au moins 2 réponses.`, errOk:n=>`Question ${n} : coche la bonne réponse.`,
+ you:"Toi", scoreAfter:(i,n)=>`Score après la question ${i} / ${n}`, finalScore:"Voir mon score final", score:"Score", practiceDone:"Entraînement terminé.", backRoom:"Revenir à la salle",
+ yourAns:"ta réponse", timeUp:"Temps écoulé", totalScore:"Score total",
+ offline:"Hors ligne : mode entraînement", hostOnline:n=>`Animateur · salle ${n} · en ligne`, connected:n=>`Connecté · salle ${n}`, waitHost:"En attente de l'animateur…", roomUnavail:"Salle indisponible", busyConn:n=>`Salle ${n} déjà ouverte ailleurs`,
+ chooseRoom:"Choisis ta salle", chooseHelp:"Plusieurs quiz ont lieu en ce moment. Demande à ton formateur laquelle est la tienne.",
+ CH:["Ours","Chat","Renard","Loup","Lapin","Panda","Raton","Souris","Koala","Tigre","Grenouille","Poussin","Hibou","Monstre","Robot","Dragon","Licorne","Soleil"],
+ AC:["Aucun","Casquette","Lunettes","Lunettes de soleil","Couronne","Casque audio","Nœud papillon","Bonnet","Casque de chantier","Haut-de-forme","Chapeau de sorcier","Diplômé","Cowboy","Hélice","Cache-oreilles","Couronne de fleurs","Cœurs","Lunettes cœur","Lunettes de ski","Pirate","Moustache","Écharpe","Casque de vélo","Astronaute"]
+},
+en:{
+ title:"Trainee Quiz", colon:": ", lang:"Language", sndOn:"Sound on", sndOff:"Turn sound on", connecting:"Connecting…",
+ multi:"Several correct answers: pick one, each of them scores the points.",
+ cases:"Tick boxes: tick all the correct answers, then submit. Points only if your selection is exactly right.",
+ nobody:"Nobody", ansAria:(l,t)=>`Answer ${l}: ${t}`, ansPh:"YOUR ANSWER", ansPhAria:"Your answer (capital letters)", validate:"Submit",
+ qOf:(i,n)=>`Question ${i} / ${n}`, dblBadge:"Last question: double points!", pts:"pts", noAnsSmall:"no answer", zeroPt:"0 pts", noPlayers:"No players yet.",
+ getReady:"Get ready!", cdInfo:(n,s,d)=>`${n} questions · ${s} s each${d?" · last question scores double":""}`,
+ heroInfo:(n,s)=>`${n} questions, ${s} seconds each. `, rules:"Correct answer: 50 to 100 points depending on your speed. Wrong answer: 0 points.",
+ tabChar:"Character", tabAcc:"Accessory", firstName:"Your first name", namePh:"e.g. Alex", avatar:"Your avatar", join:"Join the game", practice:"Practise alone", joining:"Connecting to the room…",
+ inRoom:"You're in the room! Your name appears on the trainer's screen. The game starts as soon as the trainer launches it.", rename:"Change name or avatar",
+ sentTxt:v=>`Answer sent: <b>${v}</b>. Wait until time runs out…`, sent:"Answer sent, wait until time runs out…", validSel:"Submit my selection",
+ good:"Correct!", noAnswer:"No answer", miss:"Wrong!", goodAns1:"Correct answer", goodAnsN:"Correct answers", or:" or ", yourScore:"Your score", ansTime:"Answer time",
+ rankAfter:i=>`Ranking after question ${i}`, meLine:(rk,n,sc)=>`You are <b>${rk}${[11,12,13].includes(rk%100)?"th":({1:"st",2:"nd",3:"rd"}[rk%10]||"th")}</b> out of ${n} with <b>${sc} points</b>`, final:"Final ranking",
+ youHost:"You are the host", busy:n=>`Room ${n} is already open in another tab or on another computer: the trainees are connected there, not here. Close the other trainer page (this one will take over automatically) or choose another room.`,
+ room:n=>`Room ${n}`, roomLbl:"Room", roomHelp:"Several training sessions at once: open this file in another tab and choose another room. The link stays the same; trainees choose their room when they arrive.",
+ linkLbl:"Link for the trainees", linkPh:"Paste the GitHub Pages address here, e.g. https://your-name.github.io/quiz-stagiaires/", copy:"Copy", copied:"Copied",
+ projectHelp:"Project this screen so everyone can see the questions. Click “Turn sound on” at the top to start the background music.",
+ nPlayers:n=>`<b>${n}</b> player${n>1?"s":""} connected`, timePerQ:"Time per question", secs:d=>`${d} seconds`, dblOpt:"Last question counts double!",
+ launch:"Start the game", testAlone:"Test alone", changeQuiz:"Change quiz", typeOnDevice:"Free answer in capital letters, type it on your device",
+ nAnswers:(a,n)=>`${a} / ${n} answers`, revealNow:"Reveal now", seeBoard:"Show score and ranking", nextQ:"Next question", podium:"Show the podium", newGame:"New game",
+ alsoOk:"Also accepted", noAnswers:"No answers.",
+ libPlayers:(n,r,c)=>`<b>${n} trainee${n>1?"s":""} already in room ${r}</b>: ${c} · click “Start” to open the game.`, libNone:r=>`Room ${r}: no trainees connected yet.`,
+ myQuiz:"My quizzes", newQuiz:"New quiz", libHelp:"Saved only on this computer, in this browser. Choose the quiz to start.",
+ qCount:(n,d)=>`${n} question${n>1?"s":""} · modified ${d}`, play:"Start", edit:"Edit", dup:"Duplicate", del:"Delete", confirmDel:"Confirm deletion",
+ exportAll:"Save all quizzes to a file", importF:"Restore from a file", notReady:"This quiz is not ready: ", copySuffix:" (copy)",
+ restored:n=>`${n} quiz${n>1?"zes":""} restored.`, badFile:"This file is not a quiz backup.", memFull:"Storage full: save to a file, then remove some images.",
+ saved:"Saved", saving:"Saving…", back:"← My quizzes", quizTitle:"Quiz title", up:"Move up", down:"Move down", qTextPh:"Question text",
+ changeImg:"Change image", addImg:"Add an image", removeImg:"Remove image", typeChoice:"Multiple choice", typeCases:"Tick boxes (several answers)", typeText:"Free answer in capitals",
+ expectPh:"Expected answer", altPh:"Other accepted spelling (optional)", txtHelp:"The trainee types the answer, automatically in capitals. Accents and spaces don't count: “AB 12” equals “AB12”.",
+ okAria:l=>`Correct answer ${l}`, rPh:(l,opt)=>`Answer ${l}${opt?" (optional)":""}`,
+ casesHelp:"Tick all the correct answers. The trainee must tick exactly the same ones, then submit: otherwise 0 points.",
+ choiceHelp:"Tick the correct answer. You can tick several: the trainee picks one, and each counts as correct.",
+ addQ:"Add a question", testQuiz:"Test this quiz alone", imgErr:"This image could not be read.", confirm:"Confirm",
+ errNoQ:"Add at least one question.", errEmpty:n=>`Question ${n}: the text is empty.`, errExpect:n=>`Question ${n}: enter the expected answer.`, err2:n=>`Question ${n}: at least 2 answers are needed.`, errOk:n=>`Question ${n}: tick the correct answer.`,
+ you:"You", scoreAfter:(i,n)=>`Score after question ${i} / ${n}`, finalScore:"See my final score", score:"Score", practiceDone:"Practice finished.", backRoom:"Back to the room",
+ yourAns:"your answer", timeUp:"Time's up", totalScore:"Total score",
+ offline:"Offline: practice mode", hostOnline:n=>`Host · room ${n} · online`, connected:n=>`Connected · room ${n}`, waitHost:"Waiting for the trainer…", roomUnavail:"Room unavailable", busyConn:n=>`Room ${n} already open elsewhere`,
+ chooseRoom:"Choose your room", chooseHelp:"Several quizzes are running right now. Ask your trainer which one is yours.",
+ CH:["Bear","Cat","Fox","Wolf","Rabbit","Panda","Raccoon","Mouse","Koala","Tiger","Frog","Chick","Owl","Monster","Robot","Dragon","Unicorn","Sun"],
+ AC:["None","Cap","Glasses","Sunglasses","Crown","Headphones","Bow tie","Beanie","Hard hat","Top hat","Wizard hat","Graduate","Cowboy","Propeller","Earmuffs","Flower crown","Hearts","Heart glasses","Ski goggles","Pirate","Moustache","Scarf","Bike helmet","Astronaut"]
+},
+de:{
+ title:"Teilnehmer-Quiz", colon:": ", lang:"Sprache", sndOn:"Ton an", sndOff:"Ton einschalten", connecting:"Verbindung…",
+ multi:"Mehrere richtige Antworten: Wähle eine, jede davon bringt die Punkte.",
+ cases:"Zum Ankreuzen: Kreuze alle richtigen Antworten an und bestätige. Punkte nur, wenn deine Auswahl genau stimmt.",
+ nobody:"Niemand", ansAria:(l,t)=>`Antwort ${l}: ${t}`, ansPh:"DEINE ANTWORT", ansPhAria:"Deine Antwort (Großbuchstaben)", validate:"Senden",
+ qOf:(i,n)=>`Frage ${i} / ${n}`, dblBadge:"Letzte Frage: doppelte Punkte!", pts:"Pkt.", noAnsSmall:"keine Antwort", zeroPt:"0 Pkt.", noPlayers:"Noch keine Spieler.",
+ getReady:"Macht euch bereit!", cdInfo:(n,s,d)=>`${n} Fragen · je ${s} s${d?" · letzte Frage zählt doppelt":""}`,
+ heroInfo:(n,s)=>`${n} Fragen, je ${s} Sekunden. `, rules:"Richtige Antwort: 50 bis 100 Punkte, je nach Schnelligkeit. Falsche Antwort: 0 Punkte.",
+ tabChar:"Figur", tabAcc:"Zubehör", firstName:"Dein Vorname", namePh:"z. B. Lena", avatar:"Dein Avatar", join:"Dem Spiel beitreten", practice:"Allein üben", joining:"Verbindung zum Raum…",
+ inRoom:"Geschafft, du bist im Raum! Dein Name erscheint auf dem Bildschirm des Trainers. Das Spiel beginnt, sobald es gestartet wird.", rename:"Name oder Avatar ändern",
+ sentTxt:v=>`Antwort gesendet: <b>${v}</b>. Warte, bis die Zeit abgelaufen ist…`, sent:"Antwort gesendet, warte, bis die Zeit abgelaufen ist…", validSel:"Auswahl bestätigen",
+ good:"Richtig!", noAnswer:"Keine Antwort", miss:"Falsch!", goodAns1:"Richtige Antwort", goodAnsN:"Richtige Antworten", or:" oder ", yourScore:"Deine Punkte", ansTime:"Antwortzeit",
+ rankAfter:i=>`Rangliste nach Frage ${i}`, meLine:(rk,n,sc)=>`Du bist <b>${rk}.</b> von ${n} mit <b>${sc} Punkten</b>`, final:"Endstand",
+ youHost:"Du leitest das Spiel", busy:n=>`Raum ${n} ist bereits in einem anderen Tab oder auf einem anderen Computer geöffnet: Die Teilnehmer sind dort verbunden, nicht hier. Schließe die andere Trainer-Seite (diese übernimmt dann automatisch) oder wähle einen anderen Raum.`,
+ room:n=>`Raum ${n}`, roomLbl:"Raum", roomHelp:"Mehrere Schulungen gleichzeitig: Öffne diese Datei in einem anderen Tab und wähle einen anderen Raum. Der Link bleibt gleich, die Teilnehmer wählen beim Ankommen ihren Raum.",
+ linkLbl:"Link für die Teilnehmer", linkPh:"Hier die GitHub-Pages-Adresse einfügen, z. B. https://dein-name.github.io/quiz-stagiaires/", copy:"Kopieren", copied:"Kopiert",
+ projectHelp:"Projiziere diesen Bildschirm, damit alle die Fragen sehen. Klicke oben auf „Ton einschalten“, um die Hintergrundmusik zu starten.",
+ nPlayers:n=>`<b>${n}</b> Spieler verbunden`, timePerQ:"Zeit pro Frage", secs:d=>`${d} Sekunden`, dblOpt:"Letzte Frage zählt doppelt!",
+ launch:"Spiel starten", testAlone:"Allein testen", changeQuiz:"Quiz wechseln", typeOnDevice:"Freie Antwort in Großbuchstaben, auf eurem Gerät eingeben",
+ nAnswers:(a,n)=>`${a} / ${n} Antworten`, revealNow:"Jetzt auflösen", seeBoard:"Punkte und Rangliste zeigen", nextQ:"Nächste Frage", podium:"Podium zeigen", newGame:"Neues Spiel",
+ alsoOk:"Ebenfalls akzeptiert", noAnswers:"Keine Antworten.",
+ libPlayers:(n,r,c)=>`<b>${n} Teilnehmer bereits in Raum ${r}</b>: ${c} · klicke auf „Starten“, um das Spiel zu öffnen.`, libNone:r=>`Raum ${r}: noch keine Teilnehmer verbunden.`,
+ myQuiz:"Meine Quiz", newQuiz:"Neues Quiz", libHelp:"Nur auf diesem Computer, in diesem Browser gespeichert. Wähle das Quiz, das du starten willst.",
+ qCount:(n,d)=>`${n} Frage${n>1?"n":""} · geändert am ${d}`, play:"Starten", edit:"Bearbeiten", dup:"Duplizieren", del:"Löschen", confirmDel:"Löschen bestätigen",
+ exportAll:"Alle Quiz in einer Datei sichern", importF:"Aus einer Datei wiederherstellen", notReady:"Dieses Quiz ist nicht fertig: ", copySuffix:" (Kopie)",
+ restored:n=>`${n} Quiz wiederhergestellt.`, badFile:"Diese Datei ist keine Quiz-Sicherung.", memFull:"Speicher voll: In eine Datei sichern und dann Bilder entfernen.",
+ saved:"Gespeichert", saving:"Speichern…", back:"← Meine Quiz", quizTitle:"Titel des Quiz", up:"Nach oben", down:"Nach unten", qTextPh:"Fragetext",
+ changeImg:"Bild ändern", addImg:"Bild hinzufügen", removeImg:"Bild entfernen", typeChoice:"Multiple Choice", typeCases:"Ankreuzen (mehrere Antworten)", typeText:"Freie Antwort in Großbuchstaben",
+ expectPh:"Erwartete Antwort", altPh:"Andere akzeptierte Schreibweise (optional)", txtHelp:"Der Teilnehmer tippt die Antwort, automatisch in Großbuchstaben. Akzente und Leerzeichen zählen nicht: „AB 12“ gilt als „AB12“.",
+ okAria:l=>`Richtige Antwort ${l}`, rPh:(l,opt)=>`Antwort ${l}${opt?" (optional)":""}`,
+ casesHelp:"Kreuze alle richtigen Antworten an. Der Teilnehmer muss genau dieselben ankreuzen und bestätigen, sonst 0 Punkte.",
+ choiceHelp:"Kreuze die richtige Antwort an. Du kannst mehrere ankreuzen: Der Teilnehmer wählt eine, und jede zählt als richtig.",
+ addQ:"Frage hinzufügen", testQuiz:"Dieses Quiz allein testen", imgErr:"Dieses Bild konnte nicht gelesen werden.", confirm:"Bestätigen",
+ errNoQ:"Füge mindestens eine Frage hinzu.", errEmpty:n=>`Frage ${n}: Der Text ist leer.`, errExpect:n=>`Frage ${n}: Gib die erwartete Antwort ein.`, err2:n=>`Frage ${n}: Es braucht mindestens 2 Antworten.`, errOk:n=>`Frage ${n}: Kreuze die richtige Antwort an.`,
+ you:"Du", scoreAfter:(i,n)=>`Punkte nach Frage ${i} / ${n}`, finalScore:"Mein Endergebnis zeigen", score:"Punkte", practiceDone:"Übung beendet.", backRoom:"Zurück zum Raum",
+ yourAns:"deine Antwort", timeUp:"Zeit abgelaufen", totalScore:"Gesamtpunkte",
+ offline:"Offline: Übungsmodus", hostOnline:n=>`Spielleitung · Raum ${n} · online`, connected:n=>`Verbunden · Raum ${n}`, waitHost:"Warten auf den Trainer…", roomUnavail:"Raum nicht verfügbar", busyConn:n=>`Raum ${n} bereits anderswo geöffnet`,
+ chooseRoom:"Wähle deinen Raum", chooseHelp:"Gerade laufen mehrere Quiz. Frag deinen Trainer, welcher deiner ist.",
+ CH:["Bär","Katze","Fuchs","Wolf","Hase","Panda","Waschbär","Maus","Koala","Tiger","Frosch","Küken","Eule","Monster","Roboter","Drache","Einhorn","Sonne"],
+ AC:["Keins","Kappe","Brille","Sonnenbrille","Krone","Kopfhörer","Fliege","Mütze","Bauhelm","Zylinder","Zauberhut","Absolvent","Cowboy","Propeller","Ohrenschützer","Blumenkranz","Herzen","Herzbrille","Skibrille","Pirat","Schnurrbart","Schal","Fahrradhelm","Astronaut"]
+}};
+const LANGS = {fr:"Français", en:"English", de:"Deutsch"};
+const t = (k, ...a) => { const v = I18N[LANG][k] ?? I18N.fr[k]; return typeof v==="function" ? v(...a) : v; };
+const fmtS = v => { const s=(+v).toFixed(1); return LANG==="en" ? s : s.replace(".",","); };
+const LOC = () => ({fr:"fr-FR", en:"en-GB", de:"de-DE"})[LANG];
+function applyLang(){
+  document.documentElement.lang = LANG; document.title = t("title");
+  const h=$("header h1"); if (h) h.textContent = t("title");
+  const sel=$("#langsel"); if (sel) { sel.value = LANG; sel.setAttribute("aria-label", t("lang")); }
+  sndLabel();
+  const c=$("#conn"); if (c && room) c.textContent = connTxt();
+}
+function connTxt(){ return H.connOk ? (isHost ? t("hostOnline",SALLE) : t("connected",SALLE)) : (isHost ? t("connecting") : t("waitHost")); }
+function setLang(l, save){
+  if (!(l in I18N) || l===LANG) return false;
+  LANG = l; if (save) try { localStorage.setItem("quiz-langue", l); } catch {}
+  applyLang(); return true;
+}
 const app = $("#app");
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const qHTML = q => (q.img&&IMG[q.img]?`<img class="qimg" src="${IMG[q.img]}" alt="">`:"") + `<h2 class="qtext">${esc(q.q)}</h2>`;
+const isMulti = q => q && !isTxt(q) && !isCases(q) && (q.multi===true || (Array.isArray(q.ok) && q.ok.length>1));
+const qHTML = q => (q.img&&IMG[q.img]?`<img class="qimg" src="${IMG[q.img]}" alt="">`:"") + `<h2 class="qtext">${esc(q.q)}</h2>` + (isMulti(q)?`<p class="multi">${t("multi")}</p>`:"") + (isCases(q)?`<p class="multi">${t("cases")}</p>`:"");
 let N = QUIZ.questions.length; const CD = 5000;
 const IS_HOST = false; // false dans la page joueurs (build.py)
+let LANG = (()=>{ try { const v=localStorage.getItem("quiz-langue"); if (v in I18N) return v; } catch {} if (IS_HOST) return "fr"; const n=(navigator.language||"fr").slice(0,2).toLowerCase(); return n in I18N ? n : "fr"; })();
 let DUR = QUIZ.duree * 1000;
 try { const v=+localStorage.getItem("quiz-duree"); if (v>=5 && v<=120) DUR=v*1000; } catch {}
 const DUREES=[10,15,20,30,45,60];
@@ -159,25 +307,34 @@ let room = null, isHost = false, myPeer = null, myName = "";
 let savedName = "";
 try { savedName = localStorage.getItem("quiz-pseudo") || ""; } catch {} // pré-remplit le prénom, mais le joueur passe toujours par l'écran prénom + avatar
 let S = {phase:"lobby", qi:-1, left:0, players:[], counts:[0,0,0,0], answered:0, correct:null}; // état reçu
-let localPick = null, recvAt = 0, solo = null;
+let localPick = null, localSel = [], recvAt = 0, solo = null;
 
 /* ===== Rendu ===== */
 const ansHTML = (qi, mode) => {
   const q = QUIZ.questions[qi];
-  return `<div class="answers">${q.r.map((t,i)=>{
+  return `<div class="answers">${q.r.map((tx,i)=>{
     let cl = `ans a${i}`;
-    if (mode.reveal) cl += i===mode.correct ? " good" : " dim";
-    if (mode.pick===i) cl += " pick";
+    if (mode.reveal) cl += okIn(mode.correct,i) ? " good" : " dim";
+    if (mode.pick===i || (Array.isArray(mode.pick) && mode.pick.includes(i))) cl += " pick";
+    const box = mode.cases ? `<span class="cbx">${Array.isArray(mode.pick)&&mode.pick.includes(i)?"☑":"☐"}</span>` : "";
     const n = mode.counts ? `<span class="n">${mode.counts[i]||0}</span>` : "";
-    if (mode.names) { const who = mode.names[i]||[]; return `<div class="${cl} hastip" tabindex="0">${SH[i]}<span>${esc(t)}</span>${n}<span class="tip" role="tooltip">${who.length?who.map(esc).join("<br>"):"Personne"}</span></div>`; }
-    return `<button class="${cl}" data-i="${i}" ${mode.click?"":"disabled"} aria-label="Réponse ${L[i]} : ${esc(t)}">${SH[i]}<span>${esc(t)}</span>${n}</button>`;
+    if (mode.names) { const who = mode.names[i]||[]; return `<div class="${cl} hastip" tabindex="0">${SH[i]}<span>${esc(tx)}</span>${n}<span class="tip" role="tooltip">${who.length?who.map(esc).join("<br>"):t("nobody")}</span></div>`; }
+    return `<button class="${cl}" data-i="${i}" ${mode.click?"":"disabled"} aria-label="${t("ansAria",L[i],esc(tx))}"${mode.cases?` aria-pressed="${Array.isArray(mode.pick)&&mode.pick.includes(i)}"`:""}>${box}${SH[i]}<span>${esc(tx)}</span>${n}</button>`;
   }).join("")}</div>`;
 };
-const timerHTML = (left) => `<div class="qhead"><span class="pill">Question ${S.qi+1} / ${N}</span>${isDouble(S.qi)?`<span class="dbl">Dernière question : points doublés !</span>`:""}<div class="timer" id="tm">${Math.ceil(left/1000)}</div></div><div class="bar"><i id="tb" style="width:${100*left/DUR}%"></i></div>`;
+const norm = v => String(v??"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[\s'".,;:!?()\-_]/g,"");
+const isTxt = q => q?.type==="texte";
+const isCases = q => q?.type==="cases";
+const sameSet = (a,b) => Array.isArray(a) && Array.isArray(b) && a.length===b.length && a.every(x=>b.includes(x));
+const okList = q => Array.isArray(q.ok) ? q.ok : [q.ok];
+const okIn = (c,i) => Array.isArray(c) ? c.includes(i) : c===i;
+const txtOK = (q, v) => q.r.some(a => norm(a) && norm(a)===norm(v));
+const txtInputHTML = () => `<form class="txtans" id="txtf"><input id="txtv" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="${t("ansPh")}" aria-label="${t("ansPhAria")}" style="text-transform:uppercase"><button>${t("validate")}</button></form>`;
+const timerHTML = (left) => `<div class="qhead"><span class="pill">${t("qOf",S.qi+1,N)}</span>${isDouble(S.qi)?`<span class="dbl">${t("dblBadge")}</span>`:""}<div class="timer" id="tm">${Math.ceil(left/1000)}</div></div><div class="bar"><i id="tb" style="width:${100*left/DUR}%"></i></div>`;
 const boardHTML = (players, max=999) => {
   const top = [...players].sort((a,b)=>b.score-a.score).slice(0,max);
   const best = Math.max(1, ...top.map(p=>p.score));
-  return `<div class="board">${top.map((p,i)=>`<div class="r ${p.peer===myPeer?"me":""}"><span class="pos">${i+1}</span><div class="who">${AV.svg(...(p.av||[0,0]))}<div><b>${esc(p.name)}</b><div class="w" style="width:${100*p.score/best}%"></div></div></div><span class="sc"><b>${p.score} pts${p.good!=null?` <span class="gd">(${p.good} / ${N})</span>`:""}</b>${p.last?`<small class="${p.last.ok?"ok":"ko"}">${p.last.ok?`+${p.last.pts} pts`:(p.last.t==null?"pas de réponse":"0 pt")}${p.last.t!=null?` · ${(+p.last.t).toFixed(1).replace(".",",")} s`:""}</small>`:""}</span></div>`).join("") || '<p class="muted">Aucun joueur pour l\'instant.</p>'}</div>`;
+  return `<div class="board">${top.map((p,i)=>`<div class="r ${p.peer===myPeer?"me":""}"><span class="pos">${i+1}</span><div class="who">${AV.svg(...(p.av||[0,0]))}<div><b>${esc(p.name)}</b><div class="w" style="width:${100*p.score/best}%"></div></div></div><span class="sc"><b>${p.score} ${t("pts")}${p.good!=null?` <span class="gd">(${p.good} / ${N})</span>`:""}</b>${p.last?`<small class="${p.last.ok?"ok":"ko"}">${p.last.ok?`+${p.last.pts} ${t("pts")}`:(p.last.t==null?t("noAnsSmall"):t("zeroPt"))}${p.last.t!=null?` · ${fmtS(p.last.t)} s`:""}</small>`:""}</span></div>`).join("") || `<p class="muted">${t("noPlayers")}</p>`}</div>`;
 };
 
 function render() {
@@ -187,9 +344,9 @@ function render() {
   renderPlayer();
 }
 
-const cdHTML = left => `<div class="card feedback cd"><p class="muted">${esc(QUIZ.titre)}</p><p class="cdn" id="cdn">${Math.max(1,Math.ceil(left/1000))}</p><p class="big">Préparez-vous !</p><p class="muted">${N} questions · ${DUR/1000} s chacune${DOUBLE?" · dernière question à points doublés":""}</p></div>`;
+const cdHTML = left => `<div class="card feedback cd"><p class="muted">${esc(QUIZ.titre)}</p><p class="cdn" id="cdn">${Math.max(1,Math.ceil(left/1000))}</p><p class="big">${t("getReady")}</p><p class="muted">${t("cdInfo",N,DUR/1000,DOUBLE)}</p></div>`;
 function heroHTML(inner) {
-  return `<section class="hero"><div><h2>${esc(QUIZ.titre)}</h2><p>${N?`${N} questions, ${DUR/1000} secondes chacune. `:""} Bonne réponse : de 50 à 100 points selon ta rapidité. Mauvaise réponse : 0 point.</p>${inner}</div>
+  return `<section class="hero"><div><h2>${esc(QUIZ.titre)}</h2><p>${N?t("heroInfo",N,DUR/1000):""} ${t("rules")}</p>${inner}</div>
   <div class="shapes" aria-hidden="true">${SH.map((s,i)=>`<div class="ans a${i}" style="min-height:0">${s}</div>`).join("")}</div></section>`;
 }
 
@@ -278,8 +435,8 @@ function dancerHTML(av, win){
   </svg>`;
 }
 function pickerHTML(){
-  const items = avTab===0 ? AV.CH.map((c,i)=>[i, AV.svg(i, myAv[1]), c[0], myAv[0]===i]) : AV.AC.map((c,i)=>[i, AV.svg(myAv[0], i), c[0], myAv[1]===i]);
-  return `<div class="avbig" id="avbig">${AV.svg(...myAv)}</div><div class="tabs"><button type="button" class="${avTab===0?"on":""}" data-tab="0">Personnage</button><button type="button" class="${avTab===1?"on":""}" data-tab="1">Accessoire</button></div><div class="grid">${items.map(([i,sv,n,on])=>`<button type="button" class="${on?"on":""}" data-i="${i}" aria-label="${esc(n)}" title="${esc(n)}">${sv}</button>`).join("")}</div>`;
+  const items = avTab===0 ? AV.CH.map((c,i)=>[i, AV.svg(i, myAv[1]), t("CH")[i]||c[0], myAv[0]===i]) : AV.AC.map((c,i)=>[i, AV.svg(myAv[0], i), t("AC")[i]||c[0], myAv[1]===i]);
+  return `<div class="avbig" id="avbig">${AV.svg(...myAv)}</div><div class="tabs"><button type="button" class="${avTab===0?"on":""}" data-tab="0">${t("tabChar")}</button><button type="button" class="${avTab===1?"on":""}" data-tab="1">${t("tabAcc")}</button></div><div class="grid">${items.map(([i,sv,n,on])=>`<button type="button" class="${on?"on":""}" data-i="${i}" aria-label="${esc(n)}" title="${esc(n)}">${sv}</button>`).join("")}</div>`;
 }
 function bindPicker(){
   const box = $("#picker"); if (!box) return;
@@ -292,32 +449,45 @@ function bindPicker(){
 function renderPlayer() {
   const me = S.players.find(p=>p.peer===myPeer);
   if (!myName || !room) {
-    app.innerHTML = heroHTML(`<form class="card" id="join"><label for="pseudo">Ton prénom</label><input id="pseudo" maxlength="16" autocomplete="nickname" value="${esc(myName||savedName)}" autocapitalize="words" placeholder="Ex. Camille"><label style="margin-top:14px">Ton avatar</label><div id="picker"></div><div class="row" style="margin-top:12px"><button type="submit" ${room?"":"disabled"}>Rejoindre la partie</button>${IS_HOST?`<button type="button" class="alt" id="solo">S'entraîner seul</button>`:""}</div><p class="muted" id="jmsg">${room?"":"Connexion à la salle en cours…"}</p></form>`);
+    app.innerHTML = heroHTML(`<form class="card" id="join"><label for="pseudo">${t("firstName")}</label><input id="pseudo" maxlength="16" autocomplete="nickname" value="${esc(myName||savedName)}" autocapitalize="words" placeholder="${t("namePh")}"><label style="margin-top:14px">${t("avatar")}</label><div id="picker"></div><div class="row" style="margin-top:12px"><button type="submit" ${room?"":"disabled"}>${t("join")}</button>${IS_HOST?`<button type="button" class="alt" id="solo">${t("practice")}</button>`:""}</div><p class="muted" id="jmsg">${room?"":t("joining")}</p></form>`);
     bindPicker();
     $("#join").addEventListener("submit", e => { e.preventDefault(); const v = $("#pseudo").value.trim().slice(0,16); if(!v) return; myName=v; try{localStorage.setItem("quiz-pseudo",v)}catch{} room.presence({name:v,a:null,av:myAv}); render(); });
     $("#solo")?.addEventListener("click", startSolo);
     return;
   }
   if (S.phase==="lobby") {
-    app.innerHTML = `<div class="card feedback"><div class="stagebox">${dancerHTML(me?.av||myAv)}</div><p class="big" style="margin-top:12px">${esc(myName)}</p><p class="muted">Et voilà, tu es dans la salle ! Ton prénom s'affiche sur l'écran du formateur. La partie démarre dès qu'il la lance.</p><div class="players" id="plist">${S.players.map(chip).join("")}</div><p><button class="alt" id="rename" style="margin-top:16px">Changer de prénom ou d'avatar</button></p></div>`;
+    app.innerHTML = `<div class="card feedback"><div class="stagebox">${dancerHTML(me?.av||myAv)}</div><p class="big" style="margin-top:12px">${esc(myName)}</p><p class="muted">${t("inRoom")}</p><div class="players" id="plist">${S.players.map(chip).join("")}</div><p><button class="alt" id="rename" style="margin-top:16px">${t("rename")}</button></p></div>`;
     $("#rename").addEventListener("click", ()=>{ savedName=myName; myName=""; room.presence({name:null}); render(); });
     return;
   }
   if (S.phase==="countdown") { app.innerHTML = cdHTML(S.left); return; }
   if (S.phase==="question") {
     const q = QUIZ.questions[S.qi];
-    app.innerHTML = timerHTML(S.left) + qHTML(q) + ansHTML(S.qi,{click:localPick===null, pick:localPick}) + (localPick!==null?`<p class="pill" style="text-align:center">Réponse envoyée, attends la fin du temps…</p>`:"");
+    if (isTxt(q)) {
+      app.innerHTML = timerHTML(S.left) + qHTML(q) + (localPick===null ? txtInputHTML() : `<p class="pill" style="text-align:center">${t("sentTxt",esc(localPick))}</p>`);
+      $("#txtf")?.addEventListener("submit", e => { e.preventDefault(); const v=$("#txtv").value.trim().toUpperCase().slice(0,40); if(!v||localPick!==null) return; localPick=v; room.presence({a:{q:S.qi,x:v}}); render(); });
+      $("#txtv")?.focus();
+      return;
+    }
+    if (isCases(q)) {
+      const done = localPick!==null;
+      app.innerHTML = timerHTML(S.left) + qHTML(q) + ansHTML(S.qi,{click:!done, cases:true, pick:done?localPick:localSel}) + (done?`<p class="pill" style="text-align:center">${t("sent")}</p>`:`<p style="text-align:center"><button id="valid" ${localSel.length?"":"disabled"}>${t("validSel")}</button></p>`);
+      app.querySelectorAll(".ans").forEach(b=>b.addEventListener("click",()=>{ if(localPick!==null) return; const i=+b.dataset.i; localSel = localSel.includes(i) ? localSel.filter(x=>x!==i) : [...localSel,i].sort(); render(); }));
+      $("#valid")?.addEventListener("click",()=>{ if(localPick!==null||!localSel.length) return; localPick=[...localSel]; room.presence({a:{q:S.qi,s:localPick}}); render(); });
+      return;
+    }
+    app.innerHTML = timerHTML(S.left) + qHTML(q) + ansHTML(S.qi,{click:localPick===null, pick:localPick}) + (localPick!==null?`<p class="pill" style="text-align:center">${t("sent")}</p>`:"");
     app.querySelectorAll(".ans").forEach(b=>b.addEventListener("click",()=>{ if(localPick!==null) return; localPick=+b.dataset.i; room.presence({a:{q:S.qi,i:localPick}}); render(); }));
     return;
   }
   if (S.phase==="reveal") {
     const last = me?.last;
-    app.innerHTML = `<div class="card feedback">${last?.ok?`<p class="big ok">Bonne réponse ! +${last.pts}</p>`:`<p class="big ko">${localPick===null?"Pas de réponse":"Raté !"}</p>`}<p class="muted">Bonne réponse : <b>${L[S.correct]}. ${esc(QUIZ.questions[S.qi].r[S.correct])}</b></p><p>Ton score : <b>${me?.score??0}</b></p>${last?.t!=null?`<p>Temps de réponse : <b>${(+last.t).toFixed(1).replace(".",",")} s</b></p>`:""}</div>` + `<div class="card"><h3 style="font-size:26px">Classement après la question ${S.qi+1}</h3>${boardHTML(S.players)}</div>`;
+    app.innerHTML = `<div class="card feedback">${last?.ok?`<p class="big ok">${t("good")} +${last.pts}</p>`:`<p class="big ko">${localPick===null?t("noAnswer"):t("miss")}</p>`}<p class="muted">${(S.correct||[]).length>1?t("goodAnsN"):t("goodAns1")}${t("colon")} <b>${isTxt(QUIZ.questions[S.qi]) ? esc(S.rep||"") : (S.correct||[]).map(c=>`${L[c]}. ${esc(QUIZ.questions[S.qi].r[c]??"")}`).join(isCases(QUIZ.questions[S.qi])?" + ":t("or"))}</b></p><p>${t("yourScore")}${t("colon")}<b>${me?.score??0}</b></p>${last?.t!=null?`<p>${t("ansTime")}${t("colon")}<b>${fmtS(last.t)} s</b></p>`:""}</div>` + `<div class="card"><h3 style="font-size:26px">${t("rankAfter",S.qi+1)}</h3>${boardHTML(S.players)}</div>`;
     return;
   }
   if (S.phase==="board") {
     const rk = rankOf(S.players, myPeer);
-    app.innerHTML = standHTML(S.players, `Classement après la question ${S.qi+1} / ${N}`, rk?`<p class="meline">Tu es <b>${rk}${rk===1?"er":"e"}</b> sur ${S.players.length} avec <b>${me?.score??0} points</b></p>`:"");
+    app.innerHTML = standHTML(S.players, t("rankAfter",`${S.qi+1} / ${N}`), rk?`<p class="meline">${t("meLine",rk,S.players.length,me?.score??0)}</p>`:"");
     return;
   }
   if (S.phase==="end") { app.innerHTML = endHTML(); return; }
@@ -350,8 +520,8 @@ function confetti(){
 }
 function endHTML() {
   const r = [...S.players].sort((a,b)=>b.score-a.score);
-  const col = i => `<div class="pcol">${r[i]?`<div class="pd" style="animation-delay:${i*.15}s">${dancerHTML(r[i].av||[0,0], i===0)}</div>`:""}<div class="pblk p${i+1}"><span class="pn">${i+1}</span>${r[i]?`<b>${esc(r[i].name)}</b><span>${r[i].score} pts</span>`:""}</div></div>`;
-  return `<div class="card"><h2 style="font-size:40px;text-align:center">Classement final</h2><div class="podium">${col(1)}${col(0)}${col(2)}</div>${boardHTML(r,50)}</div>`;
+  const col = i => `<div class="pcol">${r[i]?`<div class="pd" style="animation-delay:${i*.15}s">${dancerHTML(r[i].av||[0,0], i===0)}</div>`:""}<div class="pblk p${i+1}"><span class="pn">${i+1}</span>${r[i]?`<b>${esc(r[i].name)}</b><span>${r[i].score} ${t("pts")}</span>`:""}</div></div>`;
+  return `<div class="card"><h2 style="font-size:40px;text-align:center">${t("final")}</h2><div class="podium">${col(1)}${col(0)}${col(2)}</div>${boardHTML(r,50)}</div>`;
 }
 
 /* ===== Musique (générée en direct, Web Audio) ===== */
@@ -436,7 +606,7 @@ function syncMusic(){
   else if (ph==="lobby" || ph==="end") M.set("lobby");
   else M.set("off");
 }
-function sndLabel(){ const b=$("#snd"); if(b) b.textContent = M.on ? "Son activé" : "Activer le son"; }
+function sndLabel(){ const b=$("#snd"); if(b) b.textContent = M.on ? t("sndOn") : t("sndOff"); }
 
 /* ----- Animateur ----- */
 const H = {qStart:0, answers:{}, scores:{}, names:{}, timer:null};
@@ -461,14 +631,16 @@ function collect() {
   const now = Date.now(), A = H.answers[S.qi] ||= {};
   for (const p of (room?.peers()??[])) {
     const a = p.presence?.a;
-    if (!a || a.q!==S.qi || !Number.isInteger(a.i) || a.i<0 || a.i>3 || A[p.peer]) continue;
-    if (!H.names[p.peer]) continue;
+    if (!a || a.q!==S.qi || A[p.peer] || !H.names[p.peer]) continue;
+    if (isTxt(QUIZ.questions[S.qi])) { if (typeof a.x==="string" && a.x.trim()) A[p.peer] = {i:-1, x:a.x.trim().slice(0,40), t:now-H.qStart}; continue; }
+    if (isCases(QUIZ.questions[S.qi])) { if (Array.isArray(a.s) && a.s.length && a.s.length<=4 && a.s.every(n=>Number.isInteger(n)&&n>=0&&n<4)) A[p.peer] = {i:-1, s:[...new Set(a.s)], t:now-H.qStart}; continue; }
+    if (!Number.isInteger(a.i) || a.i<0 || a.i>3) continue;
     A[p.peer] = {i:a.i, t:now-H.qStart};
   }
 }
 function hostState() {
   const counts=[0,0,0,0]; const A = H.answers[S.qi]||{};
-  Object.values(A).forEach(x=>counts[x.i]++);
+  Object.values(A).forEach(x=>{ if (x.i>=0) counts[x.i]++; (x.s||[]).forEach(j=>counts[j]++); });
   S.players = hostPlayers(); S.counts = counts; S.answered = Object.keys(A).length;
   if (S.phase==="question") S.left = Math.max(0, H.qStart+DUR-Date.now());
   if (S.phase==="countdown") S.left = Math.max(0, H.cdEnd-Date.now());
@@ -478,7 +650,7 @@ function broadcast() {
   hostState();
   const players = S.players.map(p=>({peer:p.peer,name:p.name,av:p.av,good:p.good,score:p.score,last:p.last||null}));
   const cq = QUIZ.questions[S.qi];
-  room?.emit("state",{dbl:DOUBLE,titre:QUIZ.titre,n:N,qd:cq?{q:cq.q,r:cq.r,img:cq.img||null}:null,dur:DUR,phase:S.phase,qi:S.qi,left:S.left,players,counts:S.counts,answered:S.answered,correct:["reveal","board","end"].includes(S.phase)?S.correct:null})?.catch(()=>{});
+  room?.emit("state",{lang:LANG,dbl:DOUBLE,titre:QUIZ.titre,n:N,qd:cq?{q:cq.q,r:isTxt(cq)?[]:cq.r,type:isTxt(cq)?"texte":(isCases(cq)?"cases":null),multi:isMulti(cq),img:cq.img||null}:null,rep:isTxt(cq)&&["reveal","board","end"].includes(S.phase)?cq.r[0]:null,dur:DUR,phase:S.phase,qi:S.qi,left:S.left,players,counts:S.counts,answered:S.answered,correct:["reveal","board","end"].includes(S.phase)?S.correct:null})?.catch(()=>{});
 }
 function hostTick() {
   collect(); hostState();
@@ -493,11 +665,11 @@ function reveal() {
   collect();
   const q = QUIZ.questions[S.qi], A = H.answers[S.qi]||{}; H.lastRes={};
   for (const [peer,x] of Object.entries(A)) {
-    const ok = x.i===q.ok, pts = ok ? Math.round(100*(1-Math.min(x.t,DUR)/DUR/2)) * (isDouble(S.qi)?2:1) : 0;
+    const ok = isTxt(q) ? txtOK(q, x.x) : isCases(q) ? sameSet(x.s, okList(q)) : okList(q).includes(x.i), pts = ok ? Math.round(100*(1-Math.min(x.t,DUR)/DUR/2)) * (isDouble(S.qi)?2:1) : 0;
     H.scores[peer]=(H.scores[peer]||0)+pts; if (ok) (H.good ||= {})[peer]=(H.good[peer]||0)+1; H.lastRes[peer]={ok,pts,t:Math.round(Math.min(x.t,DUR)/100)/10};
   }
   for (const peer of Object.keys(H.names)) if(!H.lastRes[peer]) H.lastRes[peer]={ok:false,pts:0};
-  S.phase="reveal"; H.revAt=Date.now(); S.correct=q.ok; M.reveal(); broadcast(); renderHost();
+  S.phase="reveal"; H.revAt=Date.now(); S.correct=okList(q); M.reveal(); broadcast(); renderHost();
 }
 function linkFor(){ const u=playerUrl(); if(!u) return ""; return u.replace(/[?#].*$/,""); }
 function playerUrl(){ try{ const v=localStorage.getItem("quiz-lien"); if(v) return v; }catch{} return PLAYER_URL==="LIEN-JOUEURS"?"":PLAYER_URL; }
@@ -506,6 +678,7 @@ function showBoard(){ if(S.phase!=="reveal") return; S.phase="board"; broadcast(
 /* ===== Bibliothèque et éditeur de quiz (page animateur uniquement) =====
    Les quiz sont enregistrés dans ce navigateur (IndexedDB), jamais en ligne.
    « Sauvegarder dans un fichier » permet d'en garder une copie ou de changer d'ordinateur. */
+const SEEDS = [];
 const LIB = (() => {
   let db = null, list = null;
   const open = () => new Promise(res => {
@@ -523,11 +696,18 @@ const LIB = (() => {
       const q0 = {id:uid(), titre:QUIZ.titre, maj:Date.now(), questions:QUIZ.questions.map(q=>({q:q.q, r:[...q.r], ok:q.ok, img:q.img&&IMG[q.img]||null}))};
       list = [q0]; await save(q0);
     }
+    // Quiz fournis : ajoutés une seule fois (si tu en supprimes un, il ne revient pas)
+    for (const sq of SEEDS) { let done = false; try { done = localStorage.getItem("quiz-seed-"+sq.id)==="1" || localStorage.getItem("quiz-"+sq.id)==="1"; } catch {}
+      if (!done && !list.some(q=>q.id===sq.id)) await save(JSON.parse(JSON.stringify(sq)));
+      try { localStorage.setItem("quiz-seed-"+sq.id,"1"); } catch {} }
+    // Photo MLP2 plus nette (déc. 2026) : remplace l'ancienne dans le quiz d'origine, une seule fois
+    let fixed=false; try { fixed = localStorage.getItem("quiz-fix-mlp2")==="1"; } catch {}
+    if (!fixed) { for (const qz of list) { const q = qz.questions?.find(x=>x.q===QUIZ.questions[2].q && x.img); if (q && !qz.id.startsWith("seed-")) { q.img = IMG.mlp2; await save(qz); } } try { localStorage.setItem("quiz-fix-mlp2","1"); } catch {} }
     list.sort((a,b)=>a.titre.localeCompare(b.titre,"fr",{numeric:true}));
     return list;
   }
   async function save(q){ q.maj = Date.now(); if (!list.includes(q)) list.push(q);
-    if (db) await tx("readwrite", st => st.put(q)); else try { localStorage.setItem("quiz-lib", JSON.stringify(list)); } catch { alertMsg("Mémoire pleine : sauvegarde dans un fichier puis retire des images."); } }
+    if (db) await tx("readwrite", st => st.put(q)); else try { localStorage.setItem("quiz-lib", JSON.stringify(list)); } catch { alertMsg(t("memFull")); } }
   async function del(id){ list = list.filter(q=>q.id!==id); if (db) await tx("readwrite", st => st.delete(id)); else try { localStorage.setItem("quiz-lib", JSON.stringify(list)); } catch {} }
   const uid = () => "q" + Date.now().toString(36) + Math.random().toString(36).slice(2,7);
   return {load, save, del, uid, get list(){ return list||[]; }};
@@ -550,41 +730,44 @@ async function imgToData(file){
 
 function useQuiz(qz){
   QUIZ.titre = qz.titre || "Quiz";
+  { const m=/^(EN|DE|FR)\b/.exec(QUIZ.titre); if (m) setLang(m[1].toLowerCase(), true); }
   for (const k in IMG) delete IMG[k];
   QUIZ.questions = qz.questions.map((q,i) => { if (q.img) IMG["i"+i] = q.img; const r = q.r.map(s=>s.trim()); const keep = r.map((s,j)=>[s,j]).filter(([s])=>s);
-    return {q:q.q.trim(), r:keep.map(([s])=>s), ok:keep.findIndex(([,j])=>j===q.ok), img:q.img?"i"+i:null}; });
+    if (isTxt(q)) return {q:q.q.trim(), r:keep.map(([s])=>s), ok:-1, type:"texte", img:q.img?"i"+i:null};
+    return {q:q.q.trim(), r:keep.map(([s])=>s), ...(isCases(q)?{type:"cases"}:{}), ok:okList(q).map(o=>keep.findIndex(([,j])=>j===o)).filter(k=>k>=0), img:q.img?"i"+i:null}; });
   N = QUIZ.questions.length; H.quizId = qz.id;
   try { localStorage.setItem("quiz-dernier", qz.id); } catch {}
 }
 function checkQuiz(qz){
   const errs = [];
-  if (!qz.questions.length) errs.push("Ajoute au moins une question.");
+  if (!qz.questions.length) errs.push(t("errNoQ"));
   qz.questions.forEach((q,i) => {
     const n = i+1, filled = q.r.filter(s=>s.trim()).length;
-    if (!q.q.trim()) errs.push(`Question ${n} : le texte est vide.`);
-    if (filled < 2) errs.push(`Question ${n} : il faut au moins 2 réponses.`);
-    if (!q.r[q.ok]?.trim()) errs.push(`Question ${n} : coche la bonne réponse.`);
+    if (!q.q.trim()) errs.push(t("errEmpty",n));
+    if (isTxt(q)) { if (!filled) errs.push(t("errExpect",n)); return; }
+    if (filled < 2) errs.push(t("err2",n));
+    if (!okList(q).some(o=>q.r[o]?.trim())) errs.push(t("errOk",n));
   });
   return errs;
 }
 
-function libPlayersHTML(){ const pl=hostPlayers(); return pl.length ? `<b>${pl.length} stagiaire${pl.length>1?"s":""} déjà dans la salle ${SALLE}</b> : ${pl.map(chip).join(" ")} · clique sur « Lancer » pour ouvrir la partie.` : `Salle ${SALLE} : aucun stagiaire connecté pour l'instant.`; }
+function libPlayersHTML(){ const pl=hostPlayers(); return pl.length ? t("libPlayers",pl.length,SALLE,pl.map(chip).join(" ")) : t("libNone",SALLE); }
 async function renderLib(){
   const list = await LIB.load();
   if (H.view === "editor") return renderEditor();
-  app.innerHTML = `<section class="card lib"><div class="qhead"><h2 style="font-size:clamp(28px,4vw,40px)">Mes quiz</h2><button id="lnew">Nouveau quiz</button></div>
-    <p class="muted">Enregistrés uniquement sur cet ordinateur, dans ce navigateur. Choisis le quiz à lancer.</p>
-    <p class="err" id="libmsg" hidden></p>${H.busy?`<p class="warn">La salle ${SALLE} est déjà ouverte dans un autre onglet ou sur un autre ordinateur : les stagiaires y sont connectés, pas ici. Ferme l'autre page animateur (elle sera reprise ici automatiquement) ou choisis une autre salle.</p>`:""}<p class="waitp" id="libplayers">${libPlayersHTML()}</p>
-    <div class="qlist">${list.map(q=>`<div class="qitem ${q.id===H.quizId?"cur":""}"><div><b>${esc(q.titre)}</b><span class="muted">${q.questions.length} question${q.questions.length>1?"s":""} · modifié le ${new Date(q.maj).toLocaleDateString("fr-FR")}</span></div>
-      <div class="row"><button data-act="play" data-id="${q.id}">Lancer</button><button class="alt" data-act="edit" data-id="${q.id}">Modifier</button><button class="alt" data-act="dup" data-id="${q.id}">Dupliquer</button><button class="alt danger" data-act="del" data-id="${q.id}">Supprimer</button></div></div>`).join("")}</div>
-    <div class="row" style="margin-top:18px"><button class="alt" id="lexp">Sauvegarder tous les quiz dans un fichier</button><label class="alt btnlike" for="limp">Restaurer depuis un fichier</label><input type="file" id="limp" accept=".json,application/json" hidden></div></section>`;
-  $("#lnew").addEventListener("click", async () => { const q = {id:LIB.uid(), titre:"Nouveau quiz", questions:[{q:"",r:["","","",""],ok:0,img:null}]}; await LIB.save(q); H.editId=q.id; H.view="editor"; renderLib(); });
+  app.innerHTML = `<section class="card lib"><div class="qhead"><h2 style="font-size:clamp(28px,4vw,40px)">${t("myQuiz")}</h2><button id="lnew">${t("newQuiz")}</button></div>
+    <p class="muted">${t("libHelp")}</p>
+    <p class="err" id="libmsg" hidden></p>${H.busy?`<p class="warn">${t("busy",SALLE)}</p>`:""}<p class="waitp" id="libplayers">${libPlayersHTML()}</p>
+    <div class="qlist">${list.map(q=>`<div class="qitem ${q.id===H.quizId?"cur":""}"><div><b>${esc(q.titre)}</b><span class="muted">${t("qCount",q.questions.length,new Date(q.maj).toLocaleDateString(LOC()))}</span></div>
+      <div class="row"><button data-act="play" data-id="${q.id}">${t("play")}</button><button class="alt" data-act="edit" data-id="${q.id}">${t("edit")}</button><button class="alt" data-act="dup" data-id="${q.id}">${t("dup")}</button><button class="alt danger" data-act="del" data-id="${q.id}">${t("del")}</button></div></div>`).join("")}</div>
+    <div class="row" style="margin-top:18px"><button class="alt" id="lexp">${t("exportAll")}</button><label class="alt btnlike" for="limp">${t("importF")}</label><input type="file" id="limp" accept=".json,application/json" hidden></div></section>`;
+  $("#lnew").addEventListener("click", async () => { const q = {id:LIB.uid(), titre:t("newQuiz"), questions:[{q:"",r:["","","",""],ok:0,img:null}]}; await LIB.save(q); H.editId=q.id; H.view="editor"; renderLib(); });
   app.querySelectorAll("[data-act]").forEach(b => b.addEventListener("click", async () => {
     const q = list.find(x=>x.id===b.dataset.id); if (!q) return;
-    if (b.dataset.act==="play") { const e = checkQuiz(q); if (e.length) return alertMsg("Ce quiz n'est pas prêt : "+e.join(" ")); useQuiz(q); H.view=null; broadcast(); renderHost(); }
+    if (b.dataset.act==="play") { const e = checkQuiz(q); if (e.length) return alertMsg(t("notReady")+e.join(" ")); useQuiz(q); H.view=null; broadcast(); renderHost(); }
     if (b.dataset.act==="edit") { H.editId=q.id; H.view="editor"; renderLib(); }
-    if (b.dataset.act==="dup") { const c = JSON.parse(JSON.stringify(q)); c.id=LIB.uid(); c.titre=q.titre+" (copie)"; await LIB.save(c); renderLib(); }
-    if (b.dataset.act==="del") { if (b.dataset.sure) { await LIB.del(q.id); renderLib(); } else { b.dataset.sure="1"; b.textContent="Confirmer la suppression"; } }
+    if (b.dataset.act==="dup") { const c = JSON.parse(JSON.stringify(q)); c.id=LIB.uid(); c.titre=q.titre+t("copySuffix"); await LIB.save(c); renderLib(); }
+    if (b.dataset.act==="del") { if (b.dataset.sure) { await LIB.del(q.id); renderLib(); } else { b.dataset.sure="1"; b.textContent=t("confirmDel"); } }
   }));
   $("#lexp").addEventListener("click", () => {
     const blob = new Blob([JSON.stringify({format:"quiz-stagiaires", version:1, quiz:LIB.list}, null, 1)], {type:"application/json"});
@@ -595,26 +778,29 @@ async function renderLib(){
     try { const d = JSON.parse(await f.text()); const arr = Array.isArray(d?.quiz) ? d.quiz : [];
       let n = 0;
       for (const q of arr) { if (!q || typeof q.titre!=="string" || !Array.isArray(q.questions)) continue;
-        const clean = {id: typeof q.id==="string"&&/^[\w-]{1,40}$/.test(q.id) ? q.id : LIB.uid(), titre:q.titre.slice(0,80), questions:q.questions.filter(x=>x&&typeof x.q==="string"&&Array.isArray(x.r)).slice(0,60).map(x=>({q:x.q.slice(0,300), r:x.r.slice(0,4).map(s=>String(s??"").slice(0,150)).concat(["","","",""]).slice(0,4), ok:Number.isInteger(x.ok)&&x.ok>=0&&x.ok<4?x.ok:0, img:typeof x.img==="string"&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(x.img)?x.img:null}))};
+        const clean = {id: typeof q.id==="string"&&/^[\w-]{1,40}$/.test(q.id) ? q.id : LIB.uid(), titre:q.titre.slice(0,80), questions:q.questions.filter(x=>x&&typeof x.q==="string"&&Array.isArray(x.r)).slice(0,60).map(x=>({q:x.q.slice(0,300), r:x.r.slice(0,4).map(s=>String(s??"").slice(0,150)).concat(["","","",""]).slice(0,4), ok:Array.isArray(x.ok)?x.ok.filter(n=>Number.isInteger(n)&&n>=0&&n<4):(Number.isInteger(x.ok)&&x.ok>=0&&x.ok<4?x.ok:0), ...(["texte","cases"].includes(x.type)?{type:x.type}:{}), img:typeof x.img==="string"&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(x.img)?x.img:null}))};
         const old = LIB.list.find(x=>x.id===clean.id); if (old) Object.assign(old, clean), await LIB.save(old); else await LIB.save(clean); n++; }
-      renderLib(); setTimeout(()=>alertMsg(`${n} quiz restauré${n>1?"s":""}.`), 50);
-    } catch { alertMsg("Ce fichier n'est pas une sauvegarde de quiz."); }
+      renderLib(); setTimeout(()=>alertMsg(t("restored",n)), 50);
+    } catch { alertMsg(t("badFile")); }
   });
 }
 
 let edTimer = null;
 function renderEditor(){
   const qz = LIB.list.find(q=>q.id===H.editId); if (!qz) { H.view="library"; return renderLib(); }
-  const saveSoon = () => { clearTimeout(edTimer); edTimer = setTimeout(()=>{ LIB.save(qz); const s=$("#edsaved"); if(s) s.textContent="Enregistré"; }, 400); const s=$("#edsaved"); if(s) s.textContent="Enregistrement…"; };
-  app.innerHTML = `<section class="card ed"><div class="qhead"><button class="alt" id="edback">← Mes quiz</button><span class="muted" id="edsaved">Enregistré</span></div>
-    <label for="edtitle" style="margin-top:14px">Titre du quiz</label><input id="edtitle" maxlength="80" value="${esc(qz.titre)}">
+  const saveSoon = () => { clearTimeout(edTimer); edTimer = setTimeout(()=>{ LIB.save(qz); const s=$("#edsaved"); if(s) s.textContent=t("saved"); }, 400); const s=$("#edsaved"); if(s) s.textContent=t("saving"); };
+  app.innerHTML = `<section class="card ed"><div class="qhead"><button class="alt" id="edback">${t("back")}</button><span class="muted" id="edsaved">${t("saved")}</span></div>
+    <label for="edtitle" style="margin-top:14px">${t("quizTitle")}</label><input id="edtitle" maxlength="80" value="${esc(qz.titre)}">
     <div id="edqs">${qz.questions.map((q,i)=>`<div class="qed" data-k="${i}">
-      <div class="qhead"><h3>Question ${i+1}</h3><div class="row"><button class="alt sm" data-mv="-1" ${i?"":"disabled"} aria-label="Monter">↑</button><button class="alt sm" data-mv="1" ${i<qz.questions.length-1?"":"disabled"} aria-label="Descendre">↓</button><button class="alt sm danger" data-rm>Supprimer</button></div></div>
-      <textarea data-f="q" rows="2" maxlength="300" placeholder="Texte de la question">${esc(q.q)}</textarea>
-      <div class="edimg">${q.img?`<img src="${q.img}" alt="">`:""}<label class="alt btnlike sm">${q.img?"Changer l'image":"Ajouter une image"}<input type="file" accept="image/*" data-img hidden></label>${q.img?`<button class="alt sm" data-noimg>Retirer l'image</button>`:""}</div>
-      <div class="edans">${[0,1,2,3].map(j=>`<label class="eda a${j}"><input type="radio" name="ok${i}" data-ok="${j}" ${q.ok===j?"checked":""} aria-label="Bonne réponse ${L[j]}">${SH[j]}<input type="text" data-r="${j}" maxlength="150" value="${esc(q.r[j]||"")}" placeholder="Réponse ${L[j]}${j>1?" (facultative)":""}"></label>`).join("")}</div>
-      <p class="muted sm">Coche le rond de la bonne réponse.</p></div>`).join("")}</div>
-    <div class="row" style="margin-top:16px"><button id="edadd">Ajouter une question</button><button class="alt" id="edtest">Tester ce quiz seul</button></div><p class="err" id="ederr" hidden></p></section>`;
+      <div class="qhead"><h3>${t("qOf",i+1,qz.questions.length)}</h3><div class="row"><button class="alt sm" data-mv="-1" ${i?"":"disabled"} aria-label="${t("up")}">↑</button><button class="alt sm" data-mv="1" ${i<qz.questions.length-1?"":"disabled"} aria-label="${t("down")}">↓</button><button class="alt sm danger" data-rm>${t("del")}</button></div></div>
+      <textarea data-f="q" rows="2" maxlength="300" placeholder="${t("qTextPh")}">${esc(q.q)}</textarea>
+      <div class="edimg">${q.img?`<img src="${q.img}" alt="">`:""}<label class="alt btnlike sm">${q.img?t("changeImg"):t("addImg")}<input type="file" accept="image/*" data-img hidden></label>${q.img?`<button class="alt sm" data-noimg>${t("removeImg")}</button>`:""}</div>
+      <div class="row typ"><button type="button" class="sm ${!isTxt(q)&&!isCases(q)?"":"alt"}" data-type="choix">${t("typeChoice")}</button><button type="button" class="sm ${isCases(q)?"":"alt"}" data-type="cases">${t("typeCases")}</button><button type="button" class="sm ${isTxt(q)?"":"alt"}" data-type="texte">${t("typeText")}</button></div>
+      ${isTxt(q) ? `<div class="edans">${[0,1,2,3].map(j=>`<label class="eda txt"><input type="text" data-r="${j}" maxlength="150" value="${esc(q.r[j]||"")}" placeholder="${j?t("altPh"):t("expectPh")}" style="text-transform:uppercase"></label>`).join("")}</div>
+      <p class="muted sm">${t("txtHelp")}</p>`
+      : `<div class="edans">${[0,1,2,3].map(j=>`<label class="eda a${j}"><input type="checkbox" data-ok="${j}" ${okList(q).includes(j)?"checked":""} aria-label="${t("okAria",L[j])}">${SH[j]}<input type="text" data-r="${j}" maxlength="150" value="${esc(q.r[j]||"")}" placeholder="${t("rPh",L[j],j>1)}"></label>`).join("")}</div>
+      <p class="muted sm">${isCases(q)?t("casesHelp"):t("choiceHelp")}</p>`}</div>`).join("")}</div>
+    <div class="row" style="margin-top:16px"><button id="edadd">${t("addQ")}</button><button class="alt" id="edtest">${t("testQuiz")}</button></div><p class="err" id="ederr" hidden></p></section>`;
   $("#edback").addEventListener("click", () => { clearTimeout(edTimer); LIB.save(qz); H.view="library"; renderLib(); });
   $("#edtitle").addEventListener("input", e => { qz.titre = e.target.value.slice(0,80); saveSoon(); });
   $("#edadd").addEventListener("click", () => { qz.questions.push({q:"",r:["","","",""],ok:0,img:null}); LIB.save(qz); renderEditor(); app.querySelector(".qed:last-child textarea")?.focus(); });
@@ -623,16 +809,25 @@ function renderEditor(){
   box.addEventListener("input", e => { const card = e.target.closest(".qed"); if (!card) return; const q = qz.questions[+card.dataset.k];
     if (e.target.dataset.f==="q") q.q = e.target.value; else if (e.target.dataset.r!=null) q.r[+e.target.dataset.r] = e.target.value; else return; saveSoon(); });
   box.addEventListener("change", async e => { const card = e.target.closest(".qed"); if (!card) return; const q = qz.questions[+card.dataset.k];
-    if (e.target.dataset.ok!=null) { q.ok = +e.target.dataset.ok; saveSoon(); }
-    if (e.target.dataset.img!=null && e.target.files[0]) { try { q.img = await imgToData(e.target.files[0]); await LIB.save(qz); renderEditor(); } catch { const m=$("#ederr"); m.textContent="Cette image n'a pas pu être lue."; m.hidden=false; } } });
+    if (e.target.dataset.ok!=null) { const sel=[...card.querySelectorAll("[data-ok]:checked")].map(x=>+x.dataset.ok); q.ok = sel.length===1 ? sel[0] : sel; saveSoon(); }
+    if (e.target.dataset.img!=null && e.target.files[0]) { try { q.img = await imgToData(e.target.files[0]); await LIB.save(qz); renderEditor(); } catch { const m=$("#ederr"); m.textContent=t("imgErr"); m.hidden=false; } } });
   box.addEventListener("click", async e => { const b = e.target.closest("button"); if (!b) return; const card = b.closest(".qed"); const k = +card.dataset.k;
     if (b.dataset.mv) { const t = k + +b.dataset.mv; [qz.questions[k], qz.questions[t]] = [qz.questions[t], qz.questions[k]]; }
-    else if (b.dataset.rm!=null) { if (!b.dataset.sure) { b.dataset.sure="1"; b.textContent="Confirmer"; return; } qz.questions.splice(k,1); }
-    else if (b.dataset.noimg!=null) qz.questions[k].img = null; else return;
+    else if (b.dataset.rm!=null) { if (!b.dataset.sure) { b.dataset.sure="1"; b.textContent=t("confirm"); return; } qz.questions.splice(k,1); }
+    else if (b.dataset.noimg!=null) qz.questions[k].img = null;
+    else if (b.dataset.type) { const q=qz.questions[k], want=b.dataset.type, cur=isTxt(q)?"texte":isCases(q)?"cases":"choix"; if (want===cur) return; if ((want==="texte")!==(cur==="texte")) [q.r, q.rAutre] = [q.rAutre||["","","",""], q.r]; if (want==="choix") delete q.type; else q.type=want; }
+    else return;
     await LIB.save(qz); renderEditor(); });
 }
 
-function answerNames(){ const out=[[],[],[],[]], A=H.answers[S.qi]||{}; for (const [peer,x] of Object.entries(A)) { const nm=H.names[peer]; if (nm && out[x.i]) out[x.i].push(nm); } out.forEach(a=>a.sort((u,v)=>u.localeCompare(v,"fr"))); return out; }
+function txtRevealHTML(q){
+  const A=H.answers[S.qi]||{}, g=new Map();
+  for (const [peer,x] of Object.entries(A)) { const k=norm(x.x); if(!g.has(k)) g.set(k,{txt:x.x, ok:txtOK(q,x.x), who:[]}); g.get(k).who.push(H.names[peer]||"?"); }
+  const rows=[...g.values()].sort((a,b)=>b.ok-a.ok||b.who.length-a.who.length);
+  return `<div class="card txtrev"><p class="muted" style="margin:0">${t("goodAns1")}</p><p class="big ok">${esc(q.r[0])}</p>${q.r.length>1?`<p class="muted">${t("alsoOk")}${t("colon")}${q.r.slice(1).map(esc).join(", ")}</p>`:""}
+    <div class="board">${rows.map(r=>`<div class="r"><span class="pos ${r.ok?"ok":"ko"}">${r.ok?"✓":"✗"}</span><b>${esc(r.txt)}</b><span>${r.who.map(esc).join(", ")}</span></div>`).join("")||`<p class="muted">${t("noAnswers")}</p>`}</div></div>`;
+}
+function answerNames(){ const out=[[],[],[],[]], A=H.answers[S.qi]||{}; for (const [peer,x] of Object.entries(A)) { const nm=H.names[peer]; if (nm && out[x.i]) out[x.i].push(nm); if (nm) (x.s||[]).forEach(j=>out[j]?.push(nm)); } out.forEach(a=>a.sort((u,v)=>u.localeCompare(v,"fr"))); return out; }
 function renderHost() {
   if (S.phase==="lobby" && H.view && !solo) { renderLib(); return; }
   syncMusic();
@@ -640,19 +835,19 @@ function renderHost() {
   const nb = S.players.length;
   let body = "";
   if (S.phase==="lobby") {
-    body = heroHTML(`<div class="card"><h3 style="font-size:24px">Tu es l'animateur</h3>${H.busy?`<p class="warn">La salle ${SALLE} est déjà ouverte dans un autre onglet ou sur un autre ordinateur : les stagiaires y sont connectés, pas ici. Ferme l'autre page animateur (elle sera reprise ici automatiquement) ou choisis une autre salle.</p>`:""}<div class="row" style="margin-bottom:12px"><label for="salle" style="margin:0">Salle</label><select id="salle">${[1,2,3,4,5].map(n=>`<option value="${n}" ${n===SALLE?"selected":""}>Salle ${n}</option>`).join("")}</select><span class="muted">Plusieurs formations en même temps : ouvre ce fichier dans un autre onglet et choisis une autre salle. Le lien reste le même, les stagiaires choisiront leur salle en arrivant.</span></div><label for="plink">Lien à donner aux stagiaires</label><div class="link"><input id="plink" value="${esc(linkFor())}" placeholder="Colle ici l'adresse GitHub Pages, ex. https://ton-nom.github.io/quiz-stagiaires/"><button class="alt" type="button" id="cp">Copier</button></div><p class="muted"> Projette cet écran pour que tout le monde voie les questions. Clique sur « Activer le son » en haut pour lancer la musique d'ambiance.</p><p><b>${nb}</b> joueur${nb>1?"s":""} connecté${nb>1?"s":""}</p><div class="players">${S.players.map(chip).join("")}</div><div class="row" style="margin-top:16px"><label for="dur" style="margin:0">Temps par question</label><select id="dur">${DUREES.map(d=>`<option value="${d}" ${d*1000===DUR?"selected":""}>${d} secondes</option>`).join("")}</select></div><label class="chk"><input type="checkbox" id="dbl" ${DOUBLE?"checked":""}> Dernière question compte double !</label><div class="row" style="margin-top:16px"><button id="go" ${nb?"":"disabled"}>Lancer la partie</button><button class="alt" id="solo">Tester seul</button><button class="alt" id="chq">Changer de quiz</button></div></div>`);
+    body = heroHTML(`<div class="card"><h3 style="font-size:24px">${t("youHost")}</h3>${H.busy?`<p class="warn">${t("busy",SALLE)}</p>`:""}<div class="row" style="margin-bottom:12px"><label for="salle" style="margin:0">${t("roomLbl")}</label><select id="salle">${[1,2,3,4,5].map(n=>`<option value="${n}" ${n===SALLE?"selected":""}>${t("room",n)}</option>`).join("")}</select><span class="muted">${t("roomHelp")}</span></div><label for="plink">${t("linkLbl")}</label><div class="link"><input id="plink" value="${esc(linkFor())}" placeholder="${t("linkPh")}"><button class="alt" type="button" id="cp">${t("copy")}</button></div><p class="muted">${t("projectHelp")}</p><p>${t("nPlayers",nb)}</p><div class="players">${S.players.map(chip).join("")}</div><div class="row" style="margin-top:16px"><label for="dur" style="margin:0">${t("timePerQ")}</label><select id="dur">${DUREES.map(d=>`<option value="${d}" ${d*1000===DUR?"selected":""}>${t("secs",d)}</option>`).join("")}</select></div><label class="chk"><input type="checkbox" id="dbl" ${DOUBLE?"checked":""}> ${t("dblOpt")}</label><div class="row" style="margin-top:16px"><button id="go" ${nb?"":"disabled"}>${t("launch")}</button><button class="alt" id="solo">${t("testAlone")}</button><button class="alt" id="chq">${t("changeQuiz")}</button></div></div>`);
   } else if (S.phase==="countdown") {
     body = cdHTML(S.left);
   } else if (S.phase==="question") {
     const q = QUIZ.questions[S.qi];
-    body = timerHTML(S.left) + qHTML(q) + ansHTML(S.qi,{}) + `<div class="row" style="justify-content:space-between"><span class="pill">${S.answered} / ${nb} réponses</span><button class="alt" id="rv">Révéler maintenant</button></div>`;
+    body = timerHTML(S.left) + qHTML(q) + (isTxt(q) ? `<div class="card feedback"><p class="big">${t("typeOnDevice")}</p></div>` : ansHTML(S.qi,{})) + `<div class="row" style="justify-content:space-between"><span class="pill">${t("nAnswers",S.answered,nb)}</span><button class="alt" id="rv">${t("revealNow")}</button></div>`;
   } else if (S.phase==="reveal") {
     const q = QUIZ.questions[S.qi];
-    body = qHTML(q) + ansHTML(S.qi,{reveal:true,correct:S.correct,counts:S.counts,names:answerNames()}) + `<p style="text-align:center"><button id="bd">Voir le score et le classement</button></p>`;
+    body = qHTML(q) + (isTxt(q) ? txtRevealHTML(q) : ansHTML(S.qi,{reveal:true,correct:S.correct,counts:S.counts,names:answerNames()})) + `<p style="text-align:center"><button id="bd">${t("seeBoard")}</button></p>`;
   } else if (S.phase==="board") {
-    body = standHTML(S.players, `Classement après la question ${S.qi+1} / ${N}`) + `<p style="text-align:center"><button id="nx">${S.qi+1<N?"Question suivante":"Voir le podium"}</button></p>`;
+    body = standHTML(S.players, t("rankAfter",`${S.qi+1} / ${N}`)) + `<p style="text-align:center"><button id="nx">${S.qi+1<N?t("nextQ"):t("podium")}</button></p>`;
   } else {
-    body = endHTML() + `<p style="text-align:center"><button class="alt" id="again">Nouvelle partie</button></p>`;
+    body = endHTML() + `<p style="text-align:center"><button class="alt" id="again">${t("newGame")}</button></p>`;
   }
   app.innerHTML = body;
   $("#go")?.addEventListener("click",()=>{ M.enable(); sndLabel(); H.scores={}; H.answers={}; H.good={}; H.cdEnd=Date.now()+CD; S.phase="countdown"; S.qi=-1; lastBeep=null; broadcast(); renderHost(); });
@@ -660,7 +855,7 @@ function renderHost() {
   $("#plink")?.addEventListener("input",e=>{ try{localStorage.setItem("quiz-lien",e.target.value.trim().replace(/[?#].*$/,""))}catch{} });
   $("#dbl")?.addEventListener("change",e=>{ DOUBLE=e.target.checked; try{localStorage.setItem("quiz-double",DOUBLE?"1":"0")}catch{} broadcast(); });
   $("#salle")?.addEventListener("change",e=>{ const q=new URLSearchParams(location.search); q.set("salle",e.target.value); location.search=q.toString(); });
-  $("#cp")?.addEventListener("click",()=>{ const v=$("#plink").value.trim(); try{localStorage.setItem("quiz-lien",v.replace(/[?#].*$/,""))}catch{} navigator.clipboard?.writeText(v).then(()=>{$("#cp").textContent="Copié"}).catch(()=>{}); });
+  $("#cp")?.addEventListener("click",()=>{ const v=$("#plink").value.trim(); try{localStorage.setItem("quiz-lien",v.replace(/[?#].*$/,""))}catch{} navigator.clipboard?.writeText(v).then(()=>{$("#cp").textContent=t("copied")}).catch(()=>{}); });
   $("#chq")?.addEventListener("click",()=>{ H.view="library"; renderHost(); });
   $("#solo")?.addEventListener("click",startSolo);
   $("#rv")?.addEventListener("click",reveal);
@@ -674,22 +869,24 @@ function startSolo(){ solo={qi:0,score:0,pick:null,start:Date.now(),phase:"quest
 function renderSolo(){
   const q = QUIZ.questions[solo.qi];
   if (solo.phase==="board") {
-    app.innerHTML = standHTML([{peer:"solo",name:myName||"Toi",av:myAv,good:solo.good||0,score:solo.score,last:{ok:solo.gain>0,pts:solo.gain,t:solo.t??null}}], `Score après la question ${solo.qi+1} / ${N}`) + `<p style="text-align:center"><button id="nx">${solo.qi+1<N?"Question suivante":"Voir mon score final"}</button></p>`;
+    app.innerHTML = standHTML([{peer:"solo",name:myName||t("you"),av:myAv,good:solo.good||0,score:solo.score,last:{ok:solo.gain>0,pts:solo.gain,t:solo.t??null}}], t("scoreAfter",solo.qi+1,N)) + `<p style="text-align:center"><button id="nx">${solo.qi+1<N?t("nextQ"):t("finalScore")}</button></p>`;
     $("#nx").addEventListener("click",()=>{ if(solo.qi+1<N){solo.qi++;solo.pick=null;solo.phase="question";solo.start=Date.now();} else solo.phase="end"; render(); });
     return;
   }
   if (solo.phase==="end") {
-    app.innerHTML = `<div class="card feedback"><p class="big">Score : ${solo.score}</p><p class="muted">Entraînement terminé.</p><button id="back">Revenir à la salle</button></div>`;
+    app.innerHTML = `<div class="card feedback"><p class="big">${t("score")}${t("colon")}${solo.score}</p><p class="muted">${t("practiceDone")}</p><button id="back">${t("backRoom")}</button></div>`;
     $("#back").addEventListener("click",()=>{solo=null;render();}); return;
   }
   const left = Math.max(0, solo.start+DUR-Date.now());
   S.qi = solo.qi;
   const rev = solo.phase==="reveal";
-  app.innerHTML = (rev?"":timerHTML(left)) + qHTML(q) + ansHTML(solo.qi,{click:!rev,reveal:rev,correct:q.ok,pick:solo.pick}) + (rev?`<div class="card feedback">${solo.gain?`<p class="big ok">Bonne réponse ! +${solo.gain}</p>`:`<p class="big ko">${solo.pick===null?"Temps écoulé":"Raté !"}</p>`}<p>Score total : <b>${solo.score}</b></p>${solo.t!=null?`<p>Temps de réponse : <b>${(+solo.t).toFixed(1).replace(".",",")} s</b></p>`:""}<button id="bd">Voir le score et le classement</button></div>`:"");
-  app.querySelectorAll(".ans").forEach(b=>b.addEventListener("click",()=>{ if(rev) return; soloAnswer(+b.dataset.i); }));
+  app.innerHTML = (rev?"":timerHTML(left)) + qHTML(q) + (isTxt(q) ? (rev ? `<div class="card feedback"><p class="muted">${t("goodAns1")}${t("colon")}<b>${esc(q.r[0])}</b>${solo.pick?` · ${t("yourAns")}${t("colon")}<b>${esc(solo.pick)}</b>`:""}</p></div>` : txtInputHTML()) : ansHTML(solo.qi,{click:!rev,reveal:rev,correct:okList(q),cases:isCases(q),pick:isCases(q)&&!rev?(solo.sel||=[]):solo.pick})) + (isCases(q)&&!rev?`<p style="text-align:center"><button id="valid" ${solo.sel.length?"":"disabled"}>${t("validSel")}</button></p>`:"") + (rev?`<div class="card feedback">${solo.gain?`<p class="big ok">${t("good")} +${solo.gain}</p>`:`<p class="big ko">${solo.pick===null?t("timeUp"):t("miss")}</p>`}<p>${t("totalScore")}${t("colon")}<b>${solo.score}</b></p>${solo.t!=null?`<p>${t("ansTime")}${t("colon")}<b>${fmtS(solo.t)} s</b></p>`:""}<button id="bd">${t("seeBoard")}</button></div>`:"");
+  app.querySelectorAll(".ans").forEach(b=>b.addEventListener("click",()=>{ if(rev) return; const i=+b.dataset.i; if(isCases(q)){ solo.sel = solo.sel.includes(i)?solo.sel.filter(x=>x!==i):[...solo.sel,i].sort(); render(); } else soloAnswer(i); }));
+  $("#valid")?.addEventListener("click",()=>{ if(!rev && solo.sel?.length) soloAnswer([...solo.sel]); });
+  $("#txtf")?.addEventListener("submit", e => { e.preventDefault(); const v=$("#txtv").value.trim().toUpperCase().slice(0,40); if(v) soloAnswer(v); }); if(!rev) $("#txtv")?.focus();
   $("#bd")?.addEventListener("click",()=>{ solo.phase="board"; render(); });
 }
-function soloAnswer(i){ const q=QUIZ.questions[solo.qi]; const t=Date.now()-solo.start; solo.pick=i; solo.t=Math.round(Math.min(t,DUR)/100)/10; solo.gain = i===q.ok ? Math.round(100*(1-Math.min(t,DUR)/DUR/2)) * (isDouble(solo.qi)?2:1) : 0; solo.score+=solo.gain; if (solo.gain) solo.good=(solo.good||0)+1; solo.phase="reveal"; M.jingle(i===q.ok); render(); }
+function soloAnswer(i){ const q=QUIZ.questions[solo.qi]; const t=Date.now()-solo.start; solo.pick=i; solo.t=Math.round(Math.min(t,DUR)/100)/10; solo.sel=[]; solo.gain = (isTxt(q) ? txtOK(q,i) : isCases(q) ? sameSet(i, okList(q)) : okList(q).includes(i)) ? Math.round(100*(1-Math.min(t,DUR)/DUR/2)) * (isDouble(solo.qi)?2:1) : 0; solo.score+=solo.gain; if (solo.gain) solo.good=(solo.good||0)+1; solo.phase="reveal"; M.jingle(solo.gain>0); render(); }
 
 /* Minuteur local (affichage fluide) */
 setInterval(()=>{
@@ -707,7 +904,10 @@ setInterval(()=>{
   const t=$("#tm"),b=$("#tb"); if(t){t.textContent=Math.ceil(left/1000); b.style.width=100*left/DUR+"%";}
 },250);
 
+document.addEventListener("input", e => { if (e.target.id==="txtv") { const el=e.target, p=el.selectionStart; el.value=el.value.toUpperCase(); try{el.setSelectionRange(p,p)}catch{} } });
 $("#snd").addEventListener("click",()=>{ M.toggle(); sndLabel(); syncMusic(); });
+if (IS_HOST) { const ls=$("#langsel"); ls.classList.remove("hidden"); ls.addEventListener("change", e => { if (setLang(e.target.value, true)) { if (!solo && S.phase!=="question") broadcast(); render(); } }); }
+applyLang();
 render();
 
 /* ===== Réseau sans compte : PeerJS (WebRTC) =====
@@ -749,7 +949,7 @@ function makeRoom(host){
         });
         peer.on("disconnected", () => { setConn(false); setTimeout(()=>{ try{peer.reconnect()}catch{} }, 1500); });
         peer.on("error", e => {
-          if (e.type==="unavailable-id") { peer.destroy(); if (!H.busy) { H.busy=true; done(); setTimeout(()=>{ $("#conn").textContent="Salle "+SALLE+" déjà ouverte ailleurs"; render(); }, 50); } setTimeout(()=>start(tries+1), 3000); }
+          if (e.type==="unavailable-id") { peer.destroy(); if (!H.busy) { H.busy=true; done(); setTimeout(()=>{ $("#conn").textContent=t("busyConn",SALLE); render(); }, 50); } setTimeout(()=>start(tries+1), 3000); }
           else if (e.type==="network" || e.type==="server-error" || e.type==="socket-error") setConn(false);
         });
       };
@@ -774,10 +974,10 @@ function makeRoom(host){
         setTimeout(() => {
           const drop = keep => tries.forEach(c => { if (c!==keep) try{c.close()}catch{} });
           found.sort((x,y)=>x.n-y.n);
-          if (!found.length) { drop(null); setConn(false); $("#conn").textContent="En attente de l'animateur…"; setTimeout(probe, 3000); return; }
+          if (!found.length) { drop(null); setConn(false); $("#conn").textContent=t("waitHost"); setTimeout(probe, 3000); return; }
           if (found.length===1) { drop(found[0].c); adopt(found[0].n, found[0].c); return; }
           const box = document.createElement("div"); box.className="chooser";
-          box.innerHTML = `<div class="card"><h2 style="font-size:32px">Choisis ta salle</h2><p class="muted">Plusieurs quiz ont lieu en ce moment. Demande à ton formateur laquelle est la tienne.</p><div class="row">${found.map(f=>`<button data-n="${f.n}">Salle ${f.n}</button>`).join("")}</div></div>`;
+          box.innerHTML = `<div class="card"><h2 style="font-size:32px">${t("chooseRoom")}</h2><p class="muted">${t("chooseHelp")}</p><div class="row">${found.map(f=>`<button data-n="${f.n}">${t("room",f.n)}</button>`).join("")}</div></div>`;
           document.body.append(box);
           box.querySelectorAll("button").forEach(btn => btn.addEventListener("click", () => {
             const f = found.find(x=>x.n===+btn.dataset.n); box.remove(); drop(f.c);
@@ -800,8 +1000,8 @@ function makeRoom(host){
   if (isHost) H.view = "library";
   render();
   try { room = await makeRoom(isHost); } catch { room = null; }
-  if (!room) { conn.textContent = "Hors ligne : mode entraînement"; render(); return; }
-  room.onConnection(c => { conn.textContent = c ? (isHost ? "Animateur · salle "+SALLE+" · en ligne" : "Connecté · salle "+SALLE) : (isHost ? "Connexion…" : "En attente de l'animateur…"); conn.classList.toggle("ok", c); }, () => { conn.textContent="Salle indisponible"; });
+  if (!room) { conn.textContent = t("offline"); render(); return; }
+  room.onConnection(c => { H.connOk = c; conn.textContent = connTxt(); conn.classList.toggle("ok", c); }, () => { conn.textContent=t("roomUnavail"); });
   room.onPeers(ch => {
     const me = ch.peers.find(p=>p.sameTab); if (me) myPeer = me.peer;
     if (isHost) { if (ch.joined.length) { sendImg(); broadcast(); } if (S.phase==="lobby") { hostState(); if(!solo && !H.view) renderHost(); else if (H.view==="library" && $("#libplayers")) $("#libplayers").innerHTML = libPlayersHTML(); } else collect(); }
@@ -819,16 +1019,20 @@ function makeRoom(host){
         if (typeof d.titre==="string") QUIZ.titre=d.titre.slice(0,80);
         if (Number.isInteger(d.n) && d.n>0 && d.n<=100) N=d.n;
         const qd=d.qd; if (Number.isInteger(d.qi) && d.qi>=0 && d.qi<N && qd && typeof qd.q==="string" && Array.isArray(qd.r))
-          QUIZ.questions[d.qi]={q:qd.q.slice(0,300), r:qd.r.slice(0,4).map(x=>String(x).slice(0,150)), img:typeof qd.img==="string"?qd.img:null};
+          QUIZ.questions[d.qi]={q:qd.q.slice(0,300), r:qd.r.slice(0,4).map(x=>String(x).slice(0,150)), type:["texte","cases"].includes(qd.type)?qd.type:null, multi:qd.multi===true, img:typeof qd.img==="string"?qd.img:null};
       }
       const prevQ = S.qi, prevPhase = S.phase;
       S = {phase:["lobby","countdown","question","reveal","board","end"].includes(d.phase)?d.phase:"lobby", qi:Number.isInteger(d.qi)?Math.min(Math.max(d.qi,-1),N-1):-1, left:+d.left||0,
            players:Array.isArray(d.players)?d.players.filter(p=>p&&typeof p.name==="string").map(p=>({peer:String(p.peer),name:p.name.slice(0,16),av:AV.ok(p.av)?p.av:[0,0],good:Number.isInteger(p.good)?p.good:null,score:+p.score||0,last:p.last&&{ok:!!p.last.ok,pts:+p.last.pts||0,t:Number.isFinite(p.last.t)?Math.round(p.last.t*10)/10:null}})):[],
-           counts:Array.isArray(d.counts)?d.counts.map(n=>+n||0):[0,0,0,0], answered:+d.answered||0, correct:Number.isInteger(d.correct)?d.correct:null};
+           counts:Array.isArray(d.counts)?d.counts.map(n=>+n||0):[0,0,0,0], answered:+d.answered||0, correct:Array.isArray(d.correct)?d.correct.filter(Number.isInteger).slice(0,4):(Number.isInteger(d.correct)?[d.correct]:null)};
       if (!IS_HOST) DOUBLE = d.dbl===true;
+      let langChanged = false;
+      if (!IS_HOST && typeof d.lang==="string" && setLang(d.lang, false)) langChanged = true;
       if (Number.isFinite(+d.dur) && +d.dur>=5000 && +d.dur<=120000) DUR=+d.dur;
+      S.rep = typeof d.rep==="string" ? d.rep.slice(0,150) : null;
       recvAt = Date.now();
-      if (S.qi!==prevQ || (S.phase==="question" && prevPhase!=="question")) { localPick=null; if (S.phase==="question") room.presence({a:null}); }
+      if (S.qi!==prevQ || (S.phase==="question" && prevPhase!=="question")) { localPick=null; localSel=[]; if (S.phase==="question") room.presence({a:null}); }
+      if (langChanged && !solo) { if (!myName) { const v=$("#pseudo"); if (v) savedName=v.value; } render(); return; }
       if (solo || !myName) return;
       if (S.phase==="reveal" && prevPhase!=="reveal") { const me=S.players.find(p=>p.peer===myPeer); M.jingle(!!me?.last?.ok); }
       if (S.phase==="end" && prevPhase!=="end") { M.fanfare(); setTimeout(confetti, 50); }
