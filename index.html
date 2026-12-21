@@ -60,8 +60,9 @@ button:disabled{opacity:.45;cursor:default}.ans:disabled{opacity:1}.ans.dim{opac
 .feedback{text-align:center;padding:26px}.feedback .big{font-size:clamp(34px,6vw,54px)}
 .ok{color:#16b98a}.ko{color:#ff5a4e}
 .podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:10px;text-align:center;margin:10px 0 20px}
-.podium div{border-radius:16px 16px 0 0;color:#1b1446;padding:10px 6px;font-weight:800;overflow-wrap:anywhere}
-.p1{background:#ffc928;height:170px}.p2{background:#c9c4ef;height:130px}.p3{background:#ff9d73;height:100px}
+.pcol{display:flex;flex-direction:column;justify-content:flex-end}.pd{width:100%;max-width:190px;margin:0 auto -6px}
+.pblk{border-radius:16px 16px 0 0;color:#1b1446;padding:10px 6px;font-weight:800;overflow-wrap:anywhere;display:flex;flex-direction:column;align-items:center;gap:2px}.pn{font-family:"Baloo 2";font-size:38px;line-height:1}
+.p1{background:#ffc928;height:150px}.p2{background:#c9c4ef;height:110px}.p3{background:#ff9d73;height:84px}
 .cd{padding:40px 20px}.cdn{font-family:"Baloo 2";font-size:clamp(110px,22vw,200px);line-height:1;margin:10px 0;color:#ffc928;animation:pop 1s ease-out infinite}
 @keyframes pop{0%{transform:scale(1.25)}30%{transform:scale(1)}}
 header .alt{color:#fff;min-height:40px;font-size:15px;padding:6px 14px}
@@ -69,6 +70,36 @@ header .alt{color:#fff;min-height:40px;font-size:15px;padding:6px 14px}
 .stand .board .r{font-size:18px;padding:12px 16px}
 .link input{flex:1 1 260px}.link{margin-bottom:8px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:18px;overflow-wrap:anywhere}.link button{min-height:40px;padding:6px 14px;font-size:15px}
 .chooser{position:fixed;inset:0;background:#0e0a26e6;display:grid;place-items:center;padding:16px;z-index:9}.chooser .card{max-width:520px;width:100%}
+.dbl{background:#ff5a4e;color:#fff;font-weight:800;padding:6px 14px;border-radius:99px;animation:pop 1s ease-out infinite}
+.chk{display:flex;gap:10px;align-items:center;margin-top:14px;font-weight:800;cursor:pointer}.chk input{width:24px;height:24px;accent-color:#ff5a4e}
+.av{width:100%;height:100%;display:block}
+.chip{display:inline-flex!important;align-items:center;gap:6px;padding:4px 12px 4px 4px!important}.chip .av{width:34px;height:34px}
+.board .r{grid-template-columns:2.2em minmax(0,1fr) auto}.who{display:flex;align-items:center;gap:10px}.who>.av{width:44px;height:44px;flex:none}.who>div{flex:1}
+.dancer.win .armL{animation:winL .35s ease-in-out infinite alternate}.dancer.win .armR{animation:winR .35s ease-in-out infinite alternate}.dancer.win .body{animation:jump .7s ease-in-out infinite alternate}
+@keyframes winL{from{transform:rotate(95deg)}to{transform:rotate(125deg)}}@keyframes winR{from{transform:rotate(-95deg)}to{transform:rotate(-125deg)}}
+@keyframes jump{0%{transform:translateY(0)}100%{transform:translateY(-18px)}}
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:20}
+.avbig{width:110px;height:110px;margin:4px auto 10px;background:light-dark(#f1effa,#2a2360);border-radius:22px;padding:6px}
+.tabs{display:flex;gap:6px;margin-bottom:10px}.tabs button{flex:1;background:transparent;color:inherit;box-shadow:inset 0 0 0 2px var(--line);min-height:40px;font-size:15px}.tabs button.on{background:#1b1446;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:6px;max-height:300px;overflow:auto;padding:2px}
+.grid button{background:light-dark(#f1effa,#2a2360);padding:4px;min-height:62px;border-radius:12px}.grid button.on{box-shadow:inset 0 0 0 3px #ff5a4e}
+.stagebox{background:#14918f;border-radius:22px;max-width:340px;margin:0 auto;padding:14px 10px 4px;overflow:hidden}
+.dancer{width:100%;height:auto;display:block}
+.dancer *{transform-box:fill-box}
+.dancer .body{animation:bob .6s ease-in-out infinite alternate;transform-origin:50% 100%}
+.dancer .head{animation:tilt 1.2s ease-in-out infinite;transform-origin:50% 90%}
+.dancer .armL{animation:armL .6s ease-in-out infinite alternate;transform-origin:100% 0%}
+.dancer .armR{animation:armR .6s ease-in-out infinite alternate;transform-origin:0% 0%}
+.dancer .legL{animation:legL .6s ease-in-out infinite alternate;transform-origin:50% 0%}
+.dancer .legR{animation:legR .6s ease-in-out infinite alternate;transform-origin:50% 0%}
+.dancer .shadow{animation:shad .6s ease-in-out infinite alternate;transform-origin:50% 50%}
+@keyframes bob{from{transform:translateY(0) scaleY(1)}to{transform:translateY(-10px) scaleY(1.02)}}
+@keyframes tilt{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+@keyframes armL{from{transform:rotate(-12deg)}to{transform:rotate(28deg)}}
+@keyframes armR{from{transform:rotate(-28deg)}to{transform:rotate(12deg)}}
+@keyframes legL{from{transform:rotate(6deg)}to{transform:rotate(-4deg)}}
+@keyframes legR{from{transform:rotate(4deg)}to{transform:rotate(-6deg)}}
+@keyframes shad{from{transform:scaleX(1)}to{transform:scaleX(.8)}}
 .note{font-size:13px;color:#c8c2f0;margin-top:14px}
 .hidden{display:none!important}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -100,9 +131,13 @@ let DUR = QUIZ.duree * 1000;
 try { const v=+localStorage.getItem("quiz-duree"); if (v>=5 && v<=120) DUR=v*1000; } catch {}
 const DUREES=[10,15,20,30,45,60];
 let lastBeep = null;
+let DOUBLE = false;
+try { DOUBLE = localStorage.getItem("quiz-double")==="1"; } catch {}
+const isDouble = qi => DOUBLE && qi===N-1;
 
 let room = null, isHost = false, myPeer = null, myName = "";
-try { myName = localStorage.getItem("quiz-pseudo") || ""; } catch {}
+let savedName = "";
+try { savedName = localStorage.getItem("quiz-pseudo") || ""; } catch {} // pré-remplit le prénom, mais le joueur passe toujours par l'écran prénom + avatar
 let S = {phase:"lobby", qi:-1, left:0, players:[], counts:[0,0,0,0], answered:0, correct:null}; // état reçu
 let localPick = null, recvAt = 0, solo = null;
 
@@ -117,11 +152,11 @@ const ansHTML = (qi, mode) => {
     return `<button class="${cl}" data-i="${i}" ${mode.click?"":"disabled"} aria-label="Réponse ${L[i]} : ${esc(t)}">${SH[i]}<span>${esc(t)}</span>${n}</button>`;
   }).join("")}</div>`;
 };
-const timerHTML = (left) => `<div class="qhead"><span class="pill">Question ${S.qi+1} / ${N}</span><div class="timer" id="tm">${Math.ceil(left/1000)}</div></div><div class="bar"><i id="tb" style="width:${100*left/DUR}%"></i></div>`;
+const timerHTML = (left) => `<div class="qhead"><span class="pill">Question ${S.qi+1} / ${N}</span>${isDouble(S.qi)?`<span class="dbl">Dernière question : points doublés !</span>`:""}<div class="timer" id="tm">${Math.ceil(left/1000)}</div></div><div class="bar"><i id="tb" style="width:${100*left/DUR}%"></i></div>`;
 const boardHTML = (players, max=999) => {
   const top = [...players].sort((a,b)=>b.score-a.score).slice(0,max);
   const best = Math.max(1, ...top.map(p=>p.score));
-  return `<div class="board">${top.map((p,i)=>`<div class="r ${p.peer===myPeer?"me":""}"><span class="pos">${i+1}</span><div><b>${esc(p.name)}</b><div class="w" style="width:${100*p.score/best}%"></div></div><span class="sc"><b>${p.score} pts</b>${p.last?`<small class="${p.last.ok?"ok":"ko"}">${p.last.ok?`+${p.last.pts} pts`:(p.last.t==null?"pas de réponse":"0 pt")}${p.last.t!=null?` · ${String(p.last.t).replace(".",",")} s`:""}</small>`:""}</span></div>`).join("") || '<p class="muted">Aucun joueur pour l\'instant.</p>'}</div>`;
+  return `<div class="board">${top.map((p,i)=>`<div class="r ${p.peer===myPeer?"me":""}"><span class="pos">${i+1}</span><div class="who">${AV.svg(...(p.av||[0,0]))}<div><b>${esc(p.name)}</b><div class="w" style="width:${100*p.score/best}%"></div></div></div><span class="sc"><b>${p.score} pts</b>${p.last?`<small class="${p.last.ok?"ok":"ko"}">${p.last.ok?`+${p.last.pts} pts`:(p.last.t==null?"pas de réponse":"0 pt")}${p.last.t!=null?` · ${(+p.last.t).toFixed(1).replace(".",",")} s`:""}</small>`:""}</span></div>`).join("") || '<p class="muted">Aucun joueur pour l\'instant.</p>'}</div>`;
 };
 
 function render() {
@@ -131,24 +166,120 @@ function render() {
   renderPlayer();
 }
 
-const cdHTML = left => `<div class="card feedback cd"><p class="muted">${esc(QUIZ.titre)}</p><p class="cdn" id="cdn">${Math.max(1,Math.ceil(left/1000))}</p><p class="big">Préparez-vous !</p><p class="muted">${N} questions · ${DUR/1000} s chacune</p></div>`;
+const cdHTML = left => `<div class="card feedback cd"><p class="muted">${esc(QUIZ.titre)}</p><p class="cdn" id="cdn">${Math.max(1,Math.ceil(left/1000))}</p><p class="big">Préparez-vous !</p><p class="muted">${N} questions · ${DUR/1000} s chacune${DOUBLE?" · dernière question à points doublés":""}</p></div>`;
 function heroHTML(inner) {
   return `<section class="hero"><div><h2>${esc(QUIZ.titre)}</h2><p>${N?`${N} questions, ${DUR/1000} secondes chacune. `:""} Bonne réponse : de 50 à 100 points selon ta rapidité. Mauvaise réponse : 0 point.</p>${inner}</div>
   <div class="shapes" aria-hidden="true">${SH.map((s,i)=>`<div class="ans a${i}" style="min-height:0">${s}</div>`).join("")}</div></section>`;
+}
+
+/* ===== Avatars (dessins originaux en SVG) ===== */
+const AV = (() => {
+  const eye = (x,y,r=6.5,ring) => `${ring?`<circle cx="${x}" cy="${y}" r="${r+4}" fill="${ring}"/>`:""}<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*1.12}" fill="#fff"/><circle cx="${x+.6}" cy="${y+1}" r="${r*.55}" fill="#2b1d3a"/><circle cx="${x+2}" cy="${y-1}" r="${r*.2}" fill="#fff"/>`;
+  const eyes = (y=50,r,ring) => eye(39,y,r,ring)+eye(61,y,r,ring);
+  const brows = (c="#5a3b2a",y=39) => `<path d="M32 ${y}q7-4 13 0M55 ${y}q6-4 13 0" stroke="${c}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;
+  const smile = (y=71,w=7,c="#5a2a2a") => `<path d="M${50-w} ${y}q${w} ${w*.9} ${w*2} 0" stroke="${c}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;
+  const nose = (y=63,c="#3a2530",s=1) => `<path d="M${50-5*s} ${y}h${10*s}q-${2*s} ${6*s} -${5*s} ${6*s}q-${3*s} 0 -${5*s} -${6*s}z" fill="${c}"/>`;
+  const head = (c,rx=33,ry=31,cy=55) => `<ellipse cx="50" cy="${cy}" rx="${rx}" ry="${ry}" fill="${c}"/>`;
+  const muzzle = (c,y=66,rx=15,ry=11) => `<ellipse cx="50" cy="${y}" rx="${rx}" ry="${ry}" fill="${c}"/>`;
+  const roundEars = (c,ic,r=11,dy=0) => `<circle cx="22" cy="${30+dy}" r="${r}" fill="${c}"/><circle cx="78" cy="${30+dy}" r="${r}" fill="${c}"/>${ic?`<circle cx="22" cy="${30+dy}" r="${r*.55}" fill="${ic}"/><circle cx="78" cy="${30+dy}" r="${r*.55}" fill="${ic}"/>`:""}`;
+  const pointEars = (c,ic,h=0) => `<path d="M20 44L22 ${12-h}L44 30z" fill="${c}"/><path d="M80 44L78 ${12-h}L56 30z" fill="${c}"/>${ic?`<path d="M25 38L26 ${20-h}L38 31z" fill="${ic}"/><path d="M75 38L74 ${20-h}L62 31z" fill="${ic}"/>`:""}`;
+  const cheeks = c => `<ellipse cx="30" cy="63" rx="5" ry="3.4" fill="${c}" opacity=".55"/><ellipse cx="70" cy="63" rx="5" ry="3.4" fill="${c}" opacity=".55"/>`;
+  const CH = [
+    ["Ours", () => roundEars("#c9802f","#8f5420")+head("#d9913a")+muzzle("#f1c48a")+eyes()+brows("#7a4a1a")+nose(61)+smile(70,6)],
+    ["Chat", () => pointEars("#8a8fa3","#f3a5b6")+head("#9da2b6")+muzzle("#e9ebf2",67,13,9)+eyes(50,7)+`<path d="M18 62h14M18 68l14-3M82 62H68M82 68l-14-3" stroke="#5b5f73" stroke-width="1.6"/>`+nose(61,"#e3708a",.7)+smile(70,5)],
+    ["Renard", () => pointEars("#ef6a2c","#3a2530",4)+head("#f37a35")+`<path d="M18 58q14 24 32 22q18 2 32-22q-10 6-18 4q-6 0-14 8q-8-8-14-8q-8 2-18-4z" fill="#fff6ec"/>`+eyes(50,6)+brows("#9c3c10")+nose(64,"#3a2530",.8)+smile(72,5)],
+    ["Loup", () => pointEars("#7d8796","#cfd5de",6)+head("#8d97a6")+muzzle("#e6eaf0",67,16,12)+eyes(50,6,"#b8c0cc")+brows("#4c5562",38)+nose(61,"#2b2f38",1.1)+smile(72,6,"#2b2f38")],
+    ["Lapin", () => `<ellipse cx="36" cy="18" rx="8" ry="20" fill="#c9b8b0"/><ellipse cx="64" cy="18" rx="8" ry="20" fill="#c9b8b0"/><ellipse cx="36" cy="19" rx="4" ry="14" fill="#f3b6c4"/><ellipse cx="64" cy="19" rx="4" ry="14" fill="#f3b6c4"/>`+head("#d8c9c1")+muzzle("#f6eee9",66,13,10)+eyes()+nose(61,"#e3708a",.6)+`<rect x="46" y="71" width="8" height="6" rx="1.5" fill="#fff" stroke="#c9b8b0"/>`],
+    ["Panda", () => roundEars("#2b2630")+head("#f4f3f1")+`<ellipse cx="38" cy="51" rx="10" ry="12" fill="#2b2630" transform="rotate(-20 38 51)"/><ellipse cx="62" cy="51" rx="10" ry="12" fill="#2b2630" transform="rotate(20 62 51)"/>`+eyes(51,5)+nose(63,"#2b2630",.8)+smile(71,5)],
+    ["Raton", () => pointEars("#6e6470","#f1e6e8")+head("#8b8190")+`<path d="M20 52q15-14 30-4q15-10 30 4q-8 10-30 4q-22 6-30-4z" fill="#3b3240"/>`+muzzle("#f1e6e8",68,14,10)+eyes(51,6)+nose(62,"#2b2630",.8)+smile(71,5)],
+    ["Souris", () => roundEars("#b9a6a2","#f3b6c4",15,2)+head("#cdbcb8",30,29,57)+muzzle("#efe4e1",68,12,9)+eyes(52,6)+nose(64,"#e3708a",.6)+`<path d="M20 64h14M20 70l14-3M80 64H66M80 70l-14-3" stroke="#8a7a76" stroke-width="1.4"/>`+smile(73,4)],
+    ["Koala", () => roundEars("#8f96a6","#e7dde6",16,6)+head("#a3aaba")+muzzle("#d9dde6",68,13,10)+eyes(50,6)+`<ellipse cx="50" cy="62" rx="8" ry="10" fill="#3d3f4c"/>`+smile(75,4)],
+    ["Tigre", () => roundEars("#f07c1d","#fff",9,4)+head("#f6891f")+`<path d="M50 24v10M40 26l3 9M60 26l-3 9M18 50h10M18 58l10-2M82 50H72M82 58l-10-2" stroke="#2b2026" stroke-width="3.2" stroke-linecap="round"/>`+muzzle("#fff4e6",67,17,11)+eyes(50,6)+nose(61,"#e3708a",.8)+smile(71,6)],
+    ["Grenouille", () => `<circle cx="34" cy="34" r="13" fill="#7fc142"/><circle cx="66" cy="34" r="13" fill="#7fc142"/>`+head("#8fd14f",35,26,60)+eye(34,33,7.5)+eye(66,33,7.5)+cheeks("#ff8f8f")+`<path d="M28 66q22 16 44 0" stroke="#3d6b1f" stroke-width="3" fill="none" stroke-linecap="round"/>`],
+    ["Poussin", () => `<path d="M46 22q4-12 8-2q6-8 6 4" fill="#ff5a4e"/>`+head("#ffd23f",32,32)+eyes(50,6)+cheeks("#ff9f6b")+`<path d="M40 61q10-7 20 0q-10 12-20 0z" fill="#ff9f1c"/>`],
+    ["Hibou", () => `<path d="M20 34L26 14L40 28zM80 34L74 14L60 28z" fill="#a8622c"/>`+head("#b87333")+`<path d="M24 62q26 26 52 0q-26 10-52 0z" fill="#e7b07a"/>`+eyes(48,7.5,"#f5d58a")+`<path d="M45 57h10l-5 9z" fill="#ff9f1c"/>`],
+    ["Monstre", () => `<path d="M26 34q-12-6-10-22q8 10 18 14zM74 34q12-6 10-22q-8 10-18 14z" fill="#f3e3c3"/>`+head("#8e4ec6",35,32)+`<path d="M30 30q4-8 8-2q4-8 8-1q4-8 8 0q4-8 8 1q4-7 7 2" fill="#7a3db0"/>`+eye(38,50,8,"#ff9f6b")+eye(62,50,8,"#ff9f6b")+`<path d="M34 66q16 16 32 0z" fill="#4a1d5e"/><path d="M40 66l3 5 3-5M54 66l3 5 3-5" fill="#fff"/>`],
+    ["Robot", () => `<line x1="50" y1="12" x2="50" y2="24" stroke="#6d7c8f" stroke-width="3"/><circle cx="50" cy="11" r="4.5" fill="#ff5a4e"/><rect x="12" y="46" width="8" height="18" rx="3" fill="#6d7c8f"/><rect x="80" y="46" width="8" height="18" rx="3" fill="#6d7c8f"/><rect x="18" y="24" width="64" height="60" rx="16" fill="#9fb4c9"/><rect x="25" y="38" width="50" height="26" rx="10" fill="#203046"/><circle cx="39" cy="51" r="6" fill="#4fe3c1"/><circle cx="61" cy="51" r="6" fill="#4fe3c1"/><rect x="36" y="70" width="28" height="7" rx="3.5" fill="#203046"/><path d="M41 70v7M47 70v7M53 70v7M59 70v7" stroke="#9fb4c9" stroke-width="1.5"/>`],
+    ["Dragon", () => `<path d="M30 30l-4-16 12 10zM70 30l4-16-12 10z" fill="#ffc93c"/><path d="M14 50l-8-8 4 18zM86 50l8-8-4 18z" fill="#2fa36b"/>`+head("#3fbf7f",34,31)+muzzle("#a8e6b9",68,18,12)+`<circle cx="44" cy="64" r="1.8" fill="#1d5b3b"/><circle cx="56" cy="64" r="1.8" fill="#1d5b3b"/>`+eyes(49,6.5)+brows("#1d5b3b")+smile(73,6,"#1d5b3b")],
+    ["Licorne", () => `<path d="M50 4l-6 24h12z" fill="#ffd23f"/><path d="M46 14l9 3M45 20l11 3" stroke="#f0a500" stroke-width="1.6"/><path d="M22 34q-4-14 10-14l6 12zM78 34q4-14-10-14l-6 12z" fill="#f7f3fb"/><path d="M58 24q20 6 22 28q-8-14-18-16q4 10 2 18q-8-14-16-20z" fill="#b56cf0"/><path d="M60 26q14 6 14 20" stroke="#4fd0ff" stroke-width="4" fill="none"/>`+head("#fbf8ff",31,32)+muzzle("#f8d7e6",71,15,10)+eyes(51,6)+`<circle cx="44" cy="70" r="1.8" fill="#c06a8f"/><circle cx="56" cy="70" r="1.8" fill="#c06a8f"/>`],
+    ["Soleil", () => `<g fill="#ffb627">${Array.from({length:12},(_,i)=>`<path d="M50 2l5 14h-10z" transform="rotate(${i*30} 50 54)"/>`).join("")}</g>`+head("#ffd23f",31,31,54)+eyes(50,6)+cheeks("#ff8f4b")+smile(66,7,"#a65a00")]
+  ];
+  const AC = [
+    ["Aucun", () => ""],
+    ["Casquette", () => `<path d="M20 34q30-30 60 0z" fill="#2f8cff"/><path d="M50 30q22-2 40 8q-18 4-40-2z" fill="#1f6fd6"/><circle cx="50" cy="12" r="3" fill="#1f6fd6"/>`],
+    ["Lunettes", () => `<g fill="none" stroke="#2b2630" stroke-width="3"><circle cx="39" cy="50" r="10"/><circle cx="61" cy="50" r="10"/><path d="M49 50h2M29 48l-12-3M71 48l12-3"/></g>`],
+    ["Lunettes de soleil", () => `<path d="M26 44h48l-2 10q-2 8-10 8h-4q-6 0-8-6q-2 6-8 6h-4q-8 0-10-8z" fill="#1d1d2b"/><path d="M30 47l8 0M56 47l8 0" stroke="#5a6b8c" stroke-width="2"/>`],
+    ["Couronne", () => `<path d="M30 28l-2-20 11 10 11-14 11 14 11-10-2 20z" fill="#ffc93c" stroke="#e09b00" stroke-width="1.5"/><circle cx="50" cy="20" r="3" fill="#ff5a4e"/><circle cx="38" cy="22" r="2.2" fill="#2f8cff"/><circle cx="62" cy="22" r="2.2" fill="#16b98a"/>`],
+    ["Casque audio", () => `<path d="M16 54q0-40 34-40t34 40" fill="none" stroke="#2b2630" stroke-width="6"/><rect x="9" y="46" width="13" height="22" rx="6" fill="#ff5a4e"/><rect x="78" y="46" width="13" height="22" rx="6" fill="#ff5a4e"/>`],
+    ["Nœud papillon", () => `<path d="M50 88l-16-8v16zM50 88l16-8v16z" fill="#ff5a4e"/><circle cx="50" cy="88" r="4" fill="#c73a30"/>`],
+    ["Bonnet", () => `<path d="M20 36q30-40 60 0z" fill="#16b98a"/><rect x="18" y="30" width="64" height="9" rx="4.5" fill="#fff"/><circle cx="50" cy="8" r="6" fill="#fff"/>`],
+    ["Casque de chantier", () => `<path d="M18 36q2-28 32-28t32 28z" fill="#ffc928"/><rect x="12" y="32" width="76" height="7" rx="3.5" fill="#f0a500"/><path d="M50 9v22" stroke="#f0a500" stroke-width="4"/>`],
+    ["Haut-de-forme", () => `<rect x="34" y="4" width="32" height="26" rx="3" fill="#2b2630"/><rect x="34" y="22" width="32" height="5" fill="#ff5a4e"/><rect x="22" y="28" width="56" height="6" rx="3" fill="#2b2630"/>`],
+    ["Chapeau de sorcier", () => `<path d="M50 -2q8 10 16 34H30q8-20 20-34z" fill="#6b3fa0"/><path d="M62 -2q6 2 2 8" stroke="#6b3fa0" stroke-width="5" fill="none"/><ellipse cx="50" cy="32" rx="34" ry="6" fill="#55308a"/><rect x="34" y="24" width="32" height="5" fill="#ffc93c"/>`],
+    ["Diplômé", () => `<path d="M50 6L88 20L50 34L12 20z" fill="#2b2630"/><path d="M30 27v8q20 8 40 0v-8" fill="#3d3646"/><path d="M50 20L78 26v14" stroke="#ffc93c" stroke-width="2" fill="none"/><circle cx="78" cy="42" r="3" fill="#ffc93c"/>`],
+    ["Cowboy", () => `<path d="M8 32q42 14 84 0q-6 10-42 10T8 32z" fill="#a8743f"/><path d="M28 34q0-26 10-26q6 4 12 0q6 4 12 0q10 0 10 26q-22 6-44 0z" fill="#c48a4c"/><path d="M28 28q22 6 44 0v5q-22 6-44 0z" fill="#5a3b2a"/>`],
+    ["Hélice", () => `<path d="M20 36q30-40 60 0z" fill="#ff5a4e"/><path d="M50 4q15 32 30 32H50z" fill="#ffc928"/><path d="M20 36q15-30 30-32v32z" fill="#2f8cff"/><rect x="48" y="0" width="4" height="8" fill="#2b2630"/><path d="M32 0q18 6 36 0q-18-6-36 0z" fill="#16b98a"/>`],
+    ["Cache-oreilles", () => `<path d="M18 48q0-38 32-38t32 38" fill="none" stroke="#a0603a" stroke-width="4"/><circle cx="17" cy="54" r="11" fill="#f6e6cf"/><circle cx="83" cy="54" r="11" fill="#f6e6cf"/>`],
+    ["Couronne de fleurs", () => `<path d="M18 34q32-18 64 0" stroke="#2f9e5a" stroke-width="4" fill="none"/>${[[22,32,"#ff6fa8"],[34,25,"#ffc928"],[50,22,"#ff5a4e"],[66,25,"#4fd0ff"],[78,32,"#b56cf0"]].map(([x,y,c])=>`<circle cx="${x}" cy="${y}" r="6.5" fill="${c}"/><circle cx="${x}" cy="${y}" r="2.4" fill="#fff6c2"/>`).join("")}`],
+    ["Cœurs", () => [[30,14,1],[50,6,1.2],[70,14,1]].map(([x,y,k])=>`<path transform="translate(${x} ${y}) scale(${k})" d="M0 6C-9-1-6-9 0-4C6-9 9-1 0 6z" fill="#ff3d6e"/>`).join("")],
+    ["Lunettes cœur", () => [[39,50],[61,50]].map(([x,y])=>`<path transform="translate(${x} ${y-4})" d="M0 12C-16 2-10-10 0-3C10-10 16 2 0 12z" fill="#ff3d6e" stroke="#b5123a" stroke-width="1.5"/>`).join("")+`<path d="M47 48h6M26 46l-10-3M74 46l10-3" stroke="#b5123a" stroke-width="2.5"/>`],
+    ["Lunettes de ski", () => `<path d="M16 50q0-14 34-14t34 14" stroke="#2b2630" stroke-width="5" fill="none"/><rect x="22" y="38" width="56" height="22" rx="11" fill="#8e4ec6"/><rect x="26" y="41" width="48" height="16" rx="8" fill="#ffb86b"/><path d="M30 52l10-8 8 6 10-8 12 10" stroke="#fff" stroke-width="2" fill="none" opacity=".7"/>`],
+    ["Pirate", () => `<path d="M14 40L86 30" stroke="#2b2630" stroke-width="3"/><ellipse cx="61" cy="50" rx="10" ry="9" fill="#2b2630"/>`],
+    ["Moustache", () => `<path d="M50 66q-8-6-16 0q-8 6-14-2q4 12 16 9q10-2 14-5q4 3 14 5q12 3 16-9q-6 8-14 2q-8-6-16 0z" fill="#3a2530"/>`],
+    ["Écharpe", () => `<path d="M20 80q30 14 60 0v10q-30 14-60 0z" fill="#e2312a"/><path d="M62 88v12h12V86" fill="#e2312a"/><path d="M30 84v10M44 88v10M58 88v10" stroke="#2f9e5a" stroke-width="4"/>`],
+    ["Casque de vélo", () => `<path d="M18 40q2-32 32-32t32 32q-32-8-64 0z" fill="#ffc928"/><path d="M34 12q-6 12-4 24M50 9v26M66 12q6 12 4 24" stroke="#d9a200" stroke-width="3" fill="none"/>`],
+    ["Astronaute", () => `<circle cx="50" cy="54" r="46" fill="#cfe8ff" opacity=".35" stroke="#9fb4c9" stroke-width="5"/><path d="M22 26q14-14 22-12" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>`]
+  ];
+  const svg = (c=0,a=0) => { const ch=CH[c]||CH[0], ac=AC[a]||AC[0]; return `<svg class="av" viewBox="0 0 100 100" aria-hidden="true">${ch[1]()}${ac[1]()}</svg>`; };
+  const ok = v => Array.isArray(v) && Number.isInteger(v[0]) && Number.isInteger(v[1]) && v[0]>=0 && v[0]<CH.length && v[1]>=0 && v[1]<AC.length;
+  return {CH, AC, svg, ok};
+})();
+
+let myAv = null;
+try { const v = JSON.parse(localStorage.getItem("quiz-avatar")); if (AV.ok(v)) myAv = v; } catch {}
+if (!myAv) myAv = [Math.floor(Math.random()*AV.CH.length), 0];
+let avTab = 0;
+const chip = p => `<span class="chip">${AV.svg(...(p.av||[0,0]))}${esc(p.name)}</span>`;
+const SHIRTS=["#2f8cff","#ff5a4e","#16b98a","#ffc928","#8e4ec6","#ff8f3d"];
+function dancerHTML(av, win){
+  const sh=SHIRTS[av[0]%SHIRTS.length];
+  const inner=AV.svg(...av).replace(/^<svg[^>]*>/,"").replace(/<\/svg>$/,"");
+  return `<svg class="dancer${win?" win":""}" viewBox="0 0 200 230" aria-hidden="true">
+    <ellipse class="shadow" cx="100" cy="222" rx="52" ry="7" fill="#0003"/>
+    <g class="body">
+      <g class="legL"><rect x="74" y="150" width="20" height="50" rx="9" fill="#2b3a67"/><path d="M66 196h32q4 0 4 6v6H62v-4q0-8 4-8z" fill="#ff5a4e"/><rect x="62" y="205" width="40" height="5" rx="2" fill="#fff"/></g>
+      <g class="legR"><rect x="106" y="150" width="20" height="50" rx="9" fill="#2b3a67"/><path d="M102 196h32q4 0 4 8v4H98v-6q0-6 4-6z" fill="#ff5a4e"/><rect x="98" y="205" width="40" height="5" rx="2" fill="#fff"/></g>
+      <g class="armL"><path d="M70 108q-26 6-34 30" stroke="${sh}" stroke-width="16" stroke-linecap="round" fill="none"/><circle cx="34" cy="142" r="15" fill="#fff" stroke="#d9dbe6" stroke-width="2"/></g>
+      <g class="armR"><path d="M130 108q26 6 34 30" stroke="${sh}" stroke-width="16" stroke-linecap="round" fill="none"/><circle cx="166" cy="142" r="15" fill="#fff" stroke="#d9dbe6" stroke-width="2"/></g>
+      <path d="M68 102q32-10 64 0l4 52H64z" fill="${sh}"/><path d="M64 146h72v10H64z" fill="#0002"/>
+      <g class="head"><svg x="40" y="2" width="120" height="120" viewBox="0 0 100 100" overflow="visible">${inner}</svg></g>
+    </g>
+  </svg>`;
+}
+function pickerHTML(){
+  const items = avTab===0 ? AV.CH.map((c,i)=>[i, AV.svg(i, myAv[1]), c[0], myAv[0]===i]) : AV.AC.map((c,i)=>[i, AV.svg(myAv[0], i), c[0], myAv[1]===i]);
+  return `<div class="avbig" id="avbig">${AV.svg(...myAv)}</div><div class="tabs"><button type="button" class="${avTab===0?"on":""}" data-tab="0">Personnage</button><button type="button" class="${avTab===1?"on":""}" data-tab="1">Accessoire</button></div><div class="grid">${items.map(([i,sv,n,on])=>`<button type="button" class="${on?"on":""}" data-i="${i}" aria-label="${esc(n)}" title="${esc(n)}">${sv}</button>`).join("")}</div>`;
+}
+function bindPicker(){
+  const box = $("#picker"); if (!box) return;
+  box.innerHTML = pickerHTML();
+  box.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>{ avTab=+b.dataset.tab; bindPicker(); }));
+  box.querySelectorAll("[data-i]").forEach(b=>b.addEventListener("click",()=>{ myAv[avTab]=+b.dataset.i; try{localStorage.setItem("quiz-avatar",JSON.stringify(myAv))}catch{} room?.presence({av:myAv}); bindPicker(); }));
 }
 
 /* ----- Joueur ----- */
 function renderPlayer() {
   const me = S.players.find(p=>p.peer===myPeer);
   if (!myName || !room) {
-    app.innerHTML = heroHTML(`<form class="card" id="join"><label for="pseudo">Ton prénom</label><input id="pseudo" maxlength="16" autocomplete="nickname" value="${esc(myName)}" autocapitalize="words" placeholder="Ex. Camille"><div class="row" style="margin-top:12px"><button type="submit" ${room?"":"disabled"}>Rejoindre la partie</button>${HAS_Q?`<button type="button" class="alt" id="solo">S'entraîner seul</button>`:""}</div><p class="muted" id="jmsg">${room?"":"Connexion à la salle en cours…"}</p></form>`);
-    $("#join").addEventListener("submit", e => { e.preventDefault(); const v = $("#pseudo").value.trim().slice(0,16); if(!v) return; myName=v; try{localStorage.setItem("quiz-pseudo",v)}catch{} room.presence({name:v,a:null}); render(); });
+    app.innerHTML = heroHTML(`<form class="card" id="join"><label for="pseudo">Ton prénom</label><input id="pseudo" maxlength="16" autocomplete="nickname" value="${esc(myName||savedName)}" autocapitalize="words" placeholder="Ex. Camille"><label style="margin-top:14px">Ton avatar</label><div id="picker"></div><div class="row" style="margin-top:12px"><button type="submit" ${room?"":"disabled"}>Rejoindre la partie</button>${HAS_Q?`<button type="button" class="alt" id="solo">S'entraîner seul</button>`:""}</div><p class="muted" id="jmsg">${room?"":"Connexion à la salle en cours…"}</p></form>`);
+    bindPicker();
+    $("#join").addEventListener("submit", e => { e.preventDefault(); const v = $("#pseudo").value.trim().slice(0,16); if(!v) return; myName=v; try{localStorage.setItem("quiz-pseudo",v)}catch{} room.presence({name:v,a:null,av:myAv}); render(); });
     $("#solo")?.addEventListener("click", startSolo);
     return;
   }
   if (S.phase==="lobby") {
-    app.innerHTML = `<div class="card feedback"><p class="big">Bienvenue ${esc(myName)} !</p><p class="muted">Tu es dans la salle. La partie démarre dès que l'animateur la lance.</p><div class="players">${S.players.map(p=>`<span>${esc(p.name)}</span>`).join("")}</div><p><button class="alt" id="rename" style="margin-top:16px">Changer de prénom</button></p></div>`;
-    $("#rename").addEventListener("click", ()=>{ myName=""; room.presence({name:null}); render(); });
+    app.innerHTML = `<div class="card feedback"><div class="stagebox">${dancerHTML(me?.av||myAv)}</div><p class="big" style="margin-top:12px">${esc(myName)}</p><p class="muted">Et voilà, tu es dans la salle ! Ton prénom s'affiche sur l'écran du formateur. La partie démarre dès qu'il la lance.</p><div class="players" id="plist">${S.players.map(chip).join("")}</div><p><button class="alt" id="rename" style="margin-top:16px">Changer de prénom ou d'avatar</button></p></div>`;
+    $("#rename").addEventListener("click", ()=>{ savedName=myName; myName=""; room.presence({name:null}); render(); });
     return;
   }
   if (S.phase==="countdown") { app.innerHTML = cdHTML(S.left); return; }
@@ -160,7 +291,7 @@ function renderPlayer() {
   }
   if (S.phase==="reveal") {
     const last = me?.last;
-    app.innerHTML = `<div class="card feedback">${last?.ok?`<p class="big ok">Bonne réponse ! +${last.pts}</p>`:`<p class="big ko">${localPick===null?"Pas de réponse":"Raté !"}</p>`}<p class="muted">Bonne réponse : <b>${L[S.correct]}. ${esc(QUIZ.questions[S.qi].r[S.correct])}</b></p><p>Ton score : <b>${me?.score??0}</b></p></div>` + `<div class="card"><h3 style="font-size:26px">Classement après la question ${S.qi+1}</h3>${boardHTML(S.players)}</div>`;
+    app.innerHTML = `<div class="card feedback">${last?.ok?`<p class="big ok">Bonne réponse ! +${last.pts}</p>`:`<p class="big ko">${localPick===null?"Pas de réponse":"Raté !"}</p>`}<p class="muted">Bonne réponse : <b>${L[S.correct]}. ${esc(QUIZ.questions[S.qi].r[S.correct])}</b></p><p>Ton score : <b>${me?.score??0}</b></p>${last?.t!=null?`<p>Temps de réponse : <b>${(+last.t).toFixed(1).replace(".",",")} s</b></p>`:""}</div>` + `<div class="card"><h3 style="font-size:26px">Classement après la question ${S.qi+1}</h3>${boardHTML(S.players)}</div>`;
     return;
   }
   if (S.phase==="board") {
@@ -175,10 +306,31 @@ function standHTML(players, title, meLine){
   return `<div class="card stand"><p class="muted" style="margin:0">${esc(QUIZ.titre)}</p><h2 class="sttl">${title}</h2>${meLine||""}${boardHTML(players)}</div>`;
 }
 const rankOf = (players, peer) => { const r=[...players].sort((a,b)=>b.score-a.score); const i=r.findIndex(p=>p.peer===peer); return i<0?null:i+1; };
+function confetti(){
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  document.getElementById("confetti")?.remove();
+  const c=document.createElement("canvas"); c.id="confetti"; document.body.append(c);
+  const x=c.getContext("2d"), dpr=devicePixelRatio||1, W=()=>innerWidth, Hh=()=>innerHeight;
+  c.width=W()*dpr; c.height=Hh()*dpr; x.scale(dpr,dpr);
+  const cols=["#ff5a4e","#2f8cff","#ffc928","#16b98a","#b56cf0","#ff6fa8","#ffffff"], P=[];
+  const burst = () => { for (const side of [0,1]) for (let i=0;i<40;i++) { const a=(side? -Math.PI*0.62 : -Math.PI*0.38) + (Math.random()-.5)*.5, v=9+Math.random()*9;
+    P.push({x:side?W()-10:10, y:Hh()-10, vx:Math.cos(a)*v*(side?1:1), vy:Math.sin(a)*v, r:Math.random()*6.28, vr:(Math.random()-.5)*.3, w:6+Math.random()*6, h:4+Math.random()*5, c:cols[Math.random()*cols.length|0], life:0}); } };
+  let t0=performance.now(), shots=0;
+  const step = now => {
+    if (!c.isConnected) return;
+    if (shots<6 && now-t0>shots*700) { burst(); shots++; }
+    x.clearRect(0,0,W(),Hh());
+    for (const p of P) { p.vy+=.25; p.vx*=.99; p.vy*=.99; p.x+=p.vx; p.y+=p.vy; p.r+=p.vr; p.life++;
+      x.save(); x.translate(p.x,p.y); x.rotate(p.r); x.fillStyle=p.c; x.fillRect(-p.w/2,-p.h/2*Math.abs(Math.cos(p.life/6)),p.w,p.h*Math.abs(Math.cos(p.life/6))+1); x.restore(); }
+    for (let i=P.length-1;i>=0;i--) if (P[i].y>Hh()+40) P.splice(i,1);
+    if (shots<6 || P.length) requestAnimationFrame(step); else c.remove();
+  };
+  requestAnimationFrame(step);
+}
 function endHTML() {
   const r = [...S.players].sort((a,b)=>b.score-a.score);
-  const p = i => r[i] ? `${esc(r[i].name)}<br>${r[i].score}` : "—";
-  return `<div class="card"><h2 style="font-size:40px;text-align:center">Classement final</h2><div class="podium"><div class="p2">2<br>${p(1)}</div><div class="p1">1<br>${p(0)}</div><div class="p3">3<br>${p(2)}</div></div>${boardHTML(r,50)}</div>`;
+  const col = i => `<div class="pcol">${r[i]?`<div class="pd" style="animation-delay:${i*.15}s">${dancerHTML(r[i].av||[0,0], i===0)}</div>`:""}<div class="pblk p${i+1}"><span class="pn">${i+1}</span>${r[i]?`<b>${esc(r[i].name)}</b><span>${r[i].score} pts</span>`:""}</div></div>`;
+  return `<div class="card"><h2 style="font-size:40px;text-align:center">Classement final</h2><div class="podium">${col(1)}${col(0)}${col(2)}</div>${boardHTML(r,50)}</div>`;
 }
 
 /* ===== Musique (générée en direct, Web Audio) ===== */
@@ -274,11 +426,12 @@ function hostPlayers() {
     const nm = typeof p.presence?.name==="string" ? p.presence.name.trim().slice(0,16) : "";
     if (!nm) continue;
     H.names[p.peer] = nm;
+    if (AV.ok(p.presence?.av)) (H.avs ||= {})[p.peer] = [p.presence.av[0], p.presence.av[1]];
   }
   const live = new Set((room?.peers()??[]).map(p=>p.peer));
   for (const [peer,name] of Object.entries(H.names)) {
     if (!live.has(peer) && !(peer in H.scores)) continue;
-    list.push({peer, name, score:H.scores[peer]||0, last:H.lastRes?.[peer]});
+    list.push({peer, name, av:H.avs?.[peer]||[0,0], score:H.scores[peer]||0, last:H.lastRes?.[peer]});
   }
   return list;
 }
@@ -302,9 +455,9 @@ function hostState() {
 function sendImg(){ const im=QUIZ.questions[S.qi]?.img; if(im&&IMG[im]) room?.emit("img",{id:im,src:IMG[im]})?.catch(()=>{}); }
 function broadcast() {
   hostState();
-  const players = S.players.map(p=>({peer:p.peer,name:p.name,score:p.score,last:p.last||null}));
+  const players = S.players.map(p=>({peer:p.peer,name:p.name,av:p.av,score:p.score,last:p.last||null}));
   const cq = QUIZ.questions[S.qi];
-  room?.emit("state",{titre:QUIZ.titre,n:N,qd:cq?{q:cq.q,r:cq.r,img:cq.img||null}:null,dur:DUR,phase:S.phase,qi:S.qi,left:S.left,players,counts:S.counts,answered:S.answered,correct:["reveal","board","end"].includes(S.phase)?S.correct:null})?.catch(()=>{});
+  room?.emit("state",{dbl:DOUBLE,titre:QUIZ.titre,n:N,qd:cq?{q:cq.q,r:cq.r,img:cq.img||null}:null,dur:DUR,phase:S.phase,qi:S.qi,left:S.left,players,counts:S.counts,answered:S.answered,correct:["reveal","board","end"].includes(S.phase)?S.correct:null})?.catch(()=>{});
 }
 function hostTick() {
   collect(); hostState();
@@ -319,7 +472,7 @@ function reveal() {
   collect();
   const q = QUIZ.questions[S.qi], A = H.answers[S.qi]||{}; H.lastRes={};
   for (const [peer,x] of Object.entries(A)) {
-    const ok = x.i===q.ok, pts = ok ? Math.round(100*(1-Math.min(x.t,DUR)/DUR/2)) : 0;
+    const ok = x.i===q.ok, pts = ok ? Math.round(100*(1-Math.min(x.t,DUR)/DUR/2)) * (isDouble(S.qi)?2:1) : 0;
     H.scores[peer]=(H.scores[peer]||0)+pts; H.lastRes[peer]={ok,pts,t:Math.round(Math.min(x.t,DUR)/100)/10};
   }
   for (const peer of Object.keys(H.names)) if(!H.lastRes[peer]) H.lastRes[peer]={ok:false,pts:0};
@@ -334,7 +487,7 @@ function renderHost() {
   const nb = S.players.length;
   let body = "";
   if (S.phase==="lobby") {
-    body = heroHTML(`<div class="card"><h3 style="font-size:24px">Tu es l'animateur</h3><p class="muted">Donne ce lien aux stagiaires. Chacun l'ouvre sur son téléphone ou son PC, entre son prénom, puis tu lances la partie. Garde cette page ouverte pendant tout le quiz.</p><div class="row" style="margin-bottom:12px"><label for="salle" style="margin:0">Salle</label><select id="salle">${[1,2,3,4,5].map(n=>`<option value="${n}" ${n===SALLE?"selected":""}>Salle ${n}</option>`).join("")}</select><span class="muted">Plusieurs formations en même temps : ouvre ce fichier dans un autre onglet et choisis une autre salle. Le lien reste le même, les stagiaires choisiront leur salle en arrivant.</span></div><label for="plink">Lien à donner aux stagiaires</label><div class="link"><input id="plink" value="${esc(linkFor())}" placeholder="Colle ici l'adresse GitHub Pages, ex. https://ton-nom.github.io/quiz-stagiaires/"><button class="alt" type="button" id="cp">Copier</button></div><p class="muted"> Projette cet écran pour que tout le monde voie les questions. Clique sur « Activer le son » en haut pour lancer la musique d'ambiance.</p><p><b>${nb}</b> joueur${nb>1?"s":""} connecté${nb>1?"s":""}</p><div class="players">${S.players.map(p=>`<span>${esc(p.name)}</span>`).join("")}</div><div class="row" style="margin-top:16px"><label for="dur" style="margin:0">Temps par question</label><select id="dur">${DUREES.map(d=>`<option value="${d}" ${d*1000===DUR?"selected":""}>${d} secondes</option>`).join("")}</select></div><div class="row" style="margin-top:16px"><button id="go" ${nb?"":"disabled"}>Lancer la partie</button><button class="alt" id="solo">Tester seul</button></div></div>`);
+    body = heroHTML(`<div class="card"><h3 style="font-size:24px">Tu es l'animateur</h3><p class="muted">Donne ce lien aux stagiaires. Chacun l'ouvre sur son téléphone ou son PC, entre son prénom, puis tu lances la partie. Garde cette page ouverte pendant tout le quiz.</p><div class="row" style="margin-bottom:12px"><label for="salle" style="margin:0">Salle</label><select id="salle">${[1,2,3,4,5].map(n=>`<option value="${n}" ${n===SALLE?"selected":""}>Salle ${n}</option>`).join("")}</select><span class="muted">Plusieurs formations en même temps : ouvre ce fichier dans un autre onglet et choisis une autre salle. Le lien reste le même, les stagiaires choisiront leur salle en arrivant.</span></div><label for="plink">Lien à donner aux stagiaires</label><div class="link"><input id="plink" value="${esc(linkFor())}" placeholder="Colle ici l'adresse GitHub Pages, ex. https://ton-nom.github.io/quiz-stagiaires/"><button class="alt" type="button" id="cp">Copier</button></div><p class="muted"> Projette cet écran pour que tout le monde voie les questions. Clique sur « Activer le son » en haut pour lancer la musique d'ambiance.</p><p><b>${nb}</b> joueur${nb>1?"s":""} connecté${nb>1?"s":""}</p><div class="players">${S.players.map(chip).join("")}</div><div class="row" style="margin-top:16px"><label for="dur" style="margin:0">Temps par question</label><select id="dur">${DUREES.map(d=>`<option value="${d}" ${d*1000===DUR?"selected":""}>${d} secondes</option>`).join("")}</select></div><label class="chk"><input type="checkbox" id="dbl" ${DOUBLE?"checked":""}> Dernière question compte double !</label><div class="row" style="margin-top:16px"><button id="go" ${nb?"":"disabled"}>Lancer la partie</button><button class="alt" id="solo">Tester seul</button></div></div>`);
   } else if (S.phase==="countdown") {
     body = cdHTML(S.left);
   } else if (S.phase==="question") {
@@ -352,12 +505,13 @@ function renderHost() {
   $("#go")?.addEventListener("click",()=>{ M.enable(); sndLabel(); H.scores={}; H.answers={}; H.cdEnd=Date.now()+CD; S.phase="countdown"; S.qi=-1; lastBeep=null; broadcast(); renderHost(); });
   $("#dur")?.addEventListener("change",e=>{ DUR=+e.target.value*1000; try{localStorage.setItem("quiz-duree",e.target.value)}catch{} broadcast(); renderHost(); });
   $("#plink")?.addEventListener("input",e=>{ try{localStorage.setItem("quiz-lien",e.target.value.trim().replace(/[?#].*$/,""))}catch{} });
+  $("#dbl")?.addEventListener("change",e=>{ DOUBLE=e.target.checked; try{localStorage.setItem("quiz-double",DOUBLE?"1":"0")}catch{} broadcast(); });
   $("#salle")?.addEventListener("change",e=>{ const q=new URLSearchParams(location.search); q.set("salle",e.target.value); location.search=q.toString(); });
   $("#cp")?.addEventListener("click",()=>{ const v=$("#plink").value.trim(); try{localStorage.setItem("quiz-lien",v.replace(/[?#].*$/,""))}catch{} navigator.clipboard?.writeText(v).then(()=>{$("#cp").textContent="Copié"}).catch(()=>{}); });
   $("#solo")?.addEventListener("click",startSolo);
   $("#rv")?.addEventListener("click",reveal);
   $("#bd")?.addEventListener("click",showBoard);
-  $("#nx")?.addEventListener("click",()=>{ if(S.qi+1<N) startQ(S.qi+1); else { S.phase="end"; M.fanfare(); broadcast(); renderHost(); } });
+  $("#nx")?.addEventListener("click",()=>{ if(S.qi+1<N) startQ(S.qi+1); else { S.phase="end"; M.fanfare(); broadcast(); renderHost(); confetti(); } });
   $("#again")?.addEventListener("click",()=>{ H.scores={}; H.answers={}; H.lastRes={}; S.phase="lobby"; S.qi=-1; broadcast(); renderHost(); });
 }
 
@@ -366,7 +520,7 @@ function startSolo(){ solo={qi:0,score:0,pick:null,start:Date.now(),phase:"quest
 function renderSolo(){
   const q = QUIZ.questions[solo.qi];
   if (solo.phase==="board") {
-    app.innerHTML = standHTML([{peer:"solo",name:myName||"Toi",score:solo.score,last:{ok:solo.gain>0,pts:solo.gain,t:solo.t??null}}], `Score après la question ${solo.qi+1} / ${N}`) + `<p style="text-align:center"><button id="nx">${solo.qi+1<N?"Question suivante":"Voir mon score final"}</button></p>`;
+    app.innerHTML = standHTML([{peer:"solo",name:myName||"Toi",av:myAv,score:solo.score,last:{ok:solo.gain>0,pts:solo.gain,t:solo.t??null}}], `Score après la question ${solo.qi+1} / ${N}`) + `<p style="text-align:center"><button id="nx">${solo.qi+1<N?"Question suivante":"Voir mon score final"}</button></p>`;
     $("#nx").addEventListener("click",()=>{ if(solo.qi+1<N){solo.qi++;solo.pick=null;solo.phase="question";solo.start=Date.now();} else solo.phase="end"; render(); });
     return;
   }
@@ -377,11 +531,11 @@ function renderSolo(){
   const left = Math.max(0, solo.start+DUR-Date.now());
   S.qi = solo.qi;
   const rev = solo.phase==="reveal";
-  app.innerHTML = (rev?"":timerHTML(left)) + qHTML(q) + ansHTML(solo.qi,{click:!rev,reveal:rev,correct:q.ok,pick:solo.pick}) + (rev?`<div class="card feedback">${solo.gain?`<p class="big ok">Bonne réponse ! +${solo.gain}</p>`:`<p class="big ko">${solo.pick===null?"Temps écoulé":"Raté !"}</p>`}<p>Score total : <b>${solo.score}</b></p><button id="bd">Voir le score et le classement</button></div>`:"");
+  app.innerHTML = (rev?"":timerHTML(left)) + qHTML(q) + ansHTML(solo.qi,{click:!rev,reveal:rev,correct:q.ok,pick:solo.pick}) + (rev?`<div class="card feedback">${solo.gain?`<p class="big ok">Bonne réponse ! +${solo.gain}</p>`:`<p class="big ko">${solo.pick===null?"Temps écoulé":"Raté !"}</p>`}<p>Score total : <b>${solo.score}</b></p>${solo.t!=null?`<p>Temps de réponse : <b>${(+solo.t).toFixed(1).replace(".",",")} s</b></p>`:""}<button id="bd">Voir le score et le classement</button></div>`:"");
   app.querySelectorAll(".ans").forEach(b=>b.addEventListener("click",()=>{ if(rev) return; soloAnswer(+b.dataset.i); }));
   $("#bd")?.addEventListener("click",()=>{ solo.phase="board"; render(); });
 }
-function soloAnswer(i){ const q=QUIZ.questions[solo.qi]; const t=Date.now()-solo.start; solo.pick=i; solo.t=Math.round(Math.min(t,DUR)/100)/10; solo.gain = i===q.ok ? Math.round(100*(1-Math.min(t,DUR)/DUR/2)) : 0; solo.score+=solo.gain; solo.phase="reveal"; M.jingle(i===q.ok); render(); }
+function soloAnswer(i){ const q=QUIZ.questions[solo.qi]; const t=Date.now()-solo.start; solo.pick=i; solo.t=Math.round(Math.min(t,DUR)/100)/10; solo.gain = i===q.ok ? Math.round(100*(1-Math.min(t,DUR)/DUR/2)) * (isDouble(solo.qi)?2:1) : 0; solo.score+=solo.gain; solo.phase="reveal"; M.jingle(i===q.ok); render(); }
 
 /* Minuteur local (affichage fluide) */
 setInterval(()=>{
@@ -501,7 +655,7 @@ function makeRoom(host){
     room.presence({host:true});
     setInterval(()=>{ if(!solo && S.phase==="question") hostTick(); else if(!solo) broadcast(); }, 1000);
   } else {
-    if (myName) room.presence({name:myName,a:null});
+    if (myName) room.presence({name:myName,a:null,av:myAv});
     room.on("img", msg => { const d=msg.data; if (d && typeof d.id==="string" && typeof d.src==="string" && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(d.src)) IMG[d.id]=d.src; });
     room.on("state", msg => {
       if (msg.isMe) return;
@@ -514,14 +668,16 @@ function makeRoom(host){
       }
       const prevQ = S.qi, prevPhase = S.phase;
       S = {phase:["lobby","countdown","question","reveal","board","end"].includes(d.phase)?d.phase:"lobby", qi:Number.isInteger(d.qi)?Math.min(Math.max(d.qi,-1),N-1):-1, left:+d.left||0,
-           players:Array.isArray(d.players)?d.players.filter(p=>p&&typeof p.name==="string").map(p=>({peer:String(p.peer),name:p.name.slice(0,16),score:+p.score||0,last:p.last&&{ok:!!p.last.ok,pts:+p.last.pts||0,t:Number.isFinite(p.last.t)?Math.round(p.last.t*10)/10:null}})):[],
+           players:Array.isArray(d.players)?d.players.filter(p=>p&&typeof p.name==="string").map(p=>({peer:String(p.peer),name:p.name.slice(0,16),av:AV.ok(p.av)?p.av:[0,0],score:+p.score||0,last:p.last&&{ok:!!p.last.ok,pts:+p.last.pts||0,t:Number.isFinite(p.last.t)?Math.round(p.last.t*10)/10:null}})):[],
            counts:Array.isArray(d.counts)?d.counts.map(n=>+n||0):[0,0,0,0], answered:+d.answered||0, correct:Number.isInteger(d.correct)?d.correct:null};
+      if (!HAS_Q) DOUBLE = d.dbl===true;
       if (Number.isFinite(+d.dur) && +d.dur>=5000 && +d.dur<=120000) DUR=+d.dur;
       recvAt = Date.now();
       if (S.qi!==prevQ || (S.phase==="question" && prevPhase!=="question")) { localPick=null; if (S.phase==="question") room.presence({a:null}); }
       if (solo || !myName) return;
       if (S.phase==="reveal" && prevPhase!=="reveal") { const me=S.players.find(p=>p.peer===myPeer); M.jingle(!!me?.last?.ok); }
-      if (S.phase==="end" && prevPhase!=="end") M.fanfare();
+      if (S.phase==="end" && prevPhase!=="end") { M.fanfare(); setTimeout(confetti, 50); }
+      if (S.phase==="lobby" && prevPhase==="lobby" && $("#plist")) { $("#plist").innerHTML = S.players.map(chip).join(""); return; }
       if (S.phase!==prevPhase || S.qi!==prevQ || S.phase!=="question" ) render();
     });
   }
