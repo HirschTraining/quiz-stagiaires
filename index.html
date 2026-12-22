@@ -123,6 +123,15 @@ header .alt{color:#fff;min-height:40px;font-size:15px;padding:6px 14px}
 .dancer.clap .armL{animation:clapL .3s ease-in-out infinite alternate}.dancer.clap .armR{animation:clapR .3s ease-in-out infinite alternate}
 @keyframes clapL{from{transform:rotate(-30deg)}to{transform:rotate(-62deg)}}@keyframes clapR{from{transform:rotate(30deg)}to{transform:rotate(62deg)}}
 @keyframes twinkle{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:1;transform:scale(1.2) rotate(90deg)}}
+/* Mauvaise réponse : tête basse et petit nuage de pluie */
+.dancer .cloud{opacity:0}
+.dancer.sad{animation:none}.dancer.sad .body{animation:sadb 2s ease-in-out infinite}.dancer.sad .head{animation:sadh 2s ease-in-out infinite;transform-origin:50% 90%}
+.dancer.sad .armL{animation:none;transform:rotate(-22deg)}.dancer.sad .armR{animation:none;transform:rotate(22deg)}.dancer.sad .legL,.dancer.sad .legR{animation:none}
+.dancer.sad .cloud{opacity:1;animation:cloudm 3s ease-in-out infinite}.dancer.sad .drop{animation:drop .9s linear infinite}.dancer.sad .d1{animation-delay:.3s}.dancer.sad .d2{animation-delay:.6s}.dancer.sad .d3{animation-delay:.15s}
+@keyframes sadb{50%{transform:translateY(5px)}}@keyframes sadh{0%,100%{transform:rotate(9deg) translateY(6px)}50%{transform:rotate(14deg) translateY(9px)}}
+@keyframes cloudm{50%{transform:translateX(6px)}}@keyframes drop{0%{opacity:0;transform:translateY(0)}20%{opacity:1}100%{opacity:0;transform:translateY(46px)}}
+.dancer.win:not(.rx) .bub{opacity:0}
+.mini .stagebox{max-width:230px;padding-top:58px;margin-bottom:14px}
 /* Réactions au clic */
 .dancer.rx{animation:none}
 .dancer.rx .fx .st{animation:burst 1.2s ease-out}.dancer.rx .fx .s1{animation-delay:.05s}.dancer.rx .fx .s2{animation-delay:.1s}.dancer.rx .fx .s3{animation-delay:.15s}
@@ -171,11 +180,19 @@ p.sm{font-size:13px;margin:6px 0 0}
 .multi{background:#ffc928;color:#1b1446;font-weight:800;text-align:center;padding:8px 16px;border-radius:99px;width:fit-content;max-width:100%;margin:-4px auto 12px}
 .note{font-size:13px;color:#c8c2f0;margin-top:14px}
 .hidden{display:none!important}
+.ugrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:16px}
+.ucard{display:grid;justify-items:center;gap:8px;padding:28px 18px;border-radius:22px;background:linear-gradient(160deg,#2a2370,#4b2fa8);color:#fff;border:0;box-shadow:0 10px 24px rgba(20,10,60,.25);cursor:pointer;transition:transform .15s,box-shadow .15s;min-height:190px;align-content:center}
+.ucard:hover,.ucard:focus-visible{transform:translateY(-4px) scale(1.02);box-shadow:0 16px 30px rgba(20,10,60,.35)}
+.ucard b{font-size:22px}.ucard .muted{color:#d8d2ff}.uico{font-size:56px;line-height:1}
+.usel{display:flex;align-items:center;gap:6px;margin:0;font-size:14px;font-weight:600}.usel select{min-height:40px;padding:4px 8px;font-size:14px;max-width:210px}
+.uicosel{font-size:22px;min-height:44px;padding:2px 6px;width:auto!important;flex:0 0 auto}
+.qitem>div.urow{display:flex;flex:1;min-width:280px;flex-wrap:nowrap;align-items:center}.urow input{flex:1;min-width:120px;width:auto}.urow .muted{white-space:nowrap}
+#unew input{width:auto}.warn .danger{background:#fff}.warn select{width:auto}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-<header><h1>Quiz des stagiaires</h1><div class="row"><select id="langsel" class="hidden"><option value="fr">Français</option><option value="en">English</option><option value="de">Deutsch</option></select><button id="snd" class="alt" type="button">Activer le son</button><span id="conn" class="pill">Connexion…</span></div></header>
+<header><h1>Quiz des stagiaires</h1><div class="row"><select id="langsel" class="hidden"><option value="fr">Français</option><option value="en">English</option><option value="de">Deutsch</option></select><button id="params" class="alt hidden" type="button">Paramètres</button><button id="snd" class="alt" type="button">Activer le son</button><span id="conn" class="pill">Connexion…</span></div></header>
 <main id="app" class="stage"></main>
 
 <script>
@@ -195,7 +212,7 @@ const $ = s => document.querySelector(s);
 /* ===== Langues de l'interface (FR / EN / DE) ===== */
 const I18N = {
 fr:{
- title:"Quiz des stagiaires", quizLang:"Langue du quiz", suggestImg:"Propose une image", sugHelp:"Clique sur une illustration pour l'utiliser. Les plus proches de la question sont en premier.", sugAll:n=>`Tout afficher (${n})`, close:"Fermer", tapMe:"Clique sur ton personnage !", cheers:["Youpi !","Yeah !","Wouhou !","Trop fort !","Go go go !","Olé !"], upTip:n=>`Meilleure remontée : +${n} place${n>1?"s":""}`, otherLang:n=>`${n} quiz dans d'autres langues sont masqués : choisis la langue en haut pour les voir.`, colon:" : ", lang:"Langue", sndOn:"Son activé", sndOff:"Activer le son", connecting:"Connexion…",
+ title:"Quiz des stagiaires", quizLang:"Langue du quiz", suggestImg:"Propose une image", sugHelp:"Clique sur une illustration pour l'utiliser. Les plus proches de la question sont en premier.", sugAll:n=>`Tout afficher (${n})`, close:"Fermer", openRoom:n=>`Ouvrir la salle ${n}`, tapMe:"Clique sur ton personnage !", cheers:["Youpi !","Yeah !","Wouhou !","Trop fort !","Go go go !","Olé !"], upTip:n=>`Meilleure remontée : +${n} place${n>1?"s":""}`, otherLang:n=>`${n} quiz dans d'autres langues sont masqués : choisis la langue en haut pour les voir.`, colon:" : ", lang:"Langue", sndOn:"Son activé", sndOff:"Activer le son", connecting:"Connexion…",
  multi:"Plusieurs bonnes réponses : choisis-en une, chacune rapporte les points.",
  cases:"Plusieurs réponses à cocher : coche toutes les bonnes puis valide. Points seulement si ta sélection est exacte.",
  nobody:"Personne", ansAria:(l,t)=>`Réponse ${l} : ${t}`, ansPh:"TA RÉPONSE", ansPhAria:"Ta réponse (en majuscules)", validate:"Valider",
@@ -216,7 +233,7 @@ fr:{
  nAnswers:(a,n)=>`${a} / ${n} réponses`, revealNow:"Révéler maintenant", seeBoard:"Voir le score et le classement", nextQ:"Question suivante", podium:"Voir le podium", newGame:"Nouvelle partie",
  alsoOk:"Aussi acceptées", noAnswers:"Aucune réponse.",
  libPlayers:(n,r,c)=>`<b>${n} stagiaire${n>1?"s":""} déjà dans la salle ${r}</b> : ${c} · clique sur « Lancer » pour ouvrir la partie.`, libNone:r=>`Salle ${r} : aucun stagiaire connecté pour l'instant.`,
- myQuiz:"Mes quiz", newQuiz:"Nouveau quiz", libHelp:"Enregistrés uniquement sur cet ordinateur, dans ce navigateur. Choisis le quiz à lancer.",
+ univTitle:"Choix de l'univers", univHelp:"Choisis l'univers de la formation pour voir ses quiz.", univCount:n=>n>1?`${n} quiz`:(n?"1 quiz":"Aucun quiz"), params:"Paramètres", backUniv:"← Univers", paramsTitle:"Univers de questions", paramsHelp:"Crée, renomme ou supprime les univers. Pour changer un quiz d'univers, utilise le menu « Univers » à côté du quiz dans la liste.", newUniv:"Nouvel univers", univName:"Nom de l'univers", univIcon:"Icône", create:"Créer", delUniv:"Supprimer", delEmpty:n=>`Supprimer l'univers « ${n} » ? Il ne contient aucun quiz.`, delFull:(n,k,q)=>`Attention : l'univers « ${n} » contient ${k} quiz (${q} questions).`, delAll:k=>k>1?`Supprimer l'univers et ses ${k} quiz (définitif)`:"Supprimer l'univers et son quiz (définitif)", moveThenDel:"Déplacer les quiz vers", moveDelBtn:"Déplacer puis supprimer", yesDel:"Oui, supprimer", cancel:"Annuler", lastUniv:"Il faut garder au moins un univers.", univOf:"Univers", backList:"Retour", nameTaken:"Ce nom existe déjà.", univRenamed:"Nom enregistré.", myQuiz:"Mes quiz", newQuiz:"Nouveau quiz", libHelp:"Enregistrés uniquement sur cet ordinateur, dans ce navigateur. Choisis le quiz à lancer.",
  qCount:(n,d)=>`${n} question${n>1?"s":""} · modifié le ${d}`, play:"Lancer", edit:"Modifier", dup:"Dupliquer", del:"Supprimer", confirmDel:"Confirmer la suppression",
  exportAll:"Sauvegarder tous les quiz dans un fichier", importF:"Restaurer depuis un fichier", notReady:"Ce quiz n'est pas prêt : ", copySuffix:" (copie)",
  restored:n=>`${n} quiz restauré${n>1?"s":""}.`, badFile:"Ce fichier n'est pas une sauvegarde de quiz.", memFull:"Mémoire pleine : sauvegarde dans un fichier puis retire des images.",
@@ -236,7 +253,7 @@ fr:{
  AC:["Aucun","Casquette","Lunettes","Lunettes de soleil","Couronne","Casque audio","Nœud papillon","Bonnet","Casque de chantier","Haut-de-forme","Chapeau de sorcier","Diplômé","Cowboy","Hélice","Cache-oreilles","Couronne de fleurs","Cœurs","Lunettes cœur","Lunettes de ski","Pirate","Moustache","Écharpe","Casque de vélo","Astronaute"]
 },
 en:{
- title:"Trainee Quiz", quizLang:"Quiz language", suggestImg:"Suggest an image", sugHelp:"Click an illustration to use it. The closest matches to the question come first.", sugAll:n=>`Show all (${n})`, close:"Close", tapMe:"Tap your character!", cheers:["Yay!","Woohoo!","Yeah!","Let's go!","Awesome!","Boom!"], upTip:n=>`Biggest climb: +${n} place${n>1?"s":""}`, otherLang:n=>`${n} quiz${n>1?"zes":""} in other languages hidden: choose the language at the top to see them.`, colon:": ", lang:"Language", sndOn:"Sound on", sndOff:"Turn sound on", connecting:"Connecting…",
+ title:"Trainee Quiz", quizLang:"Quiz language", suggestImg:"Suggest an image", sugHelp:"Click an illustration to use it. The closest matches to the question come first.", sugAll:n=>`Show all (${n})`, close:"Close", openRoom:n=>`Open room ${n}`, tapMe:"Tap your character!", cheers:["Yay!","Woohoo!","Yeah!","Let's go!","Awesome!","Boom!"], upTip:n=>`Biggest climb: +${n} place${n>1?"s":""}`, otherLang:n=>`${n} quiz${n>1?"zes":""} in other languages hidden: choose the language at the top to see them.`, colon:": ", lang:"Language", sndOn:"Sound on", sndOff:"Turn sound on", connecting:"Connecting…",
  multi:"Several correct answers: pick one, each of them scores the points.",
  cases:"Tick boxes: tick all the correct answers, then submit. Points only if your selection is exactly right.",
  nobody:"Nobody", ansAria:(l,t)=>`Answer ${l}: ${t}`, ansPh:"YOUR ANSWER", ansPhAria:"Your answer (capital letters)", validate:"Submit",
@@ -257,7 +274,7 @@ en:{
  nAnswers:(a,n)=>`${a} / ${n} answers`, revealNow:"Reveal now", seeBoard:"Show score and ranking", nextQ:"Next question", podium:"Show the podium", newGame:"New game",
  alsoOk:"Also accepted", noAnswers:"No answers.",
  libPlayers:(n,r,c)=>`<b>${n} trainee${n>1?"s":""} already in room ${r}</b>: ${c} · click “Start” to open the game.`, libNone:r=>`Room ${r}: no trainees connected yet.`,
- myQuiz:"My quizzes", newQuiz:"New quiz", libHelp:"Saved only on this computer, in this browser. Choose the quiz to start.",
+ univTitle:"Choose a field", univHelp:"Choose the training field to see its quizzes.", univCount:n=>n>1?`${n} quizzes`:(n?"1 quiz":"No quiz"), params:"Settings", backUniv:"← Fields", paramsTitle:"Question fields", paramsHelp:"Create, rename or delete fields. To move a quiz to another field, use the « Field » menu next to the quiz in the list.", newUniv:"New field", univName:"Field name", univIcon:"Icon", create:"Create", delUniv:"Delete", delEmpty:n=>`Delete the field “${n}”? It contains no quiz.`, delFull:(n,k,q)=>`Warning: the field “${n}” contains ${k} quiz(zes) (${q} questions).`, delAll:k=>k>1?`Delete the field and its ${k} quizzes (permanent)`:"Delete the field and its quiz (permanent)", moveThenDel:"Move the quizzes to", moveDelBtn:"Move, then delete", yesDel:"Yes, delete", cancel:"Cancel", lastUniv:"You must keep at least one field.", univOf:"Field", backList:"Back", nameTaken:"This name already exists.", univRenamed:"Name saved.", myQuiz:"My quizzes", newQuiz:"New quiz", libHelp:"Saved only on this computer, in this browser. Choose the quiz to start.",
  qCount:(n,d)=>`${n} question${n>1?"s":""} · modified ${d}`, play:"Start", edit:"Edit", dup:"Duplicate", del:"Delete", confirmDel:"Confirm deletion",
  exportAll:"Save all quizzes to a file", importF:"Restore from a file", notReady:"This quiz is not ready: ", copySuffix:" (copy)",
  restored:n=>`${n} quiz${n>1?"zes":""} restored.`, badFile:"This file is not a quiz backup.", memFull:"Storage full: save to a file, then remove some images.",
@@ -277,7 +294,7 @@ en:{
  AC:["None","Cap","Glasses","Sunglasses","Crown","Headphones","Bow tie","Beanie","Hard hat","Top hat","Wizard hat","Graduate","Cowboy","Propeller","Earmuffs","Flower crown","Hearts","Heart glasses","Ski goggles","Pirate","Moustache","Scarf","Bike helmet","Astronaut"]
 },
 de:{
- title:"Teilnehmer-Quiz", quizLang:"Sprache des Quiz", suggestImg:"Bild vorschlagen", sugHelp:"Klicke auf eine Illustration, um sie zu verwenden. Die passendsten stehen vorne.", sugAll:n=>`Alle anzeigen (${n})`, close:"Schließen", tapMe:"Tippe auf deine Figur!", cheers:["Juhu!","Yeah!","Super!","Los geht's!","Klasse!","Wow!"], upTip:n=>`Größter Aufstieg: +${n} Platz${n>1?"e":""}`, otherLang:n=>`${n} Quiz in anderen Sprachen ausgeblendet: Wähle oben die Sprache, um sie zu sehen.`, colon:": ", lang:"Sprache", sndOn:"Ton an", sndOff:"Ton einschalten", connecting:"Verbindung…",
+ title:"Teilnehmer-Quiz", quizLang:"Sprache des Quiz", suggestImg:"Bild vorschlagen", sugHelp:"Klicke auf eine Illustration, um sie zu verwenden. Die passendsten stehen vorne.", sugAll:n=>`Alle anzeigen (${n})`, close:"Schließen", openRoom:n=>`Raum ${n} öffnen`, tapMe:"Tippe auf deine Figur!", cheers:["Juhu!","Yeah!","Super!","Los geht's!","Klasse!","Wow!"], upTip:n=>`Größter Aufstieg: +${n} Platz${n>1?"e":""}`, otherLang:n=>`${n} Quiz in anderen Sprachen ausgeblendet: Wähle oben die Sprache, um sie zu sehen.`, colon:": ", lang:"Sprache", sndOn:"Ton an", sndOff:"Ton einschalten", connecting:"Verbindung…",
  multi:"Mehrere richtige Antworten: Wähle eine, jede davon bringt die Punkte.",
  cases:"Zum Ankreuzen: Kreuze alle richtigen Antworten an und bestätige. Punkte nur, wenn deine Auswahl genau stimmt.",
  nobody:"Niemand", ansAria:(l,t)=>`Antwort ${l}: ${t}`, ansPh:"DEINE ANTWORT", ansPhAria:"Deine Antwort (Großbuchstaben)", validate:"Senden",
@@ -298,7 +315,7 @@ de:{
  nAnswers:(a,n)=>`${a} / ${n} Antworten`, revealNow:"Jetzt auflösen", seeBoard:"Punkte und Rangliste zeigen", nextQ:"Nächste Frage", podium:"Podium zeigen", newGame:"Neues Spiel",
  alsoOk:"Ebenfalls akzeptiert", noAnswers:"Keine Antworten.",
  libPlayers:(n,r,c)=>`<b>${n} Teilnehmer bereits in Raum ${r}</b>: ${c} · klicke auf „Starten“, um das Spiel zu öffnen.`, libNone:r=>`Raum ${r}: noch keine Teilnehmer verbunden.`,
- myQuiz:"Meine Quiz", newQuiz:"Neues Quiz", libHelp:"Nur auf diesem Computer, in diesem Browser gespeichert. Wähle das Quiz, das du starten willst.",
+ univTitle:"Themenwelt wählen", univHelp:"Wähle die Themenwelt der Schulung, um ihre Quiz zu sehen.", univCount:n=>n>1?`${n} Quiz`:(n?"1 Quiz":"Kein Quiz"), params:"Einstellungen", backUniv:"← Themenwelten", paramsTitle:"Themenwelten", paramsHelp:"Themenwelten anlegen, umbenennen oder löschen. Um ein Quiz zu verschieben, nutze das Menü „Themenwelt“ neben dem Quiz in der Liste.", newUniv:"Neue Themenwelt", univName:"Name der Themenwelt", univIcon:"Symbol", create:"Anlegen", delUniv:"Löschen", delEmpty:n=>`Themenwelt „${n}“ löschen? Sie enthält kein Quiz.`, delFull:(n,k,q)=>`Achtung: Die Themenwelt „${n}“ enthält ${k} Quiz (${q} Fragen).`, delAll:k=>`Themenwelt und ihre ${k} Quiz löschen (endgültig)`, moveThenDel:"Quiz verschieben nach", moveDelBtn:"Verschieben, dann löschen", yesDel:"Ja, löschen", cancel:"Abbrechen", lastUniv:"Mindestens eine Themenwelt muss bleiben.", univOf:"Themenwelt", backList:"Zurück", nameTaken:"Dieser Name existiert bereits.", univRenamed:"Name gespeichert.", myQuiz:"Meine Quiz", newQuiz:"Neues Quiz", libHelp:"Nur auf diesem Computer, in diesem Browser gespeichert. Wähle das Quiz, das du starten willst.",
  qCount:(n,d)=>`${n} Frage${n>1?"n":""} · geändert am ${d}`, play:"Starten", edit:"Bearbeiten", dup:"Duplizieren", del:"Löschen", confirmDel:"Löschen bestätigen",
  exportAll:"Alle Quiz in einer Datei sichern", importF:"Aus einer Datei wiederherstellen", notReady:"Dieses Quiz ist nicht fertig: ", copySuffix:" (Kopie)",
  restored:n=>`${n} Quiz wiederhergestellt.`, badFile:"Diese Datei ist keine Quiz-Sicherung.", memFull:"Speicher voll: In eine Datei sichern und dann Bilder entfernen.",
@@ -326,6 +343,7 @@ function applyLang(){
   const h=$("header h1"); if (h) h.textContent = t("title");
   const sel=$("#langsel"); if (sel) { sel.value = LANG; sel.setAttribute("aria-label", t("lang")); }
   sndLabel();
+  const pb=$("#params"); if (pb) pb.textContent = "⚙ "+t("params");
   const c=$("#conn"); if (c && room) c.textContent = connTxt();
 }
 function connTxt(){ return H.connOk ? (isHost ? t("hostOnline",SALLE) : t("connected",SALLE)) : (isHost ? t("connecting") : t("waitHost")); }
@@ -473,7 +491,7 @@ const PANTS=["#2b3a67","#3a2f5c","#24476b","#3b3b4f"];
 const SHOES=["#ff5a4e","#16b98a","#2f8cff","#ffc928","#ff6fa8"];
 const hexMix = (hex,p) => { const n=parseInt(hex.slice(1),16), f=v=>Math.max(0,Math.min(255,Math.round(p>0?v+(255-v)*p:v*(1+p)))); return "#"+[n>>16,n>>8&255,n&255].map(v=>f(v).toString(16).padStart(2,"0")).join(""); };
 // Personnage en pied, animé en CSS. mode : "" (danse), "win" (bras levés), "clap" (applaudit). medal : 0, 1, 2 (or, argent, bronze) ou null.
-function dancerHTML(av, mode, medal){
+function dancerHTML(av, mode, medal, peer){
   if (mode===true) mode="win";
   const sh=SHIRTS[av[0]%SHIRTS.length], pa=PANTS[(av[0]+av[1])%PANTS.length], so=SHOES[(av[0]*3+av[1])%SHOES.length];
   const k=sh.slice(1), kp=pa.slice(1);
@@ -483,7 +501,7 @@ function dancerHTML(av, mode, medal){
   const leg = (cls,x,dir) => `<g class="${cls}"><rect x="${x}" y="148" width="22" height="52" rx="10" fill="url(#dp${kp})"/><path d="M${x+11-dir*4} 160v30" stroke="#fff" stroke-width="2" opacity=".12"/>
       <path d="M${dir<0?x-10:x-2} 196h${30}q${dir<0?2:6} 0 ${dir<0?4:6} ${dir<0?6:8}v4H${dir<0?x-14:x-6}v-4q0-8 4-8z" fill="${so}"/><path d="M${dir<0?x-14:x-6} 204h${dir<0?38:40}v5q0 2-2 2H${dir<0?x-12:x-4}q-2 0-2-2z" fill="#fff"/><path d="M${x+4} 198l6 0M${x+6} 202l6 0" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></g>`;
   const med = medal==null ? "" : `<g class="medal"><path d="M88 102l12 26 12-26" stroke="${["#ff5a4e","#2f8cff","#16b98a"][medal]}" stroke-width="7" fill="none"/><circle cx="100" cy="134" r="12" fill="${["#ffc928","#d7dbe6","#e09a63"][medal]}" stroke="${["#e09b00","#9aa3b5","#b06a35"][medal]}" stroke-width="2.5"/><text x="100" y="139" font-family="'Baloo 2',sans-serif" font-weight="800" font-size="14" fill="#1b1446" text-anchor="middle">${medal+1}</text></g>`;
-  return `<svg class="dancer${mode?" "+mode:""}" viewBox="0 0 200 230" aria-hidden="true">
+  return `<svg class="dancer${mode?" "+mode:""}" viewBox="0 0 200 230" aria-hidden="true"${peer?` data-peer="${esc(peer)}"`:""}>
     <defs>${lg("ds"+k,sh)}${lg("dp"+kp,pa)}<radialGradient id="dgw" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d6d9e6"/></radialGradient></defs>
     <ellipse class="shadow" cx="100" cy="222" rx="54" ry="8" fill="#0004"/>
     <g class="body">
@@ -498,20 +516,32 @@ function dancerHTML(av, mode, medal){
       <g class="head"><ellipse cx="100" cy="102" rx="16" ry="5" fill="#0003"/><svg x="40" y="2" width="120" height="120" viewBox="0 0 100 100" overflow="visible">${inner}</svg></g>
     </g>
     <g class="fx">${[[30,40,"#ffc928"],[170,34,"#ff5a4e"],[20,110,"#2f8cff"],[182,104,"#16b98a"],[100,8,"#fff"]].map(([x,y,c],i)=>`<path class="st s${i}" transform="translate(${x} ${y})" d="M0-10l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="${c}"/>`).join("")}</g>
+    <g class="cloud"><path d="M70 -8a14 14 0 0 1 20-14a18 18 0 0 1 32 4a12 12 0 0 1 8 22H74a10 10 0 0 1-4-12z" fill="#c9cde0"/><path d="M74 -6q10-6 20 0" stroke="#fff" stroke-width="3" fill="none" opacity=".7"/>${[82,96,110,122].map((x,i)=>`<path class="drop d${i}" d="M${x} 10q-3 6 0 8q3-2 0-8z" fill="#4fa8ff"/>`).join("")}</g>
     <g class="bub"><rect x="118" y="2" width="80" height="30" rx="15" fill="#fff"/><path d="M130 30l-6 10 14-8z" fill="#fff"/><text x="158" y="23" font-family="'Baloo 2',sans-serif" font-weight="800" font-size="17" fill="#1b1446" text-anchor="middle"></text></g>
   </svg>`;
 }
 // Petite scène : boule à facettes, projecteurs, notes de musique, sol lumineux
 const stageHTML = (inner, wide) => `<div class="stagebox${wide?" wide":""}"><div class="disco" aria-hidden="true"></div><div class="beams" aria-hidden="true"></div><span class="note n1" aria-hidden="true">♪</span><span class="note n2" aria-hidden="true">♫</span><span class="note n3" aria-hidden="true">♪</span><div class="floor" aria-hidden="true"></div><div class="stagein">${inner}</div></div>`;
 // Réaction au clic : saut périlleux, victoire ou toupie, avec étoiles et bulle
-function cheer(svg){
-  if (!svg || svg.classList.contains("rx")) return;
-  const moves=["rx-hop","rx-win","rx-spin"], m=moves[(svg._n = ((svg._n ?? Math.floor(Math.random()*3)) + 1) % 3)];
-  const words=t("cheers"), tx=svg.querySelector(".bub text"); if (tx) tx.textContent = words[Math.floor(Math.random()*words.length)];
+const MOVES=["rx-hop","rx-win","rx-spin"];
+function cheer(svg, mi, wi){
+  if (!svg || svg.classList.contains("rx")) return null;
+  if (!Number.isInteger(mi) || mi<0 || mi>2) mi = svg._n = ((svg._n ?? Math.floor(Math.random()*3)) + 1) % 3;
+  const words=t("cheers"); if (!Number.isInteger(wi) || wi<0 || wi>=words.length) wi = Math.floor(Math.random()*words.length);
+  const m=MOVES[mi], tx=svg.querySelector(".bub text"); if (tx) tx.textContent = words[wi];
   svg.classList.add("rx", m); M.boing?.(m==="rx-win");
   setTimeout(()=>svg.classList.remove("rx", m), 1400);
+  return {m:mi, w:wi};
 }
-document.addEventListener("click", e => { const d=e.target.closest?.(".dancer"); if (d) cheer(d); const a=e.target.closest?.("#avbig"); if (a) { a.classList.remove("hop"); void a.offsetWidth; a.classList.add("hop"); M.boing?.(false); } });
+// Le stagiaire qui clique sur son propre personnage l'envoie à l'écran du formateur, qui rejoue l'acrobatie en direct
+let cheerN = 0;
+function myCheer(svg){ const r = cheer(svg); if (r && !isHost && room && myName && (!svg.dataset.peer || svg.dataset.peer===myPeer)) room.presence({cheer:{n:++cheerN, m:r.m, w:r.w}}); }
+function hostCheers(){
+  H.cheerSeen ||= {};
+  for (const p of (room?.peers()??[])) { const c=p.presence?.cheer; if (!c || !Number.isInteger(c.n) || H.cheerSeen[p.peer]===c.n) continue;
+    H.cheerSeen[p.peer]=c.n; document.querySelectorAll(".dancer[data-peer]").forEach(d=>{ if (d.dataset.peer===p.peer) cheer(d, c.m, c.w); }); }
+}
+document.addEventListener("click", e => { const d=e.target.closest?.(".dancer"); if (d) myCheer(d); const a=e.target.closest?.("#avbig"); if (a) { a.classList.remove("hop"); void a.offsetWidth; a.classList.add("hop"); M.boing?.(false); } });
 
 function pickerHTML(){
   const items = avTab===0 ? AV.CH.map((c,i)=>[i, AV.svg(i, myAv[1]), t("CH")[i]||c[0], myAv[0]===i]) : AV.AC.map((c,i)=>[i, AV.svg(myAv[0], i), t("AC")[i]||c[0], myAv[1]===i]);
@@ -561,7 +591,7 @@ function renderPlayer() {
   }
   if (S.phase==="reveal") {
     const last = me?.last;
-    app.innerHTML = `<div class="card feedback">${last?.ok?`<p class="big ok">${t("good")} +${last.pts}</p>`:`<p class="big ko">${localPick===null?t("noAnswer"):t("miss")}</p>`}<p class="muted">${(S.correct||[]).length>1?t("goodAnsN"):t("goodAns1")}${t("colon")} <b>${isTxt(QUIZ.questions[S.qi]) ? esc(S.rep||"") : (S.correct||[]).map(c=>`${L[c]}. ${esc(QUIZ.questions[S.qi].r[c]??"")}`).join(isCases(QUIZ.questions[S.qi])?" + ":t("or"))}</b></p><p>${t("yourScore")}${t("colon")}<b>${me?.score??0}</b></p>${last?.t!=null?`<p>${t("ansTime")}${t("colon")}<b>${fmtS(last.t)} s</b></p>`:""}</div>` + `<div class="card"><h3 style="font-size:26px">${t("rankAfter",S.qi+1)}</h3>${boardHTML(S.players)}</div>`;
+    app.innerHTML = `<div class="mini">${stageHTML(dancerHTML(me?.av||myAv, last?.ok?"win":"sad", null, myPeer))}</div><div class="card feedback">${last?.ok?`<p class="big ok">${t("good")} +${last.pts}</p>`:`<p class="big ko">${localPick===null?t("noAnswer"):t("miss")}</p>`}<p class="muted">${(S.correct||[]).length>1?t("goodAnsN"):t("goodAns1")}${t("colon")} <b>${isTxt(QUIZ.questions[S.qi]) ? esc(S.rep||"") : (S.correct||[]).map(c=>`${L[c]}. ${esc(QUIZ.questions[S.qi].r[c]??"")}`).join(isCases(QUIZ.questions[S.qi])?" + ":t("or"))}</b></p><p>${t("yourScore")}${t("colon")}<b>${me?.score??0}</b></p>${last?.t!=null?`<p>${t("ansTime")}${t("colon")}<b>${fmtS(last.t)} s</b></p>`:""}</div>` + `<div class="card"><h3 style="font-size:26px">${t("rankAfter",S.qi+1)}</h3>${boardHTML(S.players)}</div>`;
     return;
   }
   if (S.phase==="board") {
@@ -599,7 +629,7 @@ function confetti(){
 }
 function endHTML() {
   const r = [...S.players].sort((a,b)=>b.score-a.score);
-  const col = i => `<div class="pcol">${r[i]?`<div class="pd" style="animation-delay:${i*.15}s">${dancerHTML(r[i].av||[0,0], i===0?"win":"clap", i)}</div>`:""}<div class="pblk p${i+1}"><span class="pn">${i+1}</span>${r[i]?`<b>${esc(r[i].name)}</b><span>${r[i].score} ${t("pts")}</span>`:""}</div></div>`;
+  const col = i => `<div class="pcol">${r[i]?`<div class="pd" style="animation-delay:${i*.15}s">${dancerHTML(r[i].av||[0,0], i===0?"win":"clap", i, r[i].peer)}</div>`:""}<div class="pblk p${i+1}"><span class="pn">${i+1}</span>${r[i]?`<b>${esc(r[i].name)}</b><span>${r[i].score} ${t("pts")}</span>`:""}</div></div>`;
   return `<div class="card"><h2 style="font-size:40px;text-align:center">${t("final")}</h2><div class="podium">${col(1)}${col(0)}${col(2)}</div>${boardHTML(r,50)}</div>`;
 }
 
@@ -874,6 +904,17 @@ function detectLang(qz){
   if (/[äöüß]/.test(words.join(" "))) sc.de += 3; if (/[éèêàç]/.test(words.join(" "))) sc.fr += 3;
   return Object.entries(sc).sort((a,b)=>b[1]-a[1])[0][1] ? Object.entries(sc).sort((a,b)=>b[1]-a[1])[0][0] : "fr";
 }
+const UNIV = (() => {
+  const DEF = [{id:"acces", nom:"Contrôle d'accès", ico:"🔐"}, {id:"hyper", nom:"Hypervision", ico:"🖥️"}, {id:"video", nom:"Vidéo", ico:"📹"}];
+  let list; try { list = JSON.parse(localStorage.getItem("quiz-univers")||"null"); } catch {}
+  if (!Array.isArray(list) || !list.length) list = DEF.map(u=>({...u}));
+  const save = () => { try { localStorage.setItem("quiz-univers", JSON.stringify(list)); } catch {} };
+  save();
+  return { get list(){ return list; }, save, ICONS:["🔐","🖥️","📹","🚨","🔥","🚪","🌐","🛠️","📡","🏢","🎓","⚡","📦","🔑","🛡️","💡"],
+    get(id){ return list.find(u=>u.id===id); }, first(){ return list[0].id; },
+    add(nom, ico){ const u={id:"u"+Date.now().toString(36)+Math.random().toString(36).slice(2,5), nom, ico}; list.push(u); save(); return u; },
+    remove(id){ list = list.filter(u=>u.id!==id); save(); } };
+})();
 const LIB = (() => {
   let db = null, list = null;
   const open = () => new Promise(res => {
@@ -900,6 +941,8 @@ const LIB = (() => {
     let fixed=false; try { fixed = localStorage.getItem("quiz-fix-mlp2")==="1"; } catch {}
     if (!fixed) { for (const qz of list) { const q = qz.questions?.find(x=>x.q===QUIZ.questions[2].q && x.img); if (q && !qz.id.startsWith("seed-")) { q.img = IMG.mlp2; await save(qz); } } try { localStorage.setItem("quiz-fix-mlp2","1"); } catch {} }
     for (const qz of list) if (!(qz.langue in I18N)) { qz.langue = detectLang(qz); await save(qz); }
+    // Univers (déc. 2026) : tous les quiz sans univers vont dans « Contrôle d'accès » (ou le premier univers)
+    for (const qz of list) if (!UNIV.get(qz.univ)) { qz.univ = UNIV.get("acces") ? "acces" : UNIV.first(); await save(qz); }
     list.sort((a,b)=>a.titre.localeCompare(b.titre,"fr",{numeric:true}));
     return list;
   }
@@ -950,36 +993,78 @@ function checkQuiz(qz){
 
 function libPlayersHTML(){ const pl=hostPlayers(); return pl.length ? t("libPlayers",pl.length,SALLE,pl.map(chip).join(" ")) : t("libNone",SALLE); }
 async function renderLib(){
-  const list = await LIB.load();
+  let list = await LIB.load();
   if (H.view === "editor") return renderEditor();
-  app.innerHTML = `<section class="card lib"><div class="qhead"><h2 style="font-size:clamp(28px,4vw,40px)">${t("myQuiz")}</h2><button id="lnew">${t("newQuiz")}</button></div>
+  if (H.view === "params") return renderParams();
+  if (H.view === "univers" || !UNIV.get(H.univ)) return renderUnivers();
+  const U = UNIV.get(H.univ), all = list; list = list.filter(q=>q.univ===U.id);
+  const univSel = q => UNIV.list.length>1 ? `<label class="usel"><span>${t("univOf")}</span><select data-move="${q.id}">${UNIV.list.map(u=>`<option value="${u.id}" ${u.id===q.univ?"selected":""}>${u.ico} ${esc(u.nom)}</option>`).join("")}</select></label>` : "";
+  app.innerHTML = `<section class="card lib"><button class="alt sm" id="lback" type="button" style="margin-bottom:10px">${t("backUniv")}</button><div class="qhead"><h2 style="font-size:clamp(28px,4vw,40px)">${U.ico} ${esc(U.nom)}</h2><button id="lnew">${t("newQuiz")}</button></div>
     <p class="muted">${t("libHelp")}</p>
-    <p class="err" id="libmsg" hidden></p>${H.busy?`<p class="warn">${t("busy",SALLE)}</p>`:""}<p class="waitp" id="libplayers">${libPlayersHTML()}</p>
+    <p class="err" id="libmsg" hidden></p>${H.busy?`<div class="warn"><p style="margin:0 0 10px">${t("busy",SALLE)}</p><div class="row">${[1,2,3,4,5].filter(n=>n!==SALLE).map(n=>`<button type="button" class="sm" data-goroom="${n}">${t("openRoom",n)}</button>`).join("")}</div></div>`:""}<div class="row" style="margin:0 0 10px"><label for="libsalle" style="margin:0">${t("roomLbl")}</label><select id="libsalle">${[1,2,3,4,5].map(n=>`<option value="${n}" ${n===SALLE?"selected":""}>${t("room",n)}</option>`).join("")}</select></div><p class="waitp" id="libplayers">${libPlayersHTML()}</p>
     ${(()=>{ const nOther=list.filter(q=>q.langue!==LANG).length; return nOther?`<p class="muted">${t("otherLang",nOther)}</p>`:""; })()}<div class="qlist">${list.filter(q=>q.langue===LANG).map(q=>`<div class="qitem ${q.id===H.quizId?"cur":""}"><div><b>${esc(q.titre)}</b><span class="muted">${t("qCount",q.questions.length,new Date(q.maj).toLocaleDateString(LOC()))}</span></div>
-      <div class="row"><button data-act="play" data-id="${q.id}">${t("play")}</button><button class="alt" data-act="edit" data-id="${q.id}">${t("edit")}</button><button class="alt" data-act="dup" data-id="${q.id}">${t("dup")}</button><button class="alt danger" data-act="del" data-id="${q.id}">${t("del")}</button></div></div>`).join("")}</div>
+      <div class="row"><button data-act="play" data-id="${q.id}">${t("play")}</button><button class="alt" data-act="edit" data-id="${q.id}">${t("edit")}</button><button class="alt" data-act="dup" data-id="${q.id}">${t("dup")}</button><button class="alt danger" data-act="del" data-id="${q.id}">${t("del")}</button>${univSel(q)}</div></div>`).join("")||`<p class="muted">${t("univCount",0)}</p>`}</div>
     <div class="row" style="margin-top:18px"><button class="alt" id="lexp">${t("exportAll")}</button><label class="alt btnlike" for="limp">${t("importF")}</label><input type="file" id="limp" accept=".json,application/json" hidden></div></section>`;
-  $("#lnew").addEventListener("click", async () => { const q = {id:LIB.uid(), titre:t("newQuiz"), langue:LANG, questions:[{q:"",r:["","","",""],ok:0,img:null}]}; await LIB.save(q); H.editId=q.id; H.view="editor"; renderLib(); });
+  const goRoom = n => { const q=new URLSearchParams(location.search); q.set("salle",n); location.search=q.toString(); };
+  $("#libsalle")?.addEventListener("change", e => goRoom(e.target.value));
+  app.querySelectorAll("[data-goroom]").forEach(b=>b.addEventListener("click",()=>goRoom(b.dataset.goroom)));
+  $("#lback").addEventListener("click", () => { H.view="univers"; renderLib(); });
+  app.querySelectorAll("[data-move]").forEach(sl => sl.addEventListener("change", async () => { const q = all.find(x=>x.id===sl.dataset.move); if (!q || !UNIV.get(sl.value)) return; q.univ = sl.value; await LIB.save(q); renderLib(); }));
+  $("#lnew").addEventListener("click", async () => { const q = {id:LIB.uid(), titre:t("newQuiz"), langue:LANG, univ:U.id, questions:[{q:"",r:["","","",""],ok:0,img:null}]}; await LIB.save(q); H.editId=q.id; H.view="editor"; renderLib(); });
   app.querySelectorAll("[data-act]").forEach(b => b.addEventListener("click", async () => {
     const q = list.find(x=>x.id===b.dataset.id); if (!q) return;
     if (b.dataset.act==="play") { const e = checkQuiz(q); if (e.length) return alertMsg(t("notReady")+e.join(" ")); useQuiz(q); H.view=null; broadcast(); renderHost(); }
     if (b.dataset.act==="edit") { H.editId=q.id; H.view="editor"; renderLib(); }
-    if (b.dataset.act==="dup") { const c = JSON.parse(JSON.stringify(q)); c.id=LIB.uid(); c.titre=q.titre+t("copySuffix"); await LIB.save(c); renderLib(); }
+    if (b.dataset.act==="dup") { const c = JSON.parse(JSON.stringify(q)); c.univ=q.univ; c.id=LIB.uid(); c.titre=q.titre+t("copySuffix"); await LIB.save(c); renderLib(); }
     if (b.dataset.act==="del") { if (b.dataset.sure) { await LIB.del(q.id); renderLib(); } else { b.dataset.sure="1"; b.textContent=t("confirmDel"); } }
   }));
   $("#lexp").addEventListener("click", () => {
-    const blob = new Blob([JSON.stringify({format:"quiz-stagiaires", version:1, quiz:LIB.list}, null, 1)], {type:"application/json"});
+    const blob = new Blob([JSON.stringify({format:"quiz-stagiaires", version:1, univers:UNIV.list, quiz:LIB.list}, null, 1)], {type:"application/json"});
     const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `mes-quiz-${new Date().toLocaleDateString("fr-CA")}.json`; document.body.append(a); a.click(); a.remove();
   });
   $("#limp").addEventListener("change", async e => {
     const f = e.target.files[0]; if (!f) return;
     try { const d = JSON.parse(await f.text()); const arr = Array.isArray(d?.quiz) ? d.quiz : [];
       let n = 0;
+      if (Array.isArray(d.univers)) for (const u of d.univers) if (u && typeof u.id==="string" && /^[\w-]{1,40}$/.test(u.id) && typeof u.nom==="string" && !UNIV.get(u.id)) { UNIV.list.push({id:u.id, nom:u.nom.slice(0,60), ico:UNIV.ICONS.includes(u.ico)?u.ico:"📦"}); UNIV.save(); }
       for (const q of arr) { if (!q || typeof q.titre!=="string" || !Array.isArray(q.questions)) continue;
         const clean = {id: typeof q.id==="string"&&/^[\w-]{1,40}$/.test(q.id) ? q.id : LIB.uid(), titre:q.titre.slice(0,80), ...(q.langue in I18N?{langue:q.langue}:{}), questions:q.questions.filter(x=>x&&typeof x.q==="string"&&Array.isArray(x.r)).slice(0,60).map(x=>({q:x.q.slice(0,300), r:x.r.slice(0,4).map(s=>String(s??"").slice(0,150)).concat(["","","",""]).slice(0,4), ok:Array.isArray(x.ok)?x.ok.filter(n=>Number.isInteger(n)&&n>=0&&n<4):(Number.isInteger(x.ok)&&x.ok>=0&&x.ok<4?x.ok:0), ...(["texte","cases"].includes(x.type)?{type:x.type}:{}), img:typeof x.img==="string"&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(x.img)?x.img:null}))};
+        clean.univ = UNIV.get(q.univ) ? q.univ : U.id;
         if (!clean.langue) clean.langue = detectLang(clean); const old = LIB.list.find(x=>x.id===clean.id); if (old) Object.assign(old, clean), await LIB.save(old); else await LIB.save(clean); n++; }
       renderLib(); setTimeout(()=>alertMsg(t("restored",n)), 50);
     } catch { alertMsg(t("badFile")); }
   });
+}
+
+function renderUnivers(){
+  const list = LIB.list;
+  app.innerHTML = `<section class="card lib"><div class="qhead"><h2 style="font-size:clamp(28px,4vw,40px)">${t("univTitle")}</h2></div>
+    <p class="muted">${t("univHelp")}</p><p class="err" id="libmsg" hidden></p>
+    <div class="ugrid">${UNIV.list.map(u=>`<button type="button" class="ucard" data-univ="${u.id}"><span class="uico">${u.ico}</span><b>${esc(u.nom)}</b><span class="muted">${t("univCount",list.filter(q=>q.univ===u.id).length)}</span></button>`).join("")}</div></section>`;
+  app.querySelectorAll("[data-univ]").forEach(b=>b.addEventListener("click",()=>{ H.univ=b.dataset.univ; H.view="library"; renderLib(); }));
+}
+function renderParams(){
+  const list = LIB.list, cnt = id => list.filter(q=>q.univ===id), del = H.delUniv && UNIV.get(H.delUniv);
+  const icoSel = (id, cur) => `<select data-uico="${id}" aria-label="${t("univIcon")}" class="uicosel">${UNIV.ICONS.map(i=>`<option ${i===cur?"selected":""}>${i}</option>`).join("")}</select>`;
+  app.innerHTML = `<section class="card lib"><button class="alt sm" id="pback" type="button" style="margin-bottom:10px">← ${t("backList")}</button><h2 style="font-size:clamp(28px,4vw,40px)">⚙ ${t("paramsTitle")}</h2>
+    <p class="muted">${t("paramsHelp")}</p><p class="err" id="libmsg" hidden></p>
+    <div class="qlist">${UNIV.list.map(u=>{ const qs=cnt(u.id); return `<div class="qitem"><div class="row urow">${icoSel(u.id,u.ico)}<input data-uname="${u.id}" maxlength="60" value="${esc(u.nom)}" aria-label="${t("univName")}" ><span class="muted">${t("univCount",qs.length)}</span></div>
+      <div class="row"><button class="alt danger" data-udel="${u.id}" type="button">${t("delUniv")}</button></div>
+      ${del && del.id===u.id ? `<div class="warn" style="flex-basis:100%">${qs.length ? `<p style="margin:0 0 10px">${t("delFull",esc(u.nom),qs.length,qs.reduce((s,q)=>s+q.questions.length,0))}</p>
+        ${UNIV.list.length>1?`<div class="row" style="margin-bottom:10px"><span>${t("moveThenDel")}</span><select id="udest">${UNIV.list.filter(x=>x.id!==u.id).map(x=>`<option value="${x.id}">${x.ico} ${esc(x.nom)}</option>`).join("")}</select><button class="sm" id="umovedel" type="button">${t("moveDelBtn")}</button></div>`:""}
+        <div class="row"><button class="sm alt danger" id="udelall" type="button">${t("delAll",qs.length)}</button><button class="sm alt" id="ucancel" type="button">${t("cancel")}</button></div>`
+        : `<p style="margin:0 0 10px">${t("delEmpty",esc(u.nom))}</p><div class="row"><button class="sm alt danger" id="udelall" type="button">${t("yesDel")}</button><button class="sm alt" id="ucancel" type="button">${t("cancel")}</button></div>`}</div>` : ""}</div>`; }).join("")}</div>
+    <h3 style="margin-top:22px">${t("newUniv")}</h3><form id="unew" class="row">${icoSel("new","📦")}<input id="unewname" maxlength="60" placeholder="${t("univName")}" required style="flex:1;min-width:200px"><button type="submit">${t("create")}</button></form></section>`;
+  const msg = m => { const e=$("#libmsg"); e.textContent=m; e.hidden=false; };
+  $("#pback").addEventListener("click",()=>{ H.delUniv=null; H.view = UNIV.get(H.univ) ? "library" : "univers"; renderLib(); });
+  app.querySelectorAll("[data-uname]").forEach(inp=>inp.addEventListener("change",()=>{ const u=UNIV.get(inp.dataset.uname), v=inp.value.trim(); if (!u) return; if (!v) { inp.value=u.nom; return; } if (UNIV.list.some(x=>x!==u && x.nom.toLowerCase()===v.toLowerCase())) { inp.value=u.nom; return msg(t("nameTaken")); } u.nom=v; UNIV.save(); }));
+  app.querySelectorAll("[data-uico]").forEach(sl=>sl.addEventListener("change",()=>{ const u=UNIV.get(sl.dataset.uico); if (u) { u.ico=sl.value; UNIV.save(); } }));
+  app.querySelectorAll("[data-udel]").forEach(b=>b.addEventListener("click",()=>{ if (UNIV.list.length<2) return msg(t("lastUniv")); H.delUniv=b.dataset.udel; renderParams(); }));
+  $("#ucancel")?.addEventListener("click",()=>{ H.delUniv=null; renderParams(); });
+  const finish = id => { UNIV.remove(id); if (H.univ===id) H.univ=null; H.delUniv=null; renderParams(); };
+  $("#umovedel")?.addEventListener("click", async ()=>{ const id=H.delUniv, dest=$("#udest").value; if (!UNIV.get(dest)) return; for (const q of cnt(id)) { q.univ=dest; await LIB.save(q); } finish(id); });
+  $("#udelall")?.addEventListener("click", async ()=>{ const id=H.delUniv; for (const q of cnt(id)) { if (q.id===H.quizId) H.quizId=null; await LIB.del(q.id); } finish(id); });
+  $("#unew").addEventListener("submit", e=>{ e.preventDefault(); const v=$("#unewname").value.trim(); if (!v) return; if (UNIV.list.some(x=>x.nom.toLowerCase()===v.toLowerCase())) return msg(t("nameTaken")); UNIV.add(v, app.querySelector('[data-uico="new"]').value); renderParams(); });
 }
 
 let edTimer = null;
@@ -1032,13 +1117,14 @@ function txtRevealHTML(q){
 }
 function answerNames(){ const out=[[],[],[],[]], A=H.answers[S.qi]||{}; for (const [peer,x] of Object.entries(A)) { const nm=H.names[peer]; if (nm && out[x.i]) out[x.i].push(nm); if (nm) (x.s||[]).forEach(j=>out[j]?.push(nm)); } out.forEach(a=>a.sort((u,v)=>u.localeCompare(v,"fr"))); return out; }
 function renderHost() {
+  $("#params")?.classList.toggle("hidden", !(S.phase==="lobby" && !solo));
   if (S.phase==="lobby" && H.view && !solo) { renderLib(); return; }
   syncMusic();
   hostState();
   const nb = S.players.length;
   let body = "";
   if (S.phase==="lobby") {
-    body = heroHTML(`<div class="card"><h3 style="font-size:24px">${t("youHost")}</h3>${H.busy?`<p class="warn">${t("busy",SALLE)}</p>`:""}<div class="row" style="margin-bottom:12px"><label for="salle" style="margin:0">${t("roomLbl")}</label><select id="salle">${[1,2,3,4,5].map(n=>`<option value="${n}" ${n===SALLE?"selected":""}>${t("room",n)}</option>`).join("")}</select><span class="muted">${t("roomHelp")}</span></div><label for="plink">${t("linkLbl")}</label><div class="link"><input id="plink" value="${esc(linkFor())}" placeholder="${t("linkPh")}"><button class="alt" type="button" id="cp">${t("copy")}</button></div><p class="muted">${t("projectHelp")}</p><p>${t("nPlayers",nb)}</p>${nb?stageHTML(`<div class="dfloor">${S.players.slice(0,30).map(p=>`<div class="fd">${dancerHTML(p.av||[0,0])}<span>${esc(p.name)}</span></div>`).join("")}</div>${nb>30?`<div class="players">${S.players.slice(30).map(chip).join("")}</div>`:""}`, true):""}<div class="row" style="margin-top:16px"><label for="dur" style="margin:0">${t("timePerQ")}</label><select id="dur">${DUREES.map(d=>`<option value="${d}" ${d*1000===DUR?"selected":""}>${t("secs",d)}</option>`).join("")}</select></div><label class="chk"><input type="checkbox" id="dbl" ${DOUBLE?"checked":""}> ${t("dblOpt")}</label><div class="row" style="margin-top:16px"><button id="go" ${nb?"":"disabled"}>${t("launch")}</button><button class="alt" id="solo">${t("testAlone")}</button><button class="alt" id="chq">${t("changeQuiz")}</button></div></div>`);
+    body = heroHTML(`<div class="card"><h3 style="font-size:24px">${t("youHost")}</h3>${H.busy?`<p class="warn">${t("busy",SALLE)}</p>`:""}<div class="row" style="margin-bottom:12px"><label for="salle" style="margin:0">${t("roomLbl")}</label><select id="salle">${[1,2,3,4,5].map(n=>`<option value="${n}" ${n===SALLE?"selected":""}>${t("room",n)}</option>`).join("")}</select><span class="muted">${t("roomHelp")}</span></div><label for="plink">${t("linkLbl")}</label><div class="link"><input id="plink" value="${esc(linkFor())}" placeholder="${t("linkPh")}"><button class="alt" type="button" id="cp">${t("copy")}</button></div><p class="muted">${t("projectHelp")}</p><p>${t("nPlayers",nb)}</p>${nb?stageHTML(`<div class="dfloor">${S.players.slice(0,30).map(p=>`<div class="fd">${dancerHTML(p.av||[0,0],"",null,p.peer)}<span>${esc(p.name)}</span></div>`).join("")}</div>${nb>30?`<div class="players">${S.players.slice(30).map(chip).join("")}</div>`:""}`, true):""}<div class="row" style="margin-top:16px"><label for="dur" style="margin:0">${t("timePerQ")}</label><select id="dur">${DUREES.map(d=>`<option value="${d}" ${d*1000===DUR?"selected":""}>${t("secs",d)}</option>`).join("")}</select></div><label class="chk"><input type="checkbox" id="dbl" ${DOUBLE?"checked":""}> ${t("dblOpt")}</label><div class="row" style="margin-top:16px"><button id="go" ${nb?"":"disabled"}>${t("launch")}</button><button class="alt" id="solo">${t("testAlone")}</button><button class="alt" id="chq">${t("changeQuiz")}</button></div></div>`);
   } else if (S.phase==="countdown") {
     body = cdHTML(S.left);
   } else if (S.phase==="question") {
@@ -1059,7 +1145,7 @@ function renderHost() {
   $("#dbl")?.addEventListener("change",e=>{ DOUBLE=e.target.checked; try{localStorage.setItem("quiz-double",DOUBLE?"1":"0")}catch{} broadcast(); });
   $("#salle")?.addEventListener("change",e=>{ const q=new URLSearchParams(location.search); q.set("salle",e.target.value); location.search=q.toString(); });
   $("#cp")?.addEventListener("click",()=>{ const v=$("#plink").value.trim(); try{localStorage.setItem("quiz-lien",v.replace(/[?#].*$/,""))}catch{} navigator.clipboard?.writeText(v).then(()=>{$("#cp").textContent=t("copied")}).catch(()=>{}); });
-  $("#chq")?.addEventListener("click",()=>{ H.view="library"; renderHost(); });
+  $("#chq")?.addEventListener("click",()=>{ H.view=H.univ?"library":"univers"; renderHost(); });
   $("#solo")?.addEventListener("click",startSolo);
   $("#rv")?.addEventListener("click",reveal);
   $("#bd")?.addEventListener("click",showBoard);
@@ -1109,6 +1195,7 @@ setInterval(()=>{
 
 document.addEventListener("input", e => { if (e.target.id==="txtv") { const el=e.target, p=el.selectionStart; el.value=el.value.toUpperCase(); try{el.setSelectionRange(p,p)}catch{} } });
 $("#snd").addEventListener("click",()=>{ M.toggle(); sndLabel(); syncMusic(); });
+if (IS_HOST) $("#params").addEventListener("click", () => { if (S.phase!=="lobby" || solo) return; H.delUniv=null; H.view="params"; renderHost(); });
 if (IS_HOST) { const ls=$("#langsel"); ls.classList.remove("hidden"); ls.addEventListener("change", e => { if (setLang(e.target.value, true)) { if (!solo && S.phase!=="question") broadcast(); render(); } }); }
 applyLang();
 render();
@@ -1200,14 +1287,14 @@ function makeRoom(host){
 (async () => {
   const conn = $("#conn");
   isHost = IS_HOST;
-  if (isHost) H.view = "library";
+  if (isHost) H.view = "univers";
   render();
   try { room = await makeRoom(isHost); } catch { room = null; }
   if (!room) { conn.textContent = t("offline"); render(); return; }
   room.onConnection(c => { H.connOk = c; conn.textContent = connTxt(); conn.classList.toggle("ok", c); }, () => { conn.textContent=t("roomUnavail"); });
   room.onPeers(ch => {
     const me = ch.peers.find(p=>p.sameTab); if (me) myPeer = me.peer;
-    if (isHost) { if (ch.joined.length) { sendImg(); broadcast(); } if (S.phase==="lobby") { hostState(); if(!solo && !H.view) renderHost(); else if (H.view==="library" && $("#libplayers")) $("#libplayers").innerHTML = libPlayersHTML(); } else collect(); }
+    if (isHost) { if (ch.joined.length) { sendImg(); broadcast(); } if (S.phase==="lobby") { hostState(); const sig=JSON.stringify(S.players.map(p=>[p.peer,p.name,p.av])); if(!solo && !H.view && (sig!==H.lobbySig || !$(".dfloor"))) { H.lobbySig=sig; renderHost(); } else if (H.view==="library" && $("#libplayers")) $("#libplayers").innerHTML = libPlayersHTML(); } else collect(); hostCheers(); }
   });
   if (isHost) {
     room.presence({host:true});
@@ -1240,7 +1327,9 @@ function makeRoom(host){
       if (S.phase==="reveal" && prevPhase!=="reveal") { const me=S.players.find(p=>p.peer===myPeer); M.jingle(!!me?.last?.ok); }
       if (S.phase==="end" && prevPhase!=="end") { M.fanfare(); setTimeout(confetti, 50); }
       if (S.phase==="lobby" && prevPhase==="lobby" && $("#plist")) { $("#plist").innerHTML = S.players.map(chip).join(""); return; }
-      if (S.phase!==prevPhase || S.qi!==prevQ || S.phase!=="question" ) render();
+      const sig = JSON.stringify([S.players, S.correct, S.rep, DOUBLE, N]);
+      if (S.phase!==prevPhase || S.qi!==prevQ || (S.phase!=="question" && sig!==H.pSig)) render();
+      H.pSig = sig;
     });
   }
   render();
