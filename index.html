@@ -198,7 +198,7 @@ p.sm{font-size:13px;margin:6px 0 0}
 .hlgrid{display:grid;grid-template-columns:minmax(300px,420px) minmax(0,1fr);gap:24px;align-items:start}
 @media(max-width:820px){.hlgrid{grid-template-columns:minmax(0,1fr)}}
 .hlplay>p{font-size:20px;color:#fff;margin:0 0 10px}
-.hlplay .stagebox{min-height:min(62vh,560px);display:flex;flex-direction:column;justify-content:center}.hlplay .stagein{width:100%}.hlplay .dfloor{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}.hlplay .fd .dancer{max-width:150px}.hlplay .fd{font-size:18px}
+.hlplay .stagebox{min-height:min(50vh,400px);display:flex;flex-direction:column;justify-content:center}.hlplay .stagein{width:100%}.hlplay .dfloor{grid-template-columns:repeat(4,minmax(0,1fr));gap:0 6px}.hlplay .fd .dancer{max-width:min(130px,100%)}.hlplay .fd{font-size:16px;line-height:1.2}
 .hlwait{text-align:center;font-family:"Baloo 2";font-size:clamp(22px,3vw,30px);color:#fff;padding:90px 10px;margin:0;text-shadow:0 2px 8px #0006;animation:pulse 2s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.55}}
 /* ===== Habillage bleu nuit / pétrole / vert vif (déc. 2026) ===== */
@@ -264,7 +264,7 @@ fr:{
  room:n=>`Salle ${n}`, roomLbl:"Salle", roomHelp:"Plusieurs formations en même temps : ouvre ce fichier dans un autre onglet et choisis une autre salle. Le lien reste le même, les stagiaires choisiront leur salle en arrivant.",
  linkLbl:"Lien à donner aux stagiaires", linkPh:"Colle ici l'adresse GitHub Pages, ex. https://ton-nom.github.io/quiz-stagiaires/", copy:"Copier", copied:"Copié",
  projectHelp:"Projette cet écran pour que tout le monde voie les questions. Clique sur « Activer le son » en haut pour lancer la musique d'ambiance.",
- nPlayers:n=>`<b>${n}</b> joueur${n>1?"s":""} connecté${n>1?"s":""}`, timePerQ:"Temps par question", secs:d=>`${d} secondes`, dblOpt:"Dernière question compte double !", chgOpt:"Autorise changement de réponse", stopAsk:"Interrompre le quiz ?\n\nLa partie en cours sera arrêtée et tous les scores effacés. Les stagiaires restent connectés.", stopTip:"Interrompre le quiz et revenir à la liste", chgHint:"Tu peux changer ta réponse tant que la question est affichée.", modify:"Modifier",
+ nPlayers:n=>`<b>${n}</b> joueur${n>1?"s":""} connecté${n>1?"s":""}`, timePerQ:"Temps par question", secs:d=>`${d} secondes`, dblOpt:"Dernière question compte double !", chgOpt:"Autorise changement de réponse", stopAsk:"Interrompre le quiz ?\n\nLa partie en cours sera arrêtée et tous les scores effacés. Les stagiaires restent connectés.", stopTip:"Interrompre le quiz et revenir à la liste", chgHint:"Tu peux changer ta réponse jusqu'à ce que tout le monde ait répondu.", modify:"Modifier",
  launch:"Lancer la partie", testAlone:"Tester seul", changeQuiz:"Changer de quiz", typeOnDevice:"Réponse libre en majuscules, à taper sur votre appareil",
  nAnswers:(a,n)=>`${a} / ${n} réponses`, revealNow:"Révéler maintenant", seeBoard:"Voir le score et le classement", nextQ:"Question suivante", podium:"Voir le podium", newGame:"Nouvelle partie",
  alsoOk:"Aussi acceptées", noAnswers:"Aucune réponse.",
@@ -284,7 +284,7 @@ fr:{
  you:"Toi", scoreAfter:(i,n)=>`Score après la question ${i} / ${n}`, finalScore:"Voir mon score final", score:"Score", practiceDone:"Entraînement terminé.", backRoom:"Revenir à la salle",
  yourAns:"ta réponse", timeUp:"Temps écoulé", totalScore:"Score total",
  offline:"Hors ligne : mode entraînement", hostOnline:n=>`Animateur · salle ${n} · en ligne`, connected:n=>`Connecté · salle ${n}`, waitHost:"En attente de l'animateur…", roomUnavail:"Salle indisponible", busyConn:n=>`Salle ${n} déjà ouverte ailleurs`,
- chooseRoom:"Choisis ta salle", chooseHelp:"Plusieurs quiz ont lieu en ce moment. Demande à ton formateur laquelle est la tienne.",
+ changeRoom:n=>n?`Changer de salle (tu es en salle ${n})`:"Changer de salle", oneRoomHelp:"Une seule salle est ouverte pour l'instant. Si ce n'est pas la tienne, attends que ton formateur ouvre la sienne puis clique sur « Rechercher à nouveau ».", searchAgain:"Rechercher à nouveau", chooseRoom:"Choisis ta salle", chooseHelp:"Plusieurs quiz ont lieu en ce moment. Demande à ton formateur laquelle est la tienne.",
  CH:["Ours","Chat","Renard","Loup","Lapin","Panda","Raton","Souris","Koala","Tigre","Grenouille","Poussin","Hibou","Monstre","Robot","Dragon","Licorne","Soleil"],
  AC:["Aucun","Casquette","Lunettes","Lunettes de soleil","Couronne","Casque audio","Nœud papillon","Bonnet","Casque de chantier","Haut-de-forme","Chapeau de sorcier","Diplômé","Cowboy","Hélice","Cache-oreilles","Couronne de fleurs","Cœurs","Lunettes cœur","Lunettes de ski","Pirate","Moustache","Écharpe","Casque de vélo","Astronaute"]
 },
@@ -305,7 +305,7 @@ en:{
  room:n=>`Room ${n}`, roomLbl:"Room", roomHelp:"Several training sessions at once: open this file in another tab and choose another room. The link stays the same; trainees choose their room when they arrive.",
  linkLbl:"Link for the trainees", linkPh:"Paste the GitHub Pages address here, e.g. https://your-name.github.io/quiz-stagiaires/", copy:"Copy", copied:"Copied",
  projectHelp:"Project this screen so everyone can see the questions. Click “Turn sound on” at the top to start the background music.",
- nPlayers:n=>`<b>${n}</b> player${n>1?"s":""} connected`, timePerQ:"Time per question", secs:d=>`${d} seconds`, dblOpt:"Last question counts double!", chgOpt:"Allow answer changes", stopAsk:"Stop the quiz?\n\nThe current game will be stopped and all scores erased. Trainees stay connected.", stopTip:"Stop the quiz and go back to the list", chgHint:"You can change your answer while the question is on screen.", modify:"Change",
+ nPlayers:n=>`<b>${n}</b> player${n>1?"s":""} connected`, timePerQ:"Time per question", secs:d=>`${d} seconds`, dblOpt:"Last question counts double!", chgOpt:"Allow answer changes", stopAsk:"Stop the quiz?\n\nThe current game will be stopped and all scores erased. Trainees stay connected.", stopTip:"Stop the quiz and go back to the list", chgHint:"You can change your answer until everyone has answered.", modify:"Change",
  launch:"Start the game", testAlone:"Test alone", changeQuiz:"Change quiz", typeOnDevice:"Free answer in capital letters, type it on your device",
  nAnswers:(a,n)=>`${a} / ${n} answers`, revealNow:"Reveal now", seeBoard:"Show score and ranking", nextQ:"Next question", podium:"Show the podium", newGame:"New game",
  alsoOk:"Also accepted", noAnswers:"No answers.",
@@ -325,7 +325,7 @@ en:{
  you:"You", scoreAfter:(i,n)=>`Score after question ${i} / ${n}`, finalScore:"See my final score", score:"Score", practiceDone:"Practice finished.", backRoom:"Back to the room",
  yourAns:"your answer", timeUp:"Time's up", totalScore:"Total score",
  offline:"Offline: practice mode", hostOnline:n=>`Host · room ${n} · online`, connected:n=>`Connected · room ${n}`, waitHost:"Waiting for the trainer…", roomUnavail:"Room unavailable", busyConn:n=>`Room ${n} already open elsewhere`,
- chooseRoom:"Choose your room", chooseHelp:"Several quizzes are running right now. Ask your trainer which one is yours.",
+ changeRoom:n=>n?`Change room (you are in room ${n})`:"Change room", oneRoomHelp:"Only one room is open right now. If it is not yours, wait until your trainer opens theirs, then click “Search again”.", searchAgain:"Search again", chooseRoom:"Choose your room", chooseHelp:"Several quizzes are running right now. Ask your trainer which one is yours.",
  CH:["Bear","Cat","Fox","Wolf","Rabbit","Panda","Raccoon","Mouse","Koala","Tiger","Frog","Chick","Owl","Monster","Robot","Dragon","Unicorn","Sun"],
  AC:["None","Cap","Glasses","Sunglasses","Crown","Headphones","Bow tie","Beanie","Hard hat","Top hat","Wizard hat","Graduate","Cowboy","Propeller","Earmuffs","Flower crown","Hearts","Heart glasses","Ski goggles","Pirate","Moustache","Scarf","Bike helmet","Astronaut"]
 },
@@ -346,7 +346,7 @@ de:{
  room:n=>`Raum ${n}`, roomLbl:"Raum", roomHelp:"Mehrere Schulungen gleichzeitig: Öffne diese Datei in einem anderen Tab und wähle einen anderen Raum. Der Link bleibt gleich, die Teilnehmer wählen beim Ankommen ihren Raum.",
  linkLbl:"Link für die Teilnehmer", linkPh:"Hier die GitHub-Pages-Adresse einfügen, z. B. https://dein-name.github.io/quiz-stagiaires/", copy:"Kopieren", copied:"Kopiert",
  projectHelp:"Projiziere diesen Bildschirm, damit alle die Fragen sehen. Klicke oben auf „Ton einschalten“, um die Hintergrundmusik zu starten.",
- nPlayers:n=>`<b>${n}</b> Spieler verbunden`, timePerQ:"Zeit pro Frage", secs:d=>`${d} Sekunden`, dblOpt:"Letzte Frage zählt doppelt!", chgOpt:"Antwort ändern erlauben", stopAsk:"Quiz abbrechen?\n\nDas laufende Spiel wird beendet und alle Punkte werden gelöscht. Die Teilnehmer bleiben verbunden.", stopTip:"Quiz abbrechen und zur Liste zurückkehren", chgHint:"Du kannst deine Antwort ändern, solange die Frage angezeigt wird.", modify:"Ändern",
+ nPlayers:n=>`<b>${n}</b> Spieler verbunden`, timePerQ:"Zeit pro Frage", secs:d=>`${d} Sekunden`, dblOpt:"Letzte Frage zählt doppelt!", chgOpt:"Antwort ändern erlauben", stopAsk:"Quiz abbrechen?\n\nDas laufende Spiel wird beendet und alle Punkte werden gelöscht. Die Teilnehmer bleiben verbunden.", stopTip:"Quiz abbrechen und zur Liste zurückkehren", chgHint:"Du kannst deine Antwort ändern, bis alle geantwortet haben.", modify:"Ändern",
  launch:"Spiel starten", testAlone:"Allein testen", changeQuiz:"Quiz wechseln", typeOnDevice:"Freie Antwort in Großbuchstaben, auf eurem Gerät eingeben",
  nAnswers:(a,n)=>`${a} / ${n} Antworten`, revealNow:"Jetzt auflösen", seeBoard:"Punkte und Rangliste zeigen", nextQ:"Nächste Frage", podium:"Podium zeigen", newGame:"Neues Spiel",
  alsoOk:"Ebenfalls akzeptiert", noAnswers:"Keine Antworten.",
@@ -366,7 +366,7 @@ de:{
  you:"Du", scoreAfter:(i,n)=>`Punkte nach Frage ${i} / ${n}`, finalScore:"Mein Endergebnis zeigen", score:"Punkte", practiceDone:"Übung beendet.", backRoom:"Zurück zum Raum",
  yourAns:"deine Antwort", timeUp:"Zeit abgelaufen", totalScore:"Gesamtpunkte",
  offline:"Offline: Übungsmodus", hostOnline:n=>`Spielleitung · Raum ${n} · online`, connected:n=>`Verbunden · Raum ${n}`, waitHost:"Warten auf den Trainer…", roomUnavail:"Raum nicht verfügbar", busyConn:n=>`Raum ${n} bereits anderswo geöffnet`,
- chooseRoom:"Wähle deinen Raum", chooseHelp:"Gerade laufen mehrere Quiz. Frag deinen Trainer, welcher deiner ist.",
+ changeRoom:n=>n?`Raum wechseln (du bist in Raum ${n})`:"Raum wechseln", oneRoomHelp:"Gerade ist nur ein Raum offen. Wenn es nicht deiner ist, warte, bis dein Trainer seinen öffnet, und klicke dann auf „Erneut suchen“.", searchAgain:"Erneut suchen", chooseRoom:"Wähle deinen Raum", chooseHelp:"Gerade laufen mehrere Quiz. Frag deinen Trainer, welcher deiner ist.",
  CH:["Bär","Katze","Fuchs","Wolf","Hase","Panda","Waschbär","Maus","Koala","Tiger","Frosch","Küken","Eule","Monster","Roboter","Drache","Einhorn","Sonne"],
  AC:["Keins","Kappe","Brille","Sonnenbrille","Krone","Kopfhörer","Fliege","Mütze","Bauhelm","Zylinder","Zauberhut","Absolvent","Cowboy","Propeller","Ohrenschützer","Blumenkranz","Herzen","Herzbrille","Skibrille","Pirat","Schnurrbart","Schal","Fahrradhelm","Astronaut"]
 }};
@@ -408,7 +408,9 @@ try { CHG = localStorage.getItem("quiz-change")==="1"; } catch {}
 
 let room = null, isHost = false, myPeer = null, myName = "";
 let savedName = "";
-try { savedName = localStorage.getItem("quiz-pseudo") || ""; } catch {} // pré-remplit le prénom, mais le joueur passe toujours par l'écran prénom + avatar
+function changeRoom(){ try { if (myName) sessionStorage.setItem("quiz-autojoin", myName); } catch {} const q=new URLSearchParams(location.search); q.delete("salle"); q.set("choisir","1"); location.search=q.toString(); }
+try { savedName = localStorage.getItem("quiz-pseudo") || ""; } catch {}
+try { const aj = !IS_HOST && sessionStorage.getItem("quiz-autojoin"); if (aj) { sessionStorage.removeItem("quiz-autojoin"); myName = aj.slice(0,16); } } catch {} // pré-remplit le prénom, mais le joueur passe toujours par l'écran prénom + avatar
 let S = {phase:"lobby", qi:-1, left:0, players:[], counts:[0,0,0,0], answered:0, correct:null}; // état reçu
 let localPick = null, localSel = [], recvAt = 0, solo = null;
 
@@ -598,15 +600,17 @@ function bindPicker(){
 function renderPlayer() {
   const me = S.players.find(p=>p.peer===myPeer);
   if (!myName || !room) {
-    app.innerHTML = heroHTML(`<form class="card" id="join"><label for="pseudo">${t("firstName")}</label><input id="pseudo" maxlength="16" autocomplete="nickname" value="${esc(myName||savedName)}" autocapitalize="words" placeholder="${t("namePh")}"><label style="margin-top:14px">${t("avatar")}</label><div id="picker"></div><div class="row" style="margin-top:12px"><button type="submit" ${room?"":"disabled"}>${t("join")}</button>${IS_HOST?`<button type="button" class="alt" id="solo">${t("practice")}</button>`:""}</div><p class="muted" id="jmsg">${room?"":t("joining")}</p></form>`);
+    app.innerHTML = heroHTML(`<form class="card" id="join"><label for="pseudo">${t("firstName")}</label><input id="pseudo" maxlength="16" autocomplete="nickname" value="${esc(myName||savedName)}" autocapitalize="words" placeholder="${t("namePh")}"><label style="margin-top:14px">${t("avatar")}</label><div id="picker"></div><div class="row" style="margin-top:12px"><button type="submit" ${room?"":"disabled"}>${t("join")}</button>${IS_HOST?`<button type="button" class="alt" id="solo">${t("practice")}</button>`:`<button type="button" class="alt" id="chroom">${t("changeRoom")}</button>`}</div><p class="muted" id="jmsg">${room?"":t("joining")}</p></form>`);
     bindPicker();
     $("#join").addEventListener("submit", e => { e.preventDefault(); const v = $("#pseudo").value.trim().slice(0,16); if(!v) return; myName=v; try{localStorage.setItem("quiz-pseudo",v)}catch{} room.presence({name:v,a:null,av:myAv}); render(); });
     $("#solo")?.addEventListener("click", startSolo);
+    $("#chroom")?.addEventListener("click", () => { savedName = $("#pseudo").value.trim() || savedName; try { localStorage.setItem("quiz-pseudo", savedName); } catch {} changeRoom(); });
     return;
   }
   if (S.phase==="lobby") {
-    app.innerHTML = `<div class="card feedback">${stageHTML(dancerHTML(me?.av||myAv)+`<p class="tapme">${t("tapMe")}</p>`)}<p class="big" style="margin-top:12px">${esc(myName)}</p><p class="muted">${t("inRoom")}</p><div class="players" id="plist">${S.players.map(chip).join("")}</div><p><button class="alt" id="rename" style="margin-top:16px">${t("rename")}</button></p></div>`;
+    app.innerHTML = `<div class="card feedback">${stageHTML(dancerHTML(me?.av||myAv)+`<p class="tapme">${t("tapMe")}</p>`)}<p class="big" style="margin-top:12px">${esc(myName)}</p><p class="muted">${t("inRoom")}</p><div class="players" id="plist">${S.players.map(chip).join("")}</div><p class="row" style="justify-content:center;margin-top:16px"><button class="alt" id="rename">${t("rename")}</button><button class="alt" id="chroom">${t("changeRoom",SALLE)}</button></p></div>`;
     $("#rename").addEventListener("click", ()=>{ savedName=myName; myName=""; room.presence({name:null}); render(); });
+    $("#chroom").addEventListener("click", changeRoom);
     return;
   }
   if (S.phase==="countdown") { app.innerHTML = cdHTML(S.left); return; }
@@ -807,7 +811,7 @@ function broadcast() {
 }
 function hostTick() {
   collect(); hostState();
-  if (S.phase==="question" && (S.left<=0 || (!CHG && S.players.length && S.answered>=S.players.length))) return reveal();
+  if (S.phase==="question" && (S.left<=0 || (S.players.length && S.answered>=S.players.length))) return reveal();
   broadcast(); renderHost();
 }
 function startQ(i) {
@@ -1306,17 +1310,19 @@ function makeRoom(host){
         setTimeout(() => { if (!c.open && !hostConn) { try{c.close()}catch{} link(n); } }, 5000);
       };
       // Sans salle dans le lien : on cherche les parties ouvertes, et on demande si plusieurs
+      const FORCE = new URLSearchParams(location.search).has("choisir");
       const probe = () => {
         const found = [], tries = [1,2,3,4,5].map(n => { const c = peer.connect(hostId(n), {reliable:true, serialization:"raw"}); c.on("data", onData(c)); c.on("open", () => found.push({n,c})); return c; });
         setTimeout(() => {
           const drop = keep => tries.forEach(c => { if (c!==keep) try{c.close()}catch{} });
           found.sort((x,y)=>x.n-y.n);
           if (!found.length) { drop(null); setConn(false); $("#conn").textContent=t("waitHost"); setTimeout(probe, 3000); return; }
-          if (found.length===1) { drop(found[0].c); adopt(found[0].n, found[0].c); return; }
+          if (found.length===1 && !FORCE) { drop(found[0].c); adopt(found[0].n, found[0].c); return; }
           const box = document.createElement("div"); box.className="chooser";
-          box.innerHTML = `<div class="card"><h2 style="font-size:32px">${t("chooseRoom")}</h2><p class="muted">${t("chooseHelp")}</p><div class="row">${found.map(f=>`<button data-n="${f.n}">${t("room",f.n)}</button>`).join("")}</div></div>`;
+          box.innerHTML = `<div class="card"><h2 style="font-size:32px">${t("chooseRoom")}</h2><p class="muted">${found.length>1?t("chooseHelp"):t("oneRoomHelp")}</p><div class="row">${found.map(f=>`<button data-n="${f.n}">${t("room",f.n)}</button>`).join("")}</div><p style="margin:14px 0 0"><button class="alt sm" id="reprobe" type="button">${t("searchAgain")}</button></p></div>`;
           document.body.append(box);
-          box.querySelectorAll("button").forEach(btn => btn.addEventListener("click", () => {
+          box.querySelector("#reprobe").addEventListener("click", () => { box.remove(); drop(null); probe(); });
+          box.querySelectorAll("button[data-n]").forEach(btn => btn.addEventListener("click", () => {
             const f = found.find(x=>x.n===+btn.dataset.n); box.remove(); drop(f.c);
             if (f.c.open) adopt(f.n, f.c); else link(f.n);
           }));
