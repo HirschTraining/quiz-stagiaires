@@ -56,14 +56,14 @@ button:disabled{opacity:.45;cursor:default}.ans:disabled{opacity:1}.ans.dim{opac
 .board .r.me{outline:3px solid #ffc928}
 .board .pos{font-family:"Baloo 2";font-size:22px}
 .board .sc{text-align:right;display:grid;line-height:1.25}.board .sc small{font-size:14px;font-weight:700}
-.gd{font-weight:700;opacity:.75}
+.gd{font-weight:700;opacity:.75}.up{display:inline-block;margin-left:8px;padding:1px 9px;border-radius:99px;background:#16b98a;color:#fff;font-weight:800;font-size:14px;animation:upb 1s ease-in-out 3}@keyframes upb{50%{transform:translateY(-4px)}}
 .board .w{height:8px;border-radius:9px;background:#2f8cff;margin-top:4px}
 .feedback{text-align:center;padding:26px}.feedback .big{font-size:clamp(34px,6vw,54px)}
 .ok{color:#16b98a}.ko{color:#ff5a4e}
 .podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:10px;text-align:center;margin:10px 0 20px}
-.pcol{display:flex;flex-direction:column;justify-content:flex-end}.pd{width:100%;max-width:190px;margin:0 auto -6px}
+.pcol{display:flex;flex-direction:column;justify-content:flex-end}.pd{width:100%;max-width:190px;margin:0 auto -16px}
 .pblk{border-radius:16px 16px 0 0;color:#1b1446;padding:10px 6px;font-weight:800;overflow-wrap:anywhere;display:flex;flex-direction:column;align-items:center;gap:2px}.pn{font-family:"Baloo 2";font-size:38px;line-height:1}
-.p1{background:#ffc928;height:150px}.p2{background:#c9c4ef;height:110px}.p3{background:#ff9d73;height:84px}
+.p1{background:#ffc928;height:150px}.p2{background:#c9c4ef;height:110px}.p3{background:#ff9d73;height:96px}
 .cd{padding:40px 20px}.cdn{font-family:"Baloo 2";font-size:clamp(110px,22vw,200px);line-height:1;margin:10px 0;color:#ffc928;animation:pop 1s ease-out infinite}
 @keyframes pop{0%{transform:scale(1.25)}30%{transform:scale(1)}}
 header .alt{color:#fff;min-height:40px;font-size:15px;padding:6px 14px}
@@ -76,31 +76,77 @@ header .alt{color:#fff;min-height:40px;font-size:15px;padding:6px 14px}
 .av{width:100%;height:100%;display:block}
 .chip{display:inline-flex!important;align-items:center;gap:6px;padding:4px 12px 4px 4px!important}.chip .av{width:34px;height:34px}
 .board .r{grid-template-columns:2.2em minmax(0,1fr) auto}.who{display:flex;align-items:center;gap:10px}.who>.av{width:44px;height:44px;flex:none}.who>div{flex:1}
-.dancer.win .armL{animation:winL .35s ease-in-out infinite alternate}.dancer.win .armR{animation:winR .35s ease-in-out infinite alternate}.dancer.win .body{animation:jump .7s ease-in-out infinite alternate}
-@keyframes winL{from{transform:rotate(95deg)}to{transform:rotate(125deg)}}@keyframes winR{from{transform:rotate(-95deg)}to{transform:rotate(-125deg)}}
-@keyframes jump{0%{transform:translateY(0)}100%{transform:translateY(-18px)}}
 #confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:20}
 .avbig{width:110px;height:110px;margin:4px auto 10px;background:light-dark(#f1effa,#2a2360);border-radius:22px;padding:6px}
 .tabs{display:flex;gap:6px;margin-bottom:10px}.tabs button{flex:1;background:transparent;color:inherit;box-shadow:inset 0 0 0 2px var(--line);min-height:40px;font-size:15px}.tabs button.on{background:#1b1446;color:#fff}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:6px;max-height:300px;overflow:auto;padding:2px}
 .grid button{background:light-dark(#f1effa,#2a2360);padding:4px;min-height:62px;border-radius:12px}.grid button.on{box-shadow:inset 0 0 0 3px #ff5a4e}
-.stagebox{background:#14918f;border-radius:22px;max-width:340px;margin:0 auto;padding:14px 10px 4px;overflow:hidden}
-.dancer{width:100%;height:auto;display:block}
+.av .ey{animation:blink 4.6s infinite;animation-delay:var(--bd,0s);transform-box:fill-box;transform-origin:center}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.stagebox{position:relative;background:radial-gradient(ellipse at 50% -10%,#3fe0d0 0%,#14918f 45%,#0a4f5c 100%);border-radius:22px;max-width:340px;margin:0 auto;padding:44px 10px 6px;overflow:hidden;isolation:isolate}
+.stagebox.wide{max-width:none;padding:44px 14px 10px}
+.stagein{position:relative;z-index:2}
+.floor{position:absolute;left:-30%;right:-30%;bottom:-10%;height:48%;z-index:0;transform:perspective(260px) rotateX(58deg);transform-origin:50% 100%;background:conic-gradient(#ffffff26 25%,#0000 0 50%,#ffffff26 0 75%,#0000 0) 0 0/46px 46px;animation:floorf 1.2s steps(2) infinite}
+@keyframes floorf{50%{background-position:46px 0}}
+.disco{position:absolute;top:-6px;left:50%;width:34px;height:34px;margin-left:-17px;border-radius:50%;z-index:1;background:conic-gradient(#fff,#9aa3b5,#fff,#c9cde0,#fff,#9aa3b5,#fff);box-shadow:0 0 18px #fff8;animation:discor 3s linear infinite}
+.disco::before{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-linear-gradient(0deg,#0000 0 5px,#0002 5px 6px),repeating-linear-gradient(90deg,#0000 0 5px,#0002 5px 6px)}
+@keyframes discor{to{transform:rotate(360deg)}}
+.beams{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(circle at 20% 30%,#ff5a4e55 0 8%,#0000 9%),radial-gradient(circle at 75% 25%,#ffc92855 0 7%,#0000 8%),radial-gradient(circle at 60% 70%,#2f8cff55 0 9%,#0000 10%),radial-gradient(circle at 30% 75%,#b56cf055 0 7%,#0000 8%);animation:beams 6s ease-in-out infinite alternate;mix-blend-mode:screen}
+@keyframes beams{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(4%,-3%) rotate(4deg)}100%{transform:translate(-4%,3%) rotate(-4deg)}}
+.note{position:absolute;z-index:1;color:#fff;font-size:24px;opacity:0;animation:notef 3.6s ease-in infinite;font-weight:800;text-shadow:0 2px 0 #0003}
+.note.n1{left:12%;bottom:30%}.note.n2{right:14%;bottom:40%;animation-delay:1.2s;color:#ffc928}.note.n3{left:22%;bottom:55%;animation-delay:2.4s;color:#ff9fd0}
+@keyframes notef{0%{opacity:0;transform:translateY(0) rotate(-10deg)}15%{opacity:1}100%{opacity:0;transform:translateY(-90px) rotate(20deg)}}
+.dancer{width:100%;height:auto;display:block;cursor:pointer;overflow:visible;transform-origin:50% 100%;animation:turn 9.6s ease-in-out infinite;-webkit-tap-highlight-color:transparent}
 .dancer *{transform-box:fill-box}
+@keyframes turn{0%{transform:perspective(520px) rotateY(-20deg)}20%{transform:perspective(520px) rotateY(20deg)}40%,46%{transform:perspective(520px) rotateY(-20deg)}56%{transform:perspective(520px) rotateY(340deg)}76%{transform:perspective(520px) rotateY(380deg)}100%{transform:perspective(520px) rotateY(340deg)}}
 .dancer .body{animation:bob .6s ease-in-out infinite alternate;transform-origin:50% 100%}
 .dancer .head{animation:tilt 1.2s ease-in-out infinite;transform-origin:50% 90%}
-.dancer .armL{animation:armL .6s ease-in-out infinite alternate;transform-origin:100% 0%}
-.dancer .armR{animation:armR .6s ease-in-out infinite alternate;transform-origin:0% 0%}
-.dancer .legL{animation:legL .6s ease-in-out infinite alternate;transform-origin:50% 0%}
-.dancer .legR{animation:legR .6s ease-in-out infinite alternate;transform-origin:50% 0%}
+.dancer .armL{animation:armL 4.8s ease-in-out infinite;transform-origin:100% 0%}
+.dancer .armR{animation:armR 4.8s ease-in-out infinite;transform-origin:0% 0%}
+.dancer .legL{animation:legL 2.4s ease-in-out infinite;transform-origin:50% 0%}
+.dancer .legR{animation:legR 2.4s ease-in-out infinite;transform-origin:50% 0%}
 .dancer .shadow{animation:shad .6s ease-in-out infinite alternate;transform-origin:50% 50%}
-@keyframes bob{from{transform:translateY(0) scaleY(1)}to{transform:translateY(-10px) scaleY(1.02)}}
-@keyframes tilt{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
-@keyframes armL{from{transform:rotate(-12deg)}to{transform:rotate(28deg)}}
-@keyframes armR{from{transform:rotate(-28deg)}to{transform:rotate(12deg)}}
-@keyframes legL{from{transform:rotate(6deg)}to{transform:rotate(-4deg)}}
-@keyframes legR{from{transform:rotate(4deg)}to{transform:rotate(-6deg)}}
-@keyframes shad{from{transform:scaleX(1)}to{transform:scaleX(.8)}}
+.dancer .fx .st{opacity:0;transform-origin:center}
+.dancer .bub{opacity:0;transform-origin:20% 100%}
+@keyframes bob{from{transform:translateY(0) scaleY(1)}to{transform:translateY(-10px) scaleY(1.03)}}
+@keyframes tilt{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+@keyframes armL{0%,12.5%,25%,37.5%,50%,100%{transform:rotate(-12deg)}6.25%,18.75%,31.25%,43.75%{transform:rotate(30deg)}56%,68%,81%,94%{transform:rotate(112deg)}62%,75%,87%{transform:rotate(140deg)}}
+@keyframes armR{0%,12.5%,25%,37.5%,50%,100%{transform:rotate(-30deg)}6.25%,18.75%,31.25%,43.75%{transform:rotate(12deg)}56%,68%,81%,94%{transform:rotate(-140deg)}62%,75%,87%{transform:rotate(-112deg)}}
+@keyframes legL{0%,50%,100%{transform:rotate(6deg)}25%{transform:rotate(-4deg)}62%{transform:rotate(-28deg) translateY(-6px)}75%{transform:rotate(4deg)}}
+@keyframes legR{0%,50%,100%{transform:rotate(4deg)}25%{transform:rotate(-6deg)}82%{transform:rotate(28deg) translateY(-6px)}92%{transform:rotate(-4deg)}}
+@keyframes shad{from{transform:scaleX(1);opacity:1}to{transform:scaleX(.78);opacity:.7}}
+/* Podium : le gagnant lève les bras, les 2e et 3e applaudissent */
+.dancer.win .armL{animation:winL .35s ease-in-out infinite alternate}.dancer.win .armR{animation:winR .35s ease-in-out infinite alternate}.dancer.win .body{animation:jump .7s ease-in-out infinite alternate}
+.dancer.win .fx .st{animation:twinkle 1.4s ease-in-out infinite}.dancer.win .fx .s1{animation-delay:.3s}.dancer.win .fx .s2{animation-delay:.6s}.dancer.win .fx .s3{animation-delay:.9s}.dancer.win .fx .s4{animation-delay:1.1s}
+@keyframes winL{from{transform:rotate(95deg)}to{transform:rotate(125deg)}}@keyframes winR{from{transform:rotate(-95deg)}to{transform:rotate(-125deg)}}
+@keyframes jump{0%{transform:translateY(0)}100%{transform:translateY(-18px)}}
+.dancer.clap .armL{animation:clapL .3s ease-in-out infinite alternate}.dancer.clap .armR{animation:clapR .3s ease-in-out infinite alternate}
+@keyframes clapL{from{transform:rotate(-30deg)}to{transform:rotate(-62deg)}}@keyframes clapR{from{transform:rotate(30deg)}to{transform:rotate(62deg)}}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:1;transform:scale(1.2) rotate(90deg)}}
+/* Réactions au clic */
+.dancer.rx{animation:none}
+.dancer.rx .fx .st{animation:burst 1.2s ease-out}.dancer.rx .fx .s1{animation-delay:.05s}.dancer.rx .fx .s2{animation-delay:.1s}.dancer.rx .fx .s3{animation-delay:.15s}
+.dancer.rx .bub{animation:bub 1.4s ease-out}
+@keyframes burst{0%{opacity:0;transform:scale(.2)}30%{opacity:1;transform:scale(1.4) rotate(60deg)}100%{opacity:0;transform:scale(.6) rotate(160deg) translateY(-14px)}}
+@keyframes bub{0%{opacity:0;transform:scale(.3)}15%,80%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.9) translateY(-6px)}}
+.dancer.rx-hop .body{animation:flip 1.2s cubic-bezier(.3,.7,.4,1);transform-origin:50% 60%}
+@keyframes flip{0%{transform:translateY(0) scaleY(1)}12%{transform:translateY(8px) scaleY(.86)}50%{transform:translateY(-70px) rotate(-360deg)}80%{transform:translateY(0) rotate(-360deg) scaleY(.88)}100%{transform:translateY(0) rotate(-360deg) scaleY(1)}}
+.dancer.rx-hop .shadow,.dancer.rx-win .shadow{animation:shadj 1.2s ease-in-out}
+@keyframes shadj{50%{transform:scaleX(.45);opacity:.35}}
+.dancer.rx-win .armL{animation:winL .2s ease-in-out 6 alternate}.dancer.rx-win .armR{animation:winR .2s ease-in-out 6 alternate}.dancer.rx-win .body{animation:jump2 1.2s ease-in-out}
+@keyframes jump2{0%,100%{transform:translateY(0)}20%{transform:translateY(-40px)}40%{transform:translateY(0)}60%{transform:translateY(-30px)}80%{transform:translateY(0)}}
+.dancer.rx-spin{animation:spin2 1.2s cubic-bezier(.4,0,.2,1)}
+@keyframes spin2{from{transform:perspective(520px) rotateY(0)}to{transform:perspective(520px) rotateY(720deg)}}
+.dancer.rx-spin .bub{animation:none;opacity:0}.dancer.rx-spin .armL{animation:none;transform:rotate(80deg)}.dancer.rx-spin .armR{animation:none;transform:rotate(-80deg)}
+.tapme{font-size:13px;color:#ffffffcc;margin:4px 0 0;text-align:center;position:relative;z-index:2}
+#avbig{cursor:pointer}#avbig.hop{animation:avhop .7s cubic-bezier(.3,.7,.4,1)}
+@keyframes avhop{0%{transform:none}20%{transform:translateY(4px) scale(1.08,.9)}55%{transform:translateY(-26px) rotate(-12deg)}80%{transform:translateY(0) scale(1.06,.94)}100%{transform:none}}
+.avbig .av{animation:avpop .45s ease-out}@keyframes avpop{0%{transform:scale(.7)}60%{transform:scale(1.1)}100%{transform:scale(1)}}
+.dfloor{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:4px 8px;align-items:end}
+.fd{text-align:center;color:#fff;font-weight:800;font-size:15px;overflow-wrap:anywhere}.fd .dancer{max-width:120px;margin:0 auto}
+.fd:nth-child(3n+2) .dancer,.fd:nth-child(3n+2) .dancer *{animation-delay:-.3s}.fd:nth-child(3n) .dancer,.fd:nth-child(3n) .dancer *{animation-delay:-1.7s}
+.pd .dancer{animation:sway 3s ease-in-out infinite}.pd .dancer.rx{animation:none}.pd .dancer.rx-spin{animation:spin2 1.2s cubic-bezier(.4,0,.2,1)}
+@keyframes sway{0%,100%{transform:perspective(520px) rotateY(-16deg)}50%{transform:perspective(520px) rotateY(16deg)}}
 .lib .qlist{display:grid;gap:10px;margin-top:10px}.qitem{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;padding:14px 16px;border-radius:16px;background:light-dark(#f4f2fd,#262059)}
 .qitem.cur{outline:3px solid #ffc928}.qitem>div:first-child{display:grid}.qitem b{font-size:18px}
 .qitem button,.sm{min-height:40px;padding:6px 14px;font-size:15px}.danger{color:#d93a2f!important}
@@ -121,7 +167,7 @@ p.sm{font-size:13px;margin:6px 0 0}
 .waitp{background:light-dark(#eafaf4,#173f3a);padding:10px 14px;border-radius:14px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.waitp .chip{background:light-dark(#fff,#2a2360);border-radius:99px;font-weight:700}
 .txtans{display:flex;gap:10px;max-width:560px;margin:10px auto}.txtans input{background:#fff;color:#1b1446;font-size:22px;font-weight:800;text-align:center;letter-spacing:.04em;flex:1}.txtans button{font-size:20px}
 .txtrev .big{font-size:clamp(32px,6vw,54px);margin:4px 0}.txtrev .r{grid-template-columns:2em minmax(0,auto) minmax(0,1fr)}.txtrev .r span:last-child{text-align:right;color:var(--sub)}
-.typ{margin:10px 0}.eda.txt{background:light-dark(#f1effa,#2a2360)}
+.typ{margin:10px 0}.sugbox{margin:10px 0;padding:12px;border-radius:14px;background:light-dark(#f1effa,#2a2360)}.suggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;max-height:420px;overflow:auto}.sugi{padding:0;min-height:0;background:none;border-radius:10px;overflow:hidden;line-height:0}.sugi img{width:100%;aspect-ratio:1.6;display:block}.sugi:hover,.sugi:focus-visible{outline:3px solid #ffc928;outline-offset:1px}.eda.txt{background:light-dark(#f1effa,#2a2360)}
 .multi{background:#ffc928;color:#1b1446;font-weight:800;text-align:center;padding:8px 16px;border-radius:99px;width:fit-content;max-width:100%;margin:-4px auto 12px}
 .note{font-size:13px;color:#c8c2f0;margin-top:14px}
 .hidden{display:none!important}
@@ -149,7 +195,7 @@ const $ = s => document.querySelector(s);
 /* ===== Langues de l'interface (FR / EN / DE) ===== */
 const I18N = {
 fr:{
- title:"Quiz des stagiaires", colon:" : ", lang:"Langue", sndOn:"Son activé", sndOff:"Activer le son", connecting:"Connexion…",
+ title:"Quiz des stagiaires", quizLang:"Langue du quiz", suggestImg:"Propose une image", sugHelp:"Clique sur une illustration pour l'utiliser. Les plus proches de la question sont en premier.", sugAll:n=>`Tout afficher (${n})`, close:"Fermer", tapMe:"Clique sur ton personnage !", cheers:["Youpi !","Yeah !","Wouhou !","Trop fort !","Go go go !","Olé !"], upTip:n=>`Meilleure remontée : +${n} place${n>1?"s":""}`, otherLang:n=>`${n} quiz dans d'autres langues sont masqués : choisis la langue en haut pour les voir.`, colon:" : ", lang:"Langue", sndOn:"Son activé", sndOff:"Activer le son", connecting:"Connexion…",
  multi:"Plusieurs bonnes réponses : choisis-en une, chacune rapporte les points.",
  cases:"Plusieurs réponses à cocher : coche toutes les bonnes puis valide. Points seulement si ta sélection est exacte.",
  nobody:"Personne", ansAria:(l,t)=>`Réponse ${l} : ${t}`, ansPh:"TA RÉPONSE", ansPhAria:"Ta réponse (en majuscules)", validate:"Valider",
@@ -190,7 +236,7 @@ fr:{
  AC:["Aucun","Casquette","Lunettes","Lunettes de soleil","Couronne","Casque audio","Nœud papillon","Bonnet","Casque de chantier","Haut-de-forme","Chapeau de sorcier","Diplômé","Cowboy","Hélice","Cache-oreilles","Couronne de fleurs","Cœurs","Lunettes cœur","Lunettes de ski","Pirate","Moustache","Écharpe","Casque de vélo","Astronaute"]
 },
 en:{
- title:"Trainee Quiz", colon:": ", lang:"Language", sndOn:"Sound on", sndOff:"Turn sound on", connecting:"Connecting…",
+ title:"Trainee Quiz", quizLang:"Quiz language", suggestImg:"Suggest an image", sugHelp:"Click an illustration to use it. The closest matches to the question come first.", sugAll:n=>`Show all (${n})`, close:"Close", tapMe:"Tap your character!", cheers:["Yay!","Woohoo!","Yeah!","Let's go!","Awesome!","Boom!"], upTip:n=>`Biggest climb: +${n} place${n>1?"s":""}`, otherLang:n=>`${n} quiz${n>1?"zes":""} in other languages hidden: choose the language at the top to see them.`, colon:": ", lang:"Language", sndOn:"Sound on", sndOff:"Turn sound on", connecting:"Connecting…",
  multi:"Several correct answers: pick one, each of them scores the points.",
  cases:"Tick boxes: tick all the correct answers, then submit. Points only if your selection is exactly right.",
  nobody:"Nobody", ansAria:(l,t)=>`Answer ${l}: ${t}`, ansPh:"YOUR ANSWER", ansPhAria:"Your answer (capital letters)", validate:"Submit",
@@ -231,7 +277,7 @@ en:{
  AC:["None","Cap","Glasses","Sunglasses","Crown","Headphones","Bow tie","Beanie","Hard hat","Top hat","Wizard hat","Graduate","Cowboy","Propeller","Earmuffs","Flower crown","Hearts","Heart glasses","Ski goggles","Pirate","Moustache","Scarf","Bike helmet","Astronaut"]
 },
 de:{
- title:"Teilnehmer-Quiz", colon:": ", lang:"Sprache", sndOn:"Ton an", sndOff:"Ton einschalten", connecting:"Verbindung…",
+ title:"Teilnehmer-Quiz", quizLang:"Sprache des Quiz", suggestImg:"Bild vorschlagen", sugHelp:"Klicke auf eine Illustration, um sie zu verwenden. Die passendsten stehen vorne.", sugAll:n=>`Alle anzeigen (${n})`, close:"Schließen", tapMe:"Tippe auf deine Figur!", cheers:["Juhu!","Yeah!","Super!","Los geht's!","Klasse!","Wow!"], upTip:n=>`Größter Aufstieg: +${n} Platz${n>1?"e":""}`, otherLang:n=>`${n} Quiz in anderen Sprachen ausgeblendet: Wähle oben die Sprache, um sie zu sehen.`, colon:": ", lang:"Sprache", sndOn:"Ton an", sndOff:"Ton einschalten", connecting:"Verbindung…",
  multi:"Mehrere richtige Antworten: Wähle eine, jede davon bringt die Punkte.",
  cases:"Zum Ankreuzen: Kreuze alle richtigen Antworten an und bestätige. Punkte nur, wenn deine Auswahl genau stimmt.",
  nobody:"Niemand", ansAria:(l,t)=>`Antwort ${l}: ${t}`, ansPh:"DEINE ANTWORT", ansPhAria:"Deine Antwort (Großbuchstaben)", validate:"Senden",
@@ -334,7 +380,7 @@ const timerHTML = (left) => `<div class="qhead"><span class="pill">${t("qOf",S.q
 const boardHTML = (players, max=999) => {
   const top = [...players].sort((a,b)=>b.score-a.score).slice(0,max);
   const best = Math.max(1, ...top.map(p=>p.score));
-  return `<div class="board">${top.map((p,i)=>`<div class="r ${p.peer===myPeer?"me":""}"><span class="pos">${i+1}</span><div class="who">${AV.svg(...(p.av||[0,0]))}<div><b>${esc(p.name)}</b><div class="w" style="width:${100*p.score/best}%"></div></div></div><span class="sc"><b>${p.score} ${t("pts")}${p.good!=null?` <span class="gd">(${p.good} / ${N})</span>`:""}</b>${p.last?`<small class="${p.last.ok?"ok":"ko"}">${p.last.ok?`+${p.last.pts} ${t("pts")}`:(p.last.t==null?t("noAnsSmall"):t("zeroPt"))}${p.last.t!=null?` · ${fmtS(p.last.t)} s`:""}</small>`:""}</span></div>`).join("") || `<p class="muted">${t("noPlayers")}</p>`}</div>`;
+  return `<div class="board">${top.map((p,i)=>`<div class="r ${p.peer===myPeer?"me":""}"><span class="pos">${i+1}</span><div class="who">${AV.svg(...(p.av||[0,0]))}<div><b>${esc(p.name)}</b>${p.up?`<span class="up" title="${esc(t("upTip",p.up))}" aria-label="${esc(t("upTip",p.up))}">▲ +${p.up}</span>`:""}<div class="w" style="width:${100*p.score/best}%"></div></div></div><span class="sc"><b>${p.score} ${t("pts")}${p.good!=null?` <span class="gd">(${p.good} / ${N})</span>`:""}</b>${p.last?`<small class="${p.last.ok?"ok":"ko"}">${p.last.ok?`+${p.last.pts} ${t("pts")}`:(p.last.t==null?t("noAnsSmall"):t("zeroPt"))}${p.last.t!=null?` · ${fmtS(p.last.t)} s`:""}</small>`:""}</span></div>`).join("") || `<p class="muted">${t("noPlayers")}</p>`}</div>`;
 };
 
 function render() {
@@ -352,15 +398,19 @@ function heroHTML(inner) {
 
 /* ===== Avatars (dessins originaux en SVG) ===== */
 const AV = (() => {
-  const eye = (x,y,r=6.5,ring) => `${ring?`<circle cx="${x}" cy="${y}" r="${r+4}" fill="${ring}"/>`:""}<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*1.12}" fill="#fff"/><circle cx="${x+.6}" cy="${y+1}" r="${r*.55}" fill="#2b1d3a"/><circle cx="${x+2}" cy="${y-1}" r="${r*.2}" fill="#fff"/>`;
+  // Relief : chaque couleur de peau reçoit un dégradé radial (lumière en haut à gauche, ombre en bas à droite)
+  const shade = (hex,p) => { const n=parseInt(hex.slice(1),16), f=v=>Math.max(0,Math.min(255,Math.round(p>0?v+(255-v)*p:v*(1+p)))); return "#"+[n>>16,n>>8&255,n&255].map(v=>f(v).toString(16).padStart(2,"0")).join(""); };
+  const gr = c => `<defs><radialGradient id="ag${c.slice(1)}" cx=".36" cy=".3" r=".78"><stop offset="0" stop-color="${shade(c,.42)}"/><stop offset=".55" stop-color="${c}"/><stop offset="1" stop-color="${shade(c,-.3)}"/></radialGradient></defs>`;
+  const F = c => `url(#ag${c.slice(1)})`;
+  const eye = (x,y,r=6.5,ring) => `${ring?`<circle cx="${x}" cy="${y}" r="${r+4}" fill="${ring}"/>`:""}<g class="ey"><ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*1.12}" fill="#fff"/><ellipse cx="${x}" cy="${y+r*.55}" rx="${r*.8}" ry="${r*.35}" fill="#0001"/><circle cx="${x+.6}" cy="${y+1}" r="${r*.55}" fill="#2b1d3a"/><circle cx="${x+2}" cy="${y-1}" r="${r*.22}" fill="#fff"/><circle cx="${x-1.2}" cy="${y+2.4}" r="${r*.1}" fill="#fff" opacity=".8"/></g>`;
   const eyes = (y=50,r,ring) => eye(39,y,r,ring)+eye(61,y,r,ring);
   const brows = (c="#5a3b2a",y=39) => `<path d="M32 ${y}q7-4 13 0M55 ${y}q6-4 13 0" stroke="${c}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;
   const smile = (y=71,w=7,c="#5a2a2a") => `<path d="M${50-w} ${y}q${w} ${w*.9} ${w*2} 0" stroke="${c}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;
   const nose = (y=63,c="#3a2530",s=1) => `<path d="M${50-5*s} ${y}h${10*s}q-${2*s} ${6*s} -${5*s} ${6*s}q-${3*s} 0 -${5*s} -${6*s}z" fill="${c}"/>`;
-  const head = (c,rx=33,ry=31,cy=55) => `<ellipse cx="50" cy="${cy}" rx="${rx}" ry="${ry}" fill="${c}"/>`;
-  const muzzle = (c,y=66,rx=15,ry=11) => `<ellipse cx="50" cy="${y}" rx="${rx}" ry="${ry}" fill="${c}"/>`;
-  const roundEars = (c,ic,r=11,dy=0) => `<circle cx="22" cy="${30+dy}" r="${r}" fill="${c}"/><circle cx="78" cy="${30+dy}" r="${r}" fill="${c}"/>${ic?`<circle cx="22" cy="${30+dy}" r="${r*.55}" fill="${ic}"/><circle cx="78" cy="${30+dy}" r="${r*.55}" fill="${ic}"/>`:""}`;
-  const pointEars = (c,ic,h=0) => `<path d="M20 44L22 ${12-h}L44 30z" fill="${c}"/><path d="M80 44L78 ${12-h}L56 30z" fill="${c}"/>${ic?`<path d="M25 38L26 ${20-h}L38 31z" fill="${ic}"/><path d="M75 38L74 ${20-h}L62 31z" fill="${ic}"/>`:""}`;
+  const head = (c,rx=33,ry=31,cy=55) => `${gr(c)}<ellipse cx="50" cy="${cy+ry-3}" rx="${rx*.72}" ry="6" fill="#0002"/><ellipse cx="50" cy="${cy}" rx="${rx}" ry="${ry}" fill="${F(c)}"/><ellipse cx="${50-rx*.42}" cy="${cy-ry*.52}" rx="${rx*.26}" ry="${ry*.14}" fill="#fff" opacity=".38" transform="rotate(-28 ${50-rx*.42} ${cy-ry*.52})"/>`;
+  const muzzle = (c,y=66,rx=15,ry=11) => `${gr(c)}<ellipse cx="50" cy="${y}" rx="${rx}" ry="${ry}" fill="${F(c)}"/>`;
+  const roundEars = (c,ic,r=11,dy=0) => `${gr(c)}<circle cx="22" cy="${30+dy}" r="${r}" fill="${F(c)}"/><circle cx="78" cy="${30+dy}" r="${r}" fill="${F(c)}"/>${ic?`<circle cx="22" cy="${30+dy}" r="${r*.55}" fill="${ic}"/><circle cx="78" cy="${30+dy}" r="${r*.55}" fill="${ic}"/>`:""}`;
+  const pointEars = (c,ic,h=0) => `${gr(c)}<path d="M20 44L22 ${12-h}L44 30z" fill="${F(c)}"/><path d="M80 44L78 ${12-h}L56 30z" fill="${F(c)}"/>${ic?`<path d="M25 38L26 ${20-h}L38 31z" fill="${ic}"/><path d="M75 38L74 ${20-h}L62 31z" fill="${ic}"/>`:""}`;
   const cheeks = c => `<ellipse cx="30" cy="63" rx="5" ry="3.4" fill="${c}" opacity=".55"/><ellipse cx="70" cy="63" rx="5" ry="3.4" fill="${c}" opacity=".55"/>`;
   const CH = [
     ["Ours", () => roundEars("#c9802f","#8f5420")+head("#d9913a")+muzzle("#f1c48a")+eyes()+brows("#7a4a1a")+nose(61)+smile(70,6)],
@@ -373,11 +423,11 @@ const AV = (() => {
     ["Souris", () => roundEars("#b9a6a2","#f3b6c4",15,2)+head("#cdbcb8",30,29,57)+muzzle("#efe4e1",68,12,9)+eyes(52,6)+nose(64,"#e3708a",.6)+`<path d="M20 64h14M20 70l14-3M80 64H66M80 70l-14-3" stroke="#8a7a76" stroke-width="1.4"/>`+smile(73,4)],
     ["Koala", () => roundEars("#8f96a6","#e7dde6",16,6)+head("#a3aaba")+muzzle("#d9dde6",68,13,10)+eyes(50,6)+`<ellipse cx="50" cy="62" rx="8" ry="10" fill="#3d3f4c"/>`+smile(75,4)],
     ["Tigre", () => roundEars("#f07c1d","#fff",9,4)+head("#f6891f")+`<path d="M50 24v10M40 26l3 9M60 26l-3 9M18 50h10M18 58l10-2M82 50H72M82 58l-10-2" stroke="#2b2026" stroke-width="3.2" stroke-linecap="round"/>`+muzzle("#fff4e6",67,17,11)+eyes(50,6)+nose(61,"#e3708a",.8)+smile(71,6)],
-    ["Grenouille", () => `<circle cx="34" cy="34" r="13" fill="#7fc142"/><circle cx="66" cy="34" r="13" fill="#7fc142"/>`+head("#8fd14f",35,26,60)+eye(34,33,7.5)+eye(66,33,7.5)+cheeks("#ff8f8f")+`<path d="M28 66q22 16 44 0" stroke="#3d6b1f" stroke-width="3" fill="none" stroke-linecap="round"/>`],
+    ["Grenouille", () => `${gr("#7fc142")}<circle cx="34" cy="34" r="13" fill="${F("#7fc142")}"/><circle cx="66" cy="34" r="13" fill="${F("#7fc142")}"/>`+head("#8fd14f",35,26,60)+eye(34,33,7.5)+eye(66,33,7.5)+cheeks("#ff8f8f")+`<path d="M28 66q22 16 44 0" stroke="#3d6b1f" stroke-width="3" fill="none" stroke-linecap="round"/>`],
     ["Poussin", () => `<path d="M46 22q4-12 8-2q6-8 6 4" fill="#ff5a4e"/>`+head("#ffd23f",32,32)+eyes(50,6)+cheeks("#ff9f6b")+`<path d="M40 61q10-7 20 0q-10 12-20 0z" fill="#ff9f1c"/>`],
     ["Hibou", () => `<path d="M20 34L26 14L40 28zM80 34L74 14L60 28z" fill="#a8622c"/>`+head("#b87333")+`<path d="M24 62q26 26 52 0q-26 10-52 0z" fill="#e7b07a"/>`+eyes(48,7.5,"#f5d58a")+`<path d="M45 57h10l-5 9z" fill="#ff9f1c"/>`],
     ["Monstre", () => `<path d="M26 34q-12-6-10-22q8 10 18 14zM74 34q12-6 10-22q-8 10-18 14z" fill="#f3e3c3"/>`+head("#8e4ec6",35,32)+`<path d="M30 30q4-8 8-2q4-8 8-1q4-8 8 0q4-8 8 1q4-7 7 2" fill="#7a3db0"/>`+eye(38,50,8,"#ff9f6b")+eye(62,50,8,"#ff9f6b")+`<path d="M34 66q16 16 32 0z" fill="#4a1d5e"/><path d="M40 66l3 5 3-5M54 66l3 5 3-5" fill="#fff"/>`],
-    ["Robot", () => `<line x1="50" y1="12" x2="50" y2="24" stroke="#6d7c8f" stroke-width="3"/><circle cx="50" cy="11" r="4.5" fill="#ff5a4e"/><rect x="12" y="46" width="8" height="18" rx="3" fill="#6d7c8f"/><rect x="80" y="46" width="8" height="18" rx="3" fill="#6d7c8f"/><rect x="18" y="24" width="64" height="60" rx="16" fill="#9fb4c9"/><rect x="25" y="38" width="50" height="26" rx="10" fill="#203046"/><circle cx="39" cy="51" r="6" fill="#4fe3c1"/><circle cx="61" cy="51" r="6" fill="#4fe3c1"/><rect x="36" y="70" width="28" height="7" rx="3.5" fill="#203046"/><path d="M41 70v7M47 70v7M53 70v7M59 70v7" stroke="#9fb4c9" stroke-width="1.5"/>`],
+    ["Robot", () => `<line x1="50" y1="12" x2="50" y2="24" stroke="#6d7c8f" stroke-width="3"/><circle cx="50" cy="11" r="4.5" fill="#ff5a4e"/><rect x="12" y="46" width="8" height="18" rx="3" fill="#6d7c8f"/><rect x="80" y="46" width="8" height="18" rx="3" fill="#6d7c8f"/>${gr("#9fb4c9")}<rect x="18" y="24" width="64" height="60" rx="16" fill="${F("#9fb4c9")}"/><rect x="24" y="28" width="22" height="5" rx="2.5" fill="#fff" opacity=".45"/><rect x="25" y="38" width="50" height="26" rx="10" fill="#203046"/><circle cx="39" cy="51" r="6" fill="#4fe3c1"/><circle cx="61" cy="51" r="6" fill="#4fe3c1"/><rect x="36" y="70" width="28" height="7" rx="3.5" fill="#203046"/><path d="M41 70v7M47 70v7M53 70v7M59 70v7" stroke="#9fb4c9" stroke-width="1.5"/>`],
     ["Dragon", () => `<path d="M30 30l-4-16 12 10zM70 30l4-16-12 10z" fill="#ffc93c"/><path d="M14 50l-8-8 4 18zM86 50l8-8-4 18z" fill="#2fa36b"/>`+head("#3fbf7f",34,31)+muzzle("#a8e6b9",68,18,12)+`<circle cx="44" cy="64" r="1.8" fill="#1d5b3b"/><circle cx="56" cy="64" r="1.8" fill="#1d5b3b"/>`+eyes(49,6.5)+brows("#1d5b3b")+smile(73,6,"#1d5b3b")],
     ["Licorne", () => `<path d="M50 4l-6 24h12z" fill="#ffd23f"/><path d="M46 14l9 3M45 20l11 3" stroke="#f0a500" stroke-width="1.6"/><path d="M22 34q-4-14 10-14l6 12zM78 34q4-14-10-14l-6 12z" fill="#f7f3fb"/><path d="M58 24q20 6 22 28q-8-14-18-16q4 10 2 18q-8-14-16-20z" fill="#b56cf0"/><path d="M60 26q14 6 14 20" stroke="#4fd0ff" stroke-width="4" fill="none"/>`+head("#fbf8ff",31,32)+muzzle("#f8d7e6",71,15,10)+eyes(51,6)+`<circle cx="44" cy="70" r="1.8" fill="#c06a8f"/><circle cx="56" cy="70" r="1.8" fill="#c06a8f"/>`],
     ["Soleil", () => `<g fill="#ffb627">${Array.from({length:12},(_,i)=>`<path d="M50 2l5 14h-10z" transform="rotate(${i*30} 50 54)"/>`).join("")}</g>`+head("#ffd23f",31,31,54)+eyes(50,6)+cheeks("#ff8f4b")+smile(66,7,"#a65a00")]
@@ -408,7 +458,7 @@ const AV = (() => {
     ["Casque de vélo", () => `<path d="M18 40q2-32 32-32t32 32q-32-8-64 0z" fill="#ffc928"/><path d="M34 12q-6 12-4 24M50 9v26M66 12q6 12 4 24" stroke="#d9a200" stroke-width="3" fill="none"/>`],
     ["Astronaute", () => `<circle cx="50" cy="54" r="46" fill="#cfe8ff" opacity=".35" stroke="#9fb4c9" stroke-width="5"/><path d="M22 26q14-14 22-12" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>`]
   ];
-  const svg = (c=0,a=0) => { const ch=CH[c]||CH[0], ac=AC[a]||AC[0]; return `<svg class="av" viewBox="0 0 100 100" aria-hidden="true">${ch[1]()}${ac[1]()}</svg>`; };
+  const svg = (c=0,a=0) => { const ch=CH[c]||CH[0], ac=AC[a]||AC[0]; return `<svg class="av" viewBox="0 0 100 100" aria-hidden="true" style="--bd:-${((c*1.37+a*.61)%4.6).toFixed(2)}s">${ch[1]()}${ac[1]()}</svg>`; };
   const ok = v => Array.isArray(v) && Number.isInteger(v[0]) && Number.isInteger(v[1]) && v[0]>=0 && v[0]<CH.length && v[1]>=0 && v[1]<AC.length;
   return {CH, AC, svg, ok};
 })();
@@ -419,21 +469,50 @@ if (!myAv) myAv = [Math.floor(Math.random()*AV.CH.length), 0];
 let avTab = 0;
 const chip = p => `<span class="chip">${AV.svg(...(p.av||[0,0]))}${esc(p.name)}</span>`;
 const SHIRTS=["#2f8cff","#ff5a4e","#16b98a","#ffc928","#8e4ec6","#ff8f3d"];
-function dancerHTML(av, win){
-  const sh=SHIRTS[av[0]%SHIRTS.length];
+const PANTS=["#2b3a67","#3a2f5c","#24476b","#3b3b4f"];
+const SHOES=["#ff5a4e","#16b98a","#2f8cff","#ffc928","#ff6fa8"];
+const hexMix = (hex,p) => { const n=parseInt(hex.slice(1),16), f=v=>Math.max(0,Math.min(255,Math.round(p>0?v+(255-v)*p:v*(1+p)))); return "#"+[n>>16,n>>8&255,n&255].map(v=>f(v).toString(16).padStart(2,"0")).join(""); };
+// Personnage en pied, animé en CSS. mode : "" (danse), "win" (bras levés), "clap" (applaudit). medal : 0, 1, 2 (or, argent, bronze) ou null.
+function dancerHTML(av, mode, medal){
+  if (mode===true) mode="win";
+  const sh=SHIRTS[av[0]%SHIRTS.length], pa=PANTS[(av[0]+av[1])%PANTS.length], so=SHOES[(av[0]*3+av[1])%SHOES.length];
+  const k=sh.slice(1), kp=pa.slice(1);
   const inner=AV.svg(...av).replace(/^<svg[^>]*>/,"").replace(/<\/svg>$/,"");
-  return `<svg class="dancer${win?" win":""}" viewBox="0 0 200 230" aria-hidden="true">
-    <ellipse class="shadow" cx="100" cy="222" rx="52" ry="7" fill="#0003"/>
+  const lg=(id,c)=>`<linearGradient id="${id}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${hexMix(c,.28)}"/><stop offset=".5" stop-color="${c}"/><stop offset="1" stop-color="${hexMix(c,-.32)}"/></linearGradient>`;
+  const glove = (x,y) => `<g class="hand"><circle cx="${x}" cy="${y}" r="15" fill="url(#dgw)"/><path d="M${x-8} ${y-9}q4-6 9-3" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".9"/><path d="M${x-4} ${y+4}h8" stroke="#c9cde0" stroke-width="2" stroke-linecap="round"/></g>`;
+  const leg = (cls,x,dir) => `<g class="${cls}"><rect x="${x}" y="148" width="22" height="52" rx="10" fill="url(#dp${kp})"/><path d="M${x+11-dir*4} 160v30" stroke="#fff" stroke-width="2" opacity=".12"/>
+      <path d="M${dir<0?x-10:x-2} 196h${30}q${dir<0?2:6} 0 ${dir<0?4:6} ${dir<0?6:8}v4H${dir<0?x-14:x-6}v-4q0-8 4-8z" fill="${so}"/><path d="M${dir<0?x-14:x-6} 204h${dir<0?38:40}v5q0 2-2 2H${dir<0?x-12:x-4}q-2 0-2-2z" fill="#fff"/><path d="M${x+4} 198l6 0M${x+6} 202l6 0" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></g>`;
+  const med = medal==null ? "" : `<g class="medal"><path d="M88 102l12 26 12-26" stroke="${["#ff5a4e","#2f8cff","#16b98a"][medal]}" stroke-width="7" fill="none"/><circle cx="100" cy="134" r="12" fill="${["#ffc928","#d7dbe6","#e09a63"][medal]}" stroke="${["#e09b00","#9aa3b5","#b06a35"][medal]}" stroke-width="2.5"/><text x="100" y="139" font-family="'Baloo 2',sans-serif" font-weight="800" font-size="14" fill="#1b1446" text-anchor="middle">${medal+1}</text></g>`;
+  return `<svg class="dancer${mode?" "+mode:""}" viewBox="0 0 200 230" aria-hidden="true">
+    <defs>${lg("ds"+k,sh)}${lg("dp"+kp,pa)}<radialGradient id="dgw" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d6d9e6"/></radialGradient></defs>
+    <ellipse class="shadow" cx="100" cy="222" rx="54" ry="8" fill="#0004"/>
     <g class="body">
-      <g class="legL"><rect x="74" y="150" width="20" height="50" rx="9" fill="#2b3a67"/><path d="M66 196h32q4 0 4 6v6H62v-4q0-8 4-8z" fill="#ff5a4e"/><rect x="62" y="205" width="40" height="5" rx="2" fill="#fff"/></g>
-      <g class="legR"><rect x="106" y="150" width="20" height="50" rx="9" fill="#2b3a67"/><path d="M102 196h32q4 0 4 8v4H98v-6q0-6 4-6z" fill="#ff5a4e"/><rect x="98" y="205" width="40" height="5" rx="2" fill="#fff"/></g>
-      <g class="armL"><path d="M70 108q-26 6-34 30" stroke="${sh}" stroke-width="16" stroke-linecap="round" fill="none"/><circle cx="34" cy="142" r="15" fill="#fff" stroke="#d9dbe6" stroke-width="2"/></g>
-      <g class="armR"><path d="M130 108q26 6 34 30" stroke="${sh}" stroke-width="16" stroke-linecap="round" fill="none"/><circle cx="166" cy="142" r="15" fill="#fff" stroke="#d9dbe6" stroke-width="2"/></g>
-      <path d="M68 102q32-10 64 0l4 52H64z" fill="${sh}"/><path d="M64 146h72v10H64z" fill="#0002"/>
-      <g class="head"><svg x="40" y="2" width="120" height="120" viewBox="0 0 100 100" overflow="visible">${inner}</svg></g>
+      ${leg("legL",74,-1)}${leg("legR",104,1)}
+      <g class="armL"><path d="M70 108q-26 6-34 30" stroke="url(#ds${k})" stroke-width="17" stroke-linecap="round" fill="none"/><path d="M66 106q-8 2-12 5" stroke="#fff" stroke-width="3" opacity=".25" stroke-linecap="round"/>${glove(34,142)}</g>
+      <g class="armR"><path d="M130 108q26 6 34 30" stroke="url(#ds${k})" stroke-width="17" stroke-linecap="round" fill="none"/>${glove(166,142)}</g>
+      <path d="M66 104q34-14 68 0l5 50q-39 9-78 0z" fill="url(#ds${k})"/>
+      <path d="M86 98l14 16 14-16" fill="${hexMix(sh,-.35)}"/><path d="M90 98l10 11 10-11" fill="#fff" opacity=".85"/>
+      <path d="M64 146q36 8 72 0v9q-36 8-72 0z" fill="#0003"/><rect x="94" y="146" width="12" height="9" rx="2" fill="#ffc928"/>
+      <path d="M74 112q-4 18-2 30" stroke="#fff" stroke-width="4" opacity=".18" fill="none" stroke-linecap="round"/>
+      ${med}
+      <g class="head"><ellipse cx="100" cy="102" rx="16" ry="5" fill="#0003"/><svg x="40" y="2" width="120" height="120" viewBox="0 0 100 100" overflow="visible">${inner}</svg></g>
     </g>
+    <g class="fx">${[[30,40,"#ffc928"],[170,34,"#ff5a4e"],[20,110,"#2f8cff"],[182,104,"#16b98a"],[100,8,"#fff"]].map(([x,y,c],i)=>`<path class="st s${i}" transform="translate(${x} ${y})" d="M0-10l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="${c}"/>`).join("")}</g>
+    <g class="bub"><rect x="118" y="2" width="80" height="30" rx="15" fill="#fff"/><path d="M130 30l-6 10 14-8z" fill="#fff"/><text x="158" y="23" font-family="'Baloo 2',sans-serif" font-weight="800" font-size="17" fill="#1b1446" text-anchor="middle"></text></g>
   </svg>`;
 }
+// Petite scène : boule à facettes, projecteurs, notes de musique, sol lumineux
+const stageHTML = (inner, wide) => `<div class="stagebox${wide?" wide":""}"><div class="disco" aria-hidden="true"></div><div class="beams" aria-hidden="true"></div><span class="note n1" aria-hidden="true">♪</span><span class="note n2" aria-hidden="true">♫</span><span class="note n3" aria-hidden="true">♪</span><div class="floor" aria-hidden="true"></div><div class="stagein">${inner}</div></div>`;
+// Réaction au clic : saut périlleux, victoire ou toupie, avec étoiles et bulle
+function cheer(svg){
+  if (!svg || svg.classList.contains("rx")) return;
+  const moves=["rx-hop","rx-win","rx-spin"], m=moves[(svg._n = ((svg._n ?? Math.floor(Math.random()*3)) + 1) % 3)];
+  const words=t("cheers"), tx=svg.querySelector(".bub text"); if (tx) tx.textContent = words[Math.floor(Math.random()*words.length)];
+  svg.classList.add("rx", m); M.boing?.(m==="rx-win");
+  setTimeout(()=>svg.classList.remove("rx", m), 1400);
+}
+document.addEventListener("click", e => { const d=e.target.closest?.(".dancer"); if (d) cheer(d); const a=e.target.closest?.("#avbig"); if (a) { a.classList.remove("hop"); void a.offsetWidth; a.classList.add("hop"); M.boing?.(false); } });
+
 function pickerHTML(){
   const items = avTab===0 ? AV.CH.map((c,i)=>[i, AV.svg(i, myAv[1]), t("CH")[i]||c[0], myAv[0]===i]) : AV.AC.map((c,i)=>[i, AV.svg(myAv[0], i), t("AC")[i]||c[0], myAv[1]===i]);
   return `<div class="avbig" id="avbig">${AV.svg(...myAv)}</div><div class="tabs"><button type="button" class="${avTab===0?"on":""}" data-tab="0">${t("tabChar")}</button><button type="button" class="${avTab===1?"on":""}" data-tab="1">${t("tabAcc")}</button></div><div class="grid">${items.map(([i,sv,n,on])=>`<button type="button" class="${on?"on":""}" data-i="${i}" aria-label="${esc(n)}" title="${esc(n)}">${sv}</button>`).join("")}</div>`;
@@ -456,7 +535,7 @@ function renderPlayer() {
     return;
   }
   if (S.phase==="lobby") {
-    app.innerHTML = `<div class="card feedback"><div class="stagebox">${dancerHTML(me?.av||myAv)}</div><p class="big" style="margin-top:12px">${esc(myName)}</p><p class="muted">${t("inRoom")}</p><div class="players" id="plist">${S.players.map(chip).join("")}</div><p><button class="alt" id="rename" style="margin-top:16px">${t("rename")}</button></p></div>`;
+    app.innerHTML = `<div class="card feedback">${stageHTML(dancerHTML(me?.av||myAv)+`<p class="tapme">${t("tapMe")}</p>`)}<p class="big" style="margin-top:12px">${esc(myName)}</p><p class="muted">${t("inRoom")}</p><div class="players" id="plist">${S.players.map(chip).join("")}</div><p><button class="alt" id="rename" style="margin-top:16px">${t("rename")}</button></p></div>`;
     $("#rename").addEventListener("click", ()=>{ savedName=myName; myName=""; room.presence({name:null}); render(); });
     return;
   }
@@ -520,7 +599,7 @@ function confetti(){
 }
 function endHTML() {
   const r = [...S.players].sort((a,b)=>b.score-a.score);
-  const col = i => `<div class="pcol">${r[i]?`<div class="pd" style="animation-delay:${i*.15}s">${dancerHTML(r[i].av||[0,0], i===0)}</div>`:""}<div class="pblk p${i+1}"><span class="pn">${i+1}</span>${r[i]?`<b>${esc(r[i].name)}</b><span>${r[i].score} ${t("pts")}</span>`:""}</div></div>`;
+  const col = i => `<div class="pcol">${r[i]?`<div class="pd" style="animation-delay:${i*.15}s">${dancerHTML(r[i].av||[0,0], i===0?"win":"clap", i)}</div>`:""}<div class="pblk p${i+1}"><span class="pn">${i+1}</span>${r[i]?`<b>${esc(r[i].name)}</b><span>${r[i].score} ${t("pts")}</span>`:""}</div></div>`;
   return `<div class="card"><h2 style="font-size:40px;text-align:center">${t("final")}</h2><div class="podium">${col(1)}${col(0)}${col(2)}</div>${boardHTML(r,50)}</div>`;
 }
 
@@ -555,20 +634,21 @@ const M = (() => {
     if(k===0) c.forEach(n=>tone(n+12,t,sx*14,"triangle",.045,1800));
     const arp=[0,1,2,1,2,0,2,1][k%8]; if(k%2===0) tone(c[arp]+24,t,sx*1.8,"sine",.06);
   }
-  // Suspense : ostinato grave + tic-tac, accélère à la fin
-  const OST=[45,45,57,45,46,45,56,45];
+  // Suspense : « musique de réflexion » en ré mineur (Dm - Bb - Gm - A), battement de cœur, pizzicati et tic-tac doux.
+  // Dans les dernières secondes : tempo plus rapide, note aiguë qui pulse et accord qui monte.
+  const SCH=[[50,53,57],[46,50,53],[43,46,50],[45,49,52]], SBASS=[38,34,31,33];
   function suspense(i,t,sx,urg){
-    const k=i%8;
-    tone(OST[k]-12+(urg?1:0),t,sx*.9,"sawtooth",.13,urg?900:500);
-    hat(t,k%2?.05:.1,.03);
-    if(k===0) kick(t,.45);
-    if(k===4 && urg) kick(t,.35);
-    if(i%32===0) tone(69,t,sx*30,"sine",.03);
-    if(urg && k%2===0) tone(81+(i%4?0:3),t,sx*.5,"square",.025,3000);
+    const bar=Math.floor(i/16)%4, k=i%16, c=SCH[bar];
+    if(k===0||k===8) kick(t,.34); if(k===3||k===11) kick(t,.16);
+    if(k%2===0) tone(SBASS[bar]+12,t,sx*1.7,"triangle",.13,520);
+    const pat=[0,1,2,1,0,2,1,2][k%8]; tone(c[pat]+24+(k%8===7?12:0),t,sx*.8,"triangle",.05,2600);
+    if(k%2===0) tone(100,t,.025,"sine",k%4?.018:.03);
+    if(k===0) c.forEach(n=>{ tone(n+12,t,sx*16,"sine",.028); tone(n+24,t,sx*16,"sine",.012); });
+    if(urg){ if(k%2===1) tone(81,t,sx*.7,"sine",.035); if(k===0) tone(c[2]+36,t,sx*12,"sine",.025); if(k===12) tone(c[0]+36,t,sx*4,"sine",.03); }
   }
   function tick(){
     if(!ctx||mode==="off") return;
-    const bpm = mode==="lobby"?104:(urgent()?168:132), sx=60/bpm/4;
+    const bpm = mode==="lobby"?104:(urgent()?150:118), sx=60/bpm/4;
     while(next < ctx.currentTime+.12){
       if(mode==="lobby") lobby(step,next,sx); else suspense(step,next,sx,urgent());
       step++; next+=sx;
@@ -580,6 +660,7 @@ const M = (() => {
     toggle(){ if(!init()) return false; on=!on; if(on){ ctx.resume?.(); } else this.set("off"); return on; },
     enable(){ if(!init()) return; on=true; ctx.resume?.(); },
     set(m, urg){ if(urg) urgent=urg; if(!on||!ctx) { mode="off"; return; } if(m===mode) return; mode=m; step=0; next=ctx.currentTime+.05; clearInterval(timer); if(m!=="off") timer=setInterval(tick,25); },
+    boing(big){ if(!on||!ctx) return; const t=ctx.currentTime, o=ctx.createOscillator(), g=ctx.createGain(); o.type="sine"; o.frequency.setValueAtTime(big?330:240,t); o.frequency.exponentialRampToValueAtTime(big?990:760,t+.16); o.frequency.exponentialRampToValueAtTime(big?660:420,t+.34); g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(.22,t+.02); g.gain.exponentialRampToValueAtTime(.001,t+.42); o.connect(g); g.connect(out); o.start(t); o.stop(t+.45); if(big) [84,88,91].forEach((n,i)=>tone(n,t+.12+i*.07,.3,"sine",.06)); },
     beep(final){ if(!on||!ctx) return; const t=ctx.currentTime; tone(final?84:76,t,final?.8:.25,"square",.12,4000); tone(final?72:64,t,final?.8:.25,"triangle",.15); if(final) kick(t,.6); },
     jingle(good){ if(!on||!ctx) return; const t=ctx.currentTime+.02;
       if(good){ // bonne réponse : arpège majeur éclatant + carillon
@@ -622,7 +703,7 @@ function hostPlayers() {
   const live = new Set((room?.peers()??[]).map(p=>p.peer));
   for (const [peer,name] of Object.entries(H.names)) {
     if (!live.has(peer) && !(peer in H.scores)) continue;
-    list.push({peer, name, av:H.avs?.[peer]||[0,0], good:H.good?.[peer]||0, score:H.scores[peer]||0, last:H.lastRes?.[peer]});
+    list.push({peer, name, av:H.avs?.[peer]||[0,0], good:H.good?.[peer]||0, score:H.scores[peer]||0, last:H.lastRes?.[peer], up:H.up?.[peer]||0});
   }
   return list;
 }
@@ -648,7 +729,7 @@ function hostState() {
 function sendImg(){ const im=QUIZ.questions[S.qi]?.img; if(im&&IMG[im]) room?.emit("img",{id:im,src:IMG[im]})?.catch(()=>{}); }
 function broadcast() {
   hostState();
-  const players = S.players.map(p=>({peer:p.peer,name:p.name,av:p.av,good:p.good,score:p.score,last:p.last||null}));
+  const players = S.players.map(p=>({peer:p.peer,name:p.name,av:p.av,good:p.good,score:p.score,last:p.last||null,up:p.up||0}));
   const cq = QUIZ.questions[S.qi];
   room?.emit("state",{lang:LANG,dbl:DOUBLE,titre:QUIZ.titre,n:N,qd:cq?{q:cq.q,r:isTxt(cq)?[]:cq.r,type:isTxt(cq)?"texte":(isCases(cq)?"cases":null),multi:isMulti(cq),img:cq.img||null}:null,rep:isTxt(cq)&&["reveal","board","end"].includes(S.phase)?cq.r[0]:null,dur:DUR,phase:S.phase,qi:S.qi,left:S.left,players,counts:S.counts,answered:S.answered,correct:["reveal","board","end"].includes(S.phase)?S.correct:null})?.catch(()=>{});
 }
@@ -658,17 +739,23 @@ function hostTick() {
   broadcast(); renderHost();
 }
 function startQ(i) {
-  S.phase="question"; S.qi=i; S.correct=null; H.qStart=Date.now(); H.answers[i]={}; H.lastRes={}; sendImg();
+  S.phase="question"; S.qi=i; S.correct=null; H.qStart=Date.now(); H.answers[i]={}; H.lastRes={}; H.up={}; sendImg();
   broadcast(); renderHost();
 }
 function reveal() {
   collect();
   const q = QUIZ.questions[S.qi], A = H.answers[S.qi]||{}; H.lastRes={};
+  const rankNow = () => { const pl=hostPlayers(), r={}; for (const p of pl) r[p.peer] = 1 + pl.filter(o=>o.score>p.score).length; return r; };
+  const before = rankNow();
   for (const [peer,x] of Object.entries(A)) {
     const ok = isTxt(q) ? txtOK(q, x.x) : isCases(q) ? sameSet(x.s, okList(q)) : okList(q).includes(x.i), pts = ok ? Math.round(100*(1-Math.min(x.t,DUR)/DUR/2)) * (isDouble(S.qi)?2:1) : 0;
     H.scores[peer]=(H.scores[peer]||0)+pts; if (ok) (H.good ||= {})[peer]=(H.good[peer]||0)+1; H.lastRes[peer]={ok,pts,t:Math.round(Math.min(x.t,DUR)/100)/10};
   }
   for (const peer of Object.keys(H.names)) if(!H.lastRes[peer]) H.lastRes[peer]={ok:false,pts:0};
+  // Meilleure remontée au classement sur cette question (flèche verte)
+  const after = rankNow(); let best = 0; H.up = {};
+  for (const peer in after) if (peer in before) best = Math.max(best, before[peer]-after[peer]);
+  if (best>0) for (const peer in after) if (before[peer]-after[peer]===best) H.up[peer] = best;
   S.phase="reveal"; H.revAt=Date.now(); S.correct=okList(q); M.reveal(); broadcast(); renderHost();
 }
 function linkFor(){ const u=playerUrl(); if(!u) return ""; return u.replace(/[?#].*$/,""); }
@@ -679,6 +766,114 @@ function showBoard(){ if(S.phase!=="reveal") return; S.phase="board"; broadcast(
    Les quiz sont enregistrés dans ce navigateur (IndexedDB), jamais en ligne.
    « Sauvegarder dans un fichier » permet d'en garder une copie ou de changer d'ordinateur. */
 const SEEDS = [];
+/* ===== Illustrations proposées (dessins originaux, intégrés, hors ligne) ===== */
+const ILL = (() => {
+  const PAL = [["#2f8cff","#1b1446"],["#16b98a","#0b5e4a"],["#ff5a4e","#8a1c2b"],["#b56cf0","#3d1b6e"],["#ffc928","#e08a00"],["#1b1446","#3b2f8f"],["#16b98a","#2f8cff"],["#ff5a4e","#b56cf0"]];
+  const bg = ([a,b]) => `<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="320" height="200" fill="url(#g)"/><circle cx="40" cy="30" r="60" fill="#ffffff12"/><circle cx="290" cy="185" r="80" fill="#ffffff0e"/>`;
+  const W="#e9ecf5", D="#1b1446", Y="#ffc928", G="#16b98a", B="#2f8cff", R="#ff5a4e", P="#b56cf0", S="#c9cde0";
+  const rep = (n,f) => Array.from({length:n},(_,i)=>f(i)).join("");
+  // [mots-clés FR EN DE, palettes (index), dessin]
+  const M = [
+  ["badge carte lecteur reader card identifie identifiant utilisateur user usager ausweis leser karte badger presente swipe", [0,3], `<rect x="170" y="40" width="70" height="120" rx="14" fill="${W}"/><rect x="182" y="54" width="46" height="34" rx="6" fill="${D}"/><circle cx="205" cy="71" r="7" fill="${G}"/><circle cx="205" cy="120" r="16" fill="none" stroke="${B}" stroke-width="5"/><circle cx="205" cy="120" r="6" fill="${B}"/><g transform="rotate(-18 110 110)"><rect x="60" y="70" width="100" height="66" rx="10" fill="${Y}"/><rect x="72" y="84" width="26" height="30" rx="5" fill="${D}"/><circle cx="85" cy="94" r="6" fill="${Y}"/><path d="M76 112q9-10 18 0" fill="${Y}"/><rect x="106" y="88" width="42" height="6" rx="3" fill="${D}"/><rect x="106" y="100" width="30" height="6" rx="3" fill="${D}99"/></g><path d="M150 50q14 10 0 24M160 42q24 18 0 40" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".8"/>`],
+  ["badge carte card ausweis identifie identite photo employe personne", [1,4], `<rect x="100" y="30" width="120" height="150" rx="14" fill="${W}"/><rect x="140" y="20" width="40" height="18" rx="6" fill="${S}"/><circle cx="160" cy="84" r="26" fill="${B}"/><circle cx="160" cy="78" r="11" fill="${W}"/><path d="M142 104q18-22 36 0" fill="${W}"/><rect x="122" y="124" width="76" height="9" rx="4" fill="${D}"/><rect x="132" y="142" width="56" height="7" rx="3" fill="${S}"/><rect x="122" y="158" width="76" height="10" rx="3" fill="${G}"/>`],
+  ["lecteur reader leser lecture sans contact nfc rfid mifare securite superieur niveau", [5,0], `<rect x="120" y="24" width="80" height="152" rx="16" fill="${W}"/><rect x="134" y="40" width="52" height="10" rx="5" fill="${G}"/>${rep(3,i=>`<circle cx="160" cy="105" r="${14+i*14}" fill="none" stroke="${B}" stroke-width="4" opacity="${1-i*.25}"/>`)}<circle cx="160" cy="105" r="6" fill="${B}"/><path d="M60 80q-14 20 0 40M250 80q14 20 0 40" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"/>`],
+  ["porte door acces access tur zugang entree sortie ouverture ouvrir open", [1,6], `<rect x="95" y="28" width="130" height="160" rx="6" fill="#0e3b31"/><rect x="105" y="38" width="110" height="150" fill="#f4efe6"/><path d="M105 38l70 14v136l-70 0z" fill="${Y}"/><circle cx="160" cy="118" r="6" fill="${D}"/><rect x="232" y="92" width="22" height="36" rx="5" fill="${W}"/><circle cx="243" cy="104" r="5" fill="${G}"/><path d="M40 150h36M58 132l18 18-18 18" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`],
+  ["porte automatique portail sas double porte schleuse passage controle renforce", [0,4], `<rect x="50" y="40" width="220" height="140" rx="8" fill="#ffffff22"/><rect x="62" y="52" width="90" height="128" fill="${W}"/><rect x="168" y="52" width="90" height="128" fill="${W}"/><rect x="72" y="62" width="70" height="108" fill="${B}" opacity=".35"/><rect x="178" y="62" width="70" height="108" fill="${B}" opacity=".35"/><path d="M140 116h-30M118 106l-10 10 10 10M180 116h30M202 106l10 10-10 10" stroke="${D}" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="160" cy="30" r="10" fill="${G}"/>`],
+  ["barriere vehicule parking voiture car vehicle schranke fahrzeug auto camion", [6,2], `<rect x="0" y="160" width="320" height="40" fill="#0005"/><rect x="40" y="84" width="24" height="80" rx="4" fill="${W}"/><g transform="rotate(-8 52 96)"><rect x="52" y="88" width="180" height="16" rx="8" fill="${W}"/>${rep(5,i=>`<rect x="${70+i*34}" y="88" width="16" height="16" fill="${R}"/>`)}</g><path d="M190 150l14-28h70l18 28v16h-102z" fill="${Y}"/><rect x="214" y="128" width="50" height="20" rx="4" fill="${D}" opacity=".6"/><circle cx="210" cy="168" r="12" fill="${D}"/><circle cx="276" cy="168" r="12" fill="${D}"/>`],
+  ["alarme alarm intrusion einbruch alerte danger attention warnung", [2,4], `<path d="M160 30l90 150H70z" fill="${Y}" stroke="${D}" stroke-width="6" stroke-linejoin="round"/><rect x="153" y="78" width="14" height="58" rx="7" fill="${D}"/><circle cx="160" cy="154" r="9" fill="${D}"/><path d="M60 60q-16 22 0 44M40 46q-28 36 0 72M260 60q16 22 0 44M280 46q28 36 0 72" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/>`],
+  ["detecteur detector melder mouvement motion infrarouge capteur sensor ejection", [1,5], `<rect x="0" y="0" width="70" height="200" fill="#0002"/><path d="M70 60h60q20 0 20 20v30q0 30-40 40H70z" fill="${W}"/><circle cx="118" cy="96" r="16" fill="${D}"/><circle cx="118" cy="96" r="6" fill="${R}"/>${rep(4,i=>`<path d="M${150+i*30} ${96-24-i*14}q${18+i*6} ${24+i*14} 0 ${48+i*28}" stroke="#fff" stroke-width="5" fill="none" opacity="${.9-i*.2}" stroke-linecap="round"/>`)}`],
+  ["sirene siren sirene sonore buzzer haut parleur speaker lautsprecher son sound bip", [2,3], `<path d="M80 80h40l50-40v120l-50-40H80z" fill="${W}"/><rect x="70" y="80" width="20" height="40" rx="4" fill="${S}"/>${rep(3,i=>`<path d="M${195+i*24} ${70-i*12}q${24+i*6} ${30+i*12} 0 ${60+i*24}" stroke="${Y}" stroke-width="7" fill="none" stroke-linecap="round"/>`)}`],
+  ["groupe groupes group gruppe zone zones secteur partition plusieurs deux affecter", [0,6], `${[[100,90,B],[180,90,Y],[140,130,G]].map(([x,y,c])=>`<circle cx="${x}" cy="${y}" r="50" fill="${c}" opacity=".55"/>`).join("")}<circle cx="140" cy="104" r="12" fill="${W}" stroke="${D}" stroke-width="4"/><circle cx="140" cy="104" r="4" fill="${R}"/>`],
+  ["surveillance mise en service hors service arme desarme armed disarmed scharf unscharf on off marche arret", [5,1], `<rect x="90" y="60" width="140" height="80" rx="40" fill="${W}"/><circle cx="190" cy="100" r="32" fill="${G}"/><text x="125" y="110" font-family="sans-serif" font-weight="800" font-size="26" fill="${D}" text-anchor="middle">ON</text><path d="M178 100l9 9 16-18" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/>`],
+  ["derogation override prealarme temporisation pre alarm delai sablier hourglass voralarm verzogerung", [4,2], `<path d="M120 30h80M120 170h80" stroke="${D}" stroke-width="10" stroke-linecap="round"/><path d="M128 34q0 46 32 66q-32 20-32 66h64q0-46-32-66 32-20 32-66z" fill="${W}"/><path d="M140 60h40q-6 22-20 30-14-8-20-30zM138 162q4-30 22-38 18 8 22 38z" fill="${Y}"/><circle cx="246" cy="60" r="22" fill="${R}"/><rect x="243" y="46" width="6" height="18" rx="3" fill="#fff"/><circle cx="246" cy="72" r="3.5" fill="#fff"/>`],
+  ["clavier keyboard keypad code pin tactillys tastatur saisie digicode", [3,0], `<rect x="95" y="22" width="130" height="160" rx="16" fill="${W}"/><rect x="108" y="34" width="104" height="30" rx="6" fill="${D}"/><text x="160" y="56" font-family="monospace" font-size="20" fill="${G}" text-anchor="middle">* * * *</text>${[0,1,2].map(r=>[0,1,2].map(c=>`<rect x="${110+c*35}" y="${74+r*33}" width="28" height="26" rx="6" fill="${r===2&&c===2?G:r===2&&c===0?R:S}"/>`).join("")).join("")}`],
+  ["ecran tactile touch screen touchscreen interface ip tactillys bildschirm", [6,3], `<rect x="60" y="30" width="200" height="140" rx="14" fill="${D}"/><rect x="72" y="42" width="176" height="116" rx="6" fill="${W}"/>${rep(3,i=>`<rect x="${84+i*56}" y="56" width="44" height="40" rx="8" fill="${[G,B,Y][i]}"/>`)}<rect x="84" y="108" width="156" height="12" rx="6" fill="${S}"/><rect x="84" y="128" width="100" height="12" rx="6" fill="${S}"/><circle cx="214" cy="120" r="16" fill="${R}" opacity=".5"/><path d="M212 122v30" stroke="${D}" stroke-width="10" stroke-linecap="round"/>`],
+  ["empreinte biometrie biometric fingerprint fingerabdruck authentification authentication identification", [1,3], `<circle cx="160" cy="100" r="74" fill="#ffffff22"/>${rep(6,i=>`<path d="M${160-12-i*10} ${120+i*4}q0 ${-40-i*10} ${12+i*10} ${-40-i*10}t${12+i*10} ${40+i*10}" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity="${1-i*.1}"/>`)}`],
+  ["telephone smartphone mobile phone handy application appli app virtuel", [0,7], `<rect x="118" y="20" width="84" height="160" rx="16" fill="${D}"/><rect x="126" y="34" width="68" height="128" rx="6" fill="${W}"/><rect x="134" y="44" width="52" height="34" rx="6" fill="${Y}"/><rect x="134" y="86" width="52" height="8" rx="4" fill="${S}"/><rect x="134" y="100" width="40" height="8" rx="4" fill="${S}"/><circle cx="160" cy="136" r="14" fill="${G}"/><path d="M220 70q16 12 0 28M232 60q28 22 0 48" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>`],
+  ["camera video cctv videosurveillance kamera enregistrement image", [5,2], `<g transform="rotate(12 160 90)"><rect x="90" y="70" width="140" height="50" rx="10" fill="${W}"/><rect x="214" y="78" width="30" height="34" rx="6" fill="${S}"/><circle cx="244" cy="95" r="12" fill="${D}"/><circle cx="244" cy="95" r="5" fill="${B}"/></g><rect x="120" y="120" width="12" height="40" fill="${S}"/><rect x="96" y="156" width="60" height="10" rx="4" fill="${S}"/><circle cx="110" cy="80" r="5" fill="${R}"/>`],
+  ["bus reseau network rs485 netzwerk connexion liaison communication", [0,5], `<path d="M50 100C110 40 130 160 190 100S270 60 290 100" stroke="${Y}" stroke-width="8" fill="none"/><path d="M50 100C110 160 130 40 190 100S270 140 290 100" stroke="#fff" stroke-width="8" fill="none" opacity=".85"/>${[[30,100],[160,100],[290,100]].map(([x,y])=>`<rect x="${x-20}" y="${y-18}" width="40" height="36" rx="8" fill="${D}" stroke="#fff" stroke-width="3"/><circle cx="${x}" cy="${y}" r="6" fill="${G}"/>`).join("")}`],
+  ["cable cablage raccordement raccorder wiring paires torsadees twisted pair blindage shield terre ground diametre kabel verdrahtung abschirmung", [4,1], `<path d="M20 70C80 70 80 130 140 130S200 70 260 70h40" stroke="${D}" stroke-width="26" fill="none" stroke-linecap="round"/>${rep(9,i=>`<path d="M${30+i*30} 60l14 22" stroke="${i%2?R:B}" stroke-width="8" stroke-linecap="round"/>`)}<circle cx="290" cy="150" r="22" fill="${W}"/><path d="M280 150h20M284 158h12M288 166h4M290 128v14" stroke="${D}" stroke-width="4" stroke-linecap="round"/>`],
+  ["distance metres meters metre longueur length segment maximum maximale entfernung lange km", [6,4], `<rect x="40" y="80" width="240" height="44" rx="6" fill="${Y}"/>${rep(23,i=>`<rect x="${50+i*10}" y="80" width="3" height="${i%5?14:24}" fill="${D}"/>`)}<path d="M50 150h220M60 140l-10 10 10 10M260 140l10 10-10 10" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/><text x="160" y="60" font-family="sans-serif" font-weight="800" font-size="26" fill="#fff" text-anchor="middle">? m</text>`],
+  ["ip adresse address ethernet web navigateur browser interface page internet url", [0,6], `<rect x="50" y="30" width="220" height="140" rx="12" fill="${W}"/><rect x="50" y="30" width="220" height="28" rx="12" fill="${S}"/><circle cx="68" cy="44" r="5" fill="${R}"/><circle cx="84" cy="44" r="5" fill="${Y}"/><circle cx="100" cy="44" r="5" fill="${G}"/><rect x="116" y="38" width="140" height="12" rx="6" fill="#fff"/><circle cx="160" cy="114" r="38" fill="none" stroke="${B}" stroke-width="6"/><path d="M122 114h76M160 76q-24 38 0 76q24-38 0-76" stroke="${B}" stroke-width="5" fill="none"/>`],
+  ["serveur server supervision microsesame micro sesame superviseur logiciel software datenbank base donnees", [5,0], `${rep(3,i=>`<rect x="70" y="${36+i*44}" width="120" height="36" rx="8" fill="${W}"/><circle cx="88" cy="${54+i*44}" r="6" fill="${[G,Y,B][i]}"/><rect x="104" y="${50+i*44}" width="70" height="8" rx="4" fill="${S}"/>`)}<rect x="205" y="60" width="80" height="58" rx="8" fill="${W}"/><rect x="213" y="68" width="64" height="40" rx="4" fill="${B}"/><path d="M221 100l14-14 10 10 12-16 12 20" stroke="#fff" stroke-width="4" fill="none"/><rect x="236" y="118" width="18" height="14" fill="${S}"/><rect x="224" y="132" width="42" height="6" rx="3" fill="${S}"/>`],
+  ["site sites batiment building gebaude standort multisite immeuble locaux", [6,5], `<rect x="0" y="168" width="320" height="32" fill="#0004"/>${[[50,70,60,B],[120,40,80,W],[210,90,56,Y]].map(([x,y,w,c])=>`<rect x="${x}" y="${y}" width="${w}" height="${168-y}" fill="${c}"/>${rep(Math.floor((168-y-20)/24),r=>rep(Math.floor((w-12)/18),cc=>`<rect x="${x+8+cc*18}" y="${y+12+r*24}" width="10" height="12" fill="${D}" opacity=".5"/>`))}`).join("")}`],
+  ["poste operateur workstation ordinateur computer pc arbeitsplatz administration admin", [3,5], `<rect x="70" y="30" width="180" height="116" rx="10" fill="${W}"/><rect x="82" y="42" width="156" height="92" rx="4" fill="${D}"/><rect x="92" y="54" width="60" height="70" rx="4" fill="${B}"/><rect x="160" y="54" width="68" height="10" rx="4" fill="${G}"/><rect x="160" y="72" width="50" height="10" rx="4" fill="${S}"/><rect x="160" y="90" width="60" height="10" rx="4" fill="${S}"/><rect x="146" y="146" width="28" height="18" fill="${S}"/><rect x="110" y="164" width="100" height="10" rx="5" fill="${S}"/>`],
+  ["utl tillys module mlp2 controller controleur automate cube materiel hardware carte electronique steuerung", [1,0], `<rect x="90" y="40" width="140" height="120" rx="12" fill="${B}"/><rect x="106" y="56" width="108" height="88" rx="8" fill="#1d6fd6"/><rect x="130" y="72" width="60" height="56" rx="6" fill="${D}"/><text x="160" y="106" font-family="sans-serif" font-weight="800" font-size="18" fill="${Y}" text-anchor="middle">CPU</text>${rep(6,i=>`<rect x="${98+i*22}" y="26" width="12" height="16" rx="2" fill="${W}"/><rect x="${98+i*22}" y="158" width="12" height="16" rx="2" fill="${W}"/>`)}<circle cx="118" cy="132" r="5" fill="${G}"/><circle cx="202" cy="132" r="5" fill="${R}"/>`],
+  ["module deporte entrees sorties inputs outputs bornier terminal e s io eingang ausgang", [4,6], `<rect x="70" y="50" width="180" height="100" rx="10" fill="${W}"/>${rep(8,i=>`<rect x="${82+i*20}" y="36" width="14" height="20" rx="2" fill="${i<4?B:R}"/><circle cx="${89+i*20}" cy="46" r="3" fill="${W}"/><rect x="${82+i*20}" y="144" width="14" height="20" rx="2" fill="${i<4?G:Y}"/>`)}<rect x="100" y="76" width="120" height="48" rx="6" fill="${D}"/>${rep(4,i=>`<circle cx="${122+i*25}" cy="100" r="7" fill="${[G,G,R,Y][i]}"/>`)}`],
+  ["firmware version mise a jour update upgrade aktualisierung 2017 2024 compatible compatibilite", [0,1], `<circle cx="160" cy="100" r="60" fill="none" stroke="#fff" stroke-width="12" stroke-dasharray="300 80"/><path d="M206 52l14 28-30 2z" fill="#fff"/><rect x="134" y="80" width="52" height="40" rx="6" fill="${Y}"/><text x="160" y="107" font-family="sans-serif" font-weight="800" font-size="18" fill="${D}" text-anchor="middle">v2</text>`],
+  ["alimentation power tension voltage courant electrique energie strom spannung batterie battery", [4,2], `<path d="M176 24l-60 92h40l-20 70 70-104h-42z" fill="${Y}" stroke="${D}" stroke-width="6" stroke-linejoin="round"/>`],
+  ["led voyant lumiere light leds couleur lampe indicateur anzeige", [5,3], `${[[90,R],[160,Y],[230,G]].map(([x,c],i)=>`<circle cx="${x}" cy="90" r="${i===2?38:26}" fill="${c}" opacity="${i===2?.35:.2}"/><path d="M${x-16} 90a16 16 0 0132 0v34h-32z" fill="${c}"/><rect x="${x-10}" y="124" width="6" height="30" fill="${S}"/><rect x="${x+4}" y="124" width="6" height="38" fill="${S}"/>`).join("")}`],
+  ["bouton poussoir pushbutton push button bp appui taster knopf sortie demande", [2,6], `<rect x="100" y="40" width="120" height="120" rx="16" fill="${W}"/><circle cx="160" cy="100" r="40" fill="${G}"/><circle cx="160" cy="96" r="40" fill="#22d09d"/><path d="M146 96h28M164 86l10 10-10 10" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/>`],
+  ["microcode registre register registres fonction function instruction programme program code variable da0101 xa0101 db", [5,3], `<rect x="50" y="30" width="220" height="140" rx="12" fill="#2a2360"/><circle cx="68" cy="46" r="5" fill="${R}"/><circle cx="84" cy="46" r="5" fill="${Y}"/><circle cx="100" cy="46" r="5" fill="${G}"/><text font-family="monospace" font-size="15" fill="${W}"><tspan x="66" y="82" fill="${P}">IF</tspan><tspan fill="${Y}"> DA0101</tspan><tspan x="86" y="106">XA0101</tspan><tspan fill="${G}"> = 1</tspan><tspan x="66" y="130" fill="${P}">ENDIF</tspan></text><rect x="66" y="144" width="12" height="16" fill="${Y}"/>`],
+  ["section combinatoire combinatorial initialisation initialization evenement event logique logic condition if endif et ou and or", [0,7], `<rect x="40" y="70" width="60" height="60" rx="10" fill="${W}"/><text x="70" y="108" font-family="monospace" font-weight="800" font-size="22" fill="${D}" text-anchor="middle">A</text><rect x="40" y="140" width="60" height="40" rx="10" fill="${W}" opacity=".6"/><path d="M130 50h40q50 0 50 50t-50 50h-40z" fill="${Y}"/><path d="M100 100h30M100 160h10v-30h20M220 100h40" stroke="#fff" stroke-width="6" fill="none"/><circle cx="270" cy="100" r="16" fill="${G}"/>`],
+  ["registre virtuel physique virtual physical memoire memory bits octets valeur numerique digital binaire", [6,5], `${rep(4,r=>rep(6,c=>`<rect x="${70+c*32}" y="${36+r*34}" width="26" height="28" rx="5" fill="${(r*6+c)%3?W:Y}"/><text x="${83+c*32}" y="${56+r*34}" font-family="monospace" font-weight="800" font-size="15" fill="${D}" text-anchor="middle">${(r*7+c*3)%2}</text>`))}`],
+  ["librairie library bibliotheque modele template reutiliser reuse vorlage objet object fonctionnels", [3,1], `${rep(5,i=>`<rect x="${70+i*30}" y="${50+(i%2)*10}" width="24" height="${110-(i%2)*10}" rx="4" fill="${[B,Y,G,R,W][i]}"/><rect x="${74+i*30}" y="${70}" width="16" height="6" fill="${D}" opacity=".4"/>`)}<g transform="rotate(14 240 100)"><rect x="228" y="50" width="24" height="110" rx="4" fill="${P}"/></g><rect x="56" y="160" width="208" height="10" rx="4" fill="${D}" opacity=".6"/>`],
+  ["chiffrement crypt cryptographie encryption verschlusselung confidentialite confidentiality cle key schlussel asymetrique", [1,6], `<path d="M160 22l70 26v50q0 52-70 80-70-28-70-80V48z" fill="${W}"/><path d="M160 36l56 21v41q0 42-56 64-56-22-56-64V57z" fill="${G}"/><rect x="134" y="94" width="52" height="40" rx="6" fill="${D}"/><path d="M144 94V82a16 16 0 0132 0v12" stroke="${D}" stroke-width="8" fill="none"/><circle cx="160" cy="112" r="6" fill="${Y}"/><text font-family="monospace" font-size="14" fill="#ffffff55"><tspan x="20" y="40">0101</tspan><tspan x="250" y="60">1100</tspan><tspan x="24" y="170">1010</tspan><tspan x="252" y="176">0110</tspan></text>`],
+  ["cle key cles keys schlussel publique privee public private asymetrique paire", [4,0], `<g transform="rotate(-20 120 100)"><circle cx="90" cy="100" r="30" fill="none" stroke="${D}" stroke-width="14"/><rect x="118" y="93" width="110" height="14" rx="4" fill="${D}"/><rect x="200" y="107" width="12" height="20" fill="${D}"/><rect x="180" y="107" width="12" height="14" fill="${D}"/></g><g transform="rotate(20 200 110)"><circle cx="230" cy="120" r="24" fill="none" stroke="#fff" stroke-width="11"/><rect x="120" y="114" width="88" height="11" rx="4" fill="#fff"/><rect x="132" y="125" width="10" height="16" fill="#fff"/></g>`],
+  ["certificat certificate certification zertifikat anssi label robustesse produit qualifie diplome attestation", [6,4], `<rect x="60" y="34" width="200" height="132" rx="8" fill="${W}"/><rect x="72" y="46" width="176" height="108" rx="4" fill="none" stroke="${Y}" stroke-width="3"/><rect x="92" y="62" width="110" height="10" rx="5" fill="${D}"/><rect x="92" y="82" width="90" height="8" rx="4" fill="${S}"/><rect x="92" y="98" width="100" height="8" rx="4" fill="${S}"/><circle cx="218" cy="128" r="22" fill="${R}"/><path d="M206 146l-6 24 18-10 18 10-6-24" fill="${R}"/><path d="M208 128l7 7 13-14" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>`],
+  ["securite security sicherheit cyber cybersecurite attaque attack protection protege hacker deni service virus", [2,5], `<path d="M160 20l76 28v54q0 56-76 86-76-30-76-86V48z" fill="${B}"/><path d="M160 34l62 23v45q0 46-62 72-62-26-62-72V57z" fill="${D}"/><path d="M130 104l22 22 40-44" stroke="${G}" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`],
+  ["integrite integrity authenticite authenticity non repudiation signature signer signee valide validite validity", [3,1], `<rect x="80" y="26" width="140" height="150" rx="8" fill="${W}"/>${rep(5,i=>`<rect x="98" y="${46+i*18}" width="${[104,90,100,70,96][i]}" height="8" rx="4" fill="${S}"/>`)}<path d="M104 152q14-26 24-6t20-4 20 0 24-10" stroke="${B}" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="226" cy="150" r="26" fill="${G}"/><path d="M213 150l9 9 17-18" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/>`],
+  ["synoptique synoptic plan carte map affichage graphique graphic representation vue", [4,0], `<rect x="40" y="28" width="240" height="144" rx="10" fill="#fff"/><path d="M60 50h90v50H60zM150 50h110v100H150zM60 100h90v50H60z" fill="none" stroke="${D}" stroke-width="4"/><rect x="96" y="64" width="18" height="18" rx="3" fill="${G}"/><rect x="196" y="92" width="18" height="18" rx="3" fill="${B}"/><rect x="96" y="116" width="18" height="18" rx="3" fill="${R}"/><path d="M228 120l14 34 6-14 14-6z" fill="${D}"/>`],
+  ["pictogramme pictogram icone icon couleur colour color colorer bleu blue clignotant blink animation attribut", [7,3], `${[[90,70,B],[160,70,G],[230,70,R],[90,135,Y],[160,135,P],[230,135,W]].map(([x,y,c])=>`<rect x="${x-26}" y="${y-26}" width="52" height="52" rx="12" fill="${c}"/>`).join("")}<circle cx="90" cy="70" r="36" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="8 6"/>`],
+  ["clic droit right click rechtsklick menu contextuel contextual souris mouse commande command", [0,3], `<rect x="40" y="40" width="130" height="120" rx="8" fill="${W}"/>${rep(4,i=>`<rect x="52" y="${54+i*26}" width="106" height="20" rx="4" fill="${i===1?B:"#fff"}"/><rect x="60" y="${61+i*26}" width="${[60,72,50,66][i]}" height="6" rx="3" fill="${i===1?"#fff":S}"/>`)}<rect x="200" y="60" width="70" height="104" rx="35" fill="${W}"/><path d="M235 60v40M200 100h70" stroke="${S}" stroke-width="4"/><path d="M235 60a35 35 0 0135 35v5h-35z" fill="${Y}"/>`],
+  ["visible voir view afficher display masquer cacher hide oeil eye visualiser anzeigen sichtbar consulter", [5,6], `<path d="M40 100q120-110 240 0-120 110-240 0z" fill="${W}"/><circle cx="160" cy="100" r="40" fill="${B}"/><circle cx="160" cy="100" r="18" fill="${D}"/><circle cx="168" cy="92" r="6" fill="#fff"/>`],
+  ["infobulle tooltip hint survol hover bulle info aide help", [6,7], `<path d="M70 40h180a14 14 0 0114 14v62a14 14 0 01-14 14h-100l-30 26v-26h-50a14 14 0 01-14-14V54a14 14 0 0114-14z" fill="${W}"/><circle cx="104" cy="86" r="16" fill="${B}"/><text x="104" y="93" font-family="sans-serif" font-weight="800" font-size="20" fill="#fff" text-anchor="middle">i</text><rect x="132" y="72" width="100" height="10" rx="5" fill="${S}"/><rect x="132" y="92" width="76" height="10" rx="5" fill="${S}"/>`],
+  ["temporisation horaire time schedule zeitplan plage delai temps timer duree p4 minute heure zeit", [0,5], `<circle cx="160" cy="100" r="68" fill="${W}"/><circle cx="160" cy="100" r="56" fill="#fff"/>${rep(12,i=>`<rect x="157" y="48" width="6" height="${i%3?8:14}" rx="2" fill="${D}" transform="rotate(${i*30} 160 100)"/>`)}<path d="M160 100V64M160 100l26 16" stroke="${R}" stroke-width="7" stroke-linecap="round"/><circle cx="160" cy="100" r="7" fill="${D}"/>`],
+  ["calendrier calendar kalender jour date semaine week planning plage horaire ferie", [1,7], `<rect x="80" y="40" width="160" height="136" rx="12" fill="${W}"/><rect x="80" y="40" width="160" height="34" rx="12" fill="${R}"/><rect x="80" y="62" width="160" height="12" fill="${R}"/><rect x="110" y="28" width="10" height="24" rx="5" fill="${D}"/><rect x="200" y="28" width="10" height="24" rx="5" fill="${D}"/>${rep(3,r=>rep(5,c=>`<rect x="${94+c*28}" y="${86+r*28}" width="20" height="20" rx="4" fill="${r===1&&c===2?B:S}"/>`))}`],
+  ["droits rights rechte profil profile operateur operator administrateur administrator autoriser attribuer assign permission habilitation", [3,0], `${[[110,Y],[160,G],[210,B]].map(([x,c],i)=>`<circle cx="${x}" cy="${i===1?70:84}" r="${i===1?26:22}" fill="${c}"/><path d="M${x-(i===1?40:34)} ${i===1?150:154}q${i===1?40:34}-${i===1?66:56} ${i===1?80:68} 0z" fill="${c}"/>`).join("")}<circle cx="250" cy="44" r="20" fill="#fff"/><path d="M240 44l7 7 13-14" stroke="${G}" stroke-width="5" fill="none" stroke-linecap="round"/>`],
+  ["categorie categories kategorie filtre filtrer filter filtern entite entites trier tri classer classes codes", [4,6], `<path d="M60 40h200l-76 70v54l-48 20v-74z" fill="${W}"/>${[[90,24,R],[140,14,B],[190,22,G],[236,16,Y]].map(([x,y,c])=>`<circle cx="${x}" cy="${y+6}" r="9" fill="${c}"/>`).join("")}<circle cx="160" cy="186" r="8" fill="${G}"/>`],
+  ["identifies identifie personne personnes people users utilisateurs employes visiteurs fiche person mitarbeiter", [0,1], `<rect x="70" y="36" width="180" height="128" rx="12" fill="${W}"/><circle cx="122" cy="88" r="26" fill="${B}"/><circle cx="122" cy="82" r="10" fill="${W}"/><path d="M104 104q18-22 36 0" fill="${W}"/><rect x="164" y="68" width="66" height="10" rx="5" fill="${D}"/><rect x="164" y="88" width="54" height="8" rx="4" fill="${S}"/><rect x="164" y="104" width="60" height="8" rx="4" fill="${S}"/><rect x="92" y="132" width="136" height="12" rx="6" fill="${G}"/>`],
+  ["crise crisis krise quarantaine quarantine bloquer block bloque blocage verrouillage lockdown urgence emergency notfall", [2,4], `<circle cx="160" cy="100" r="66" fill="${W}"/><circle cx="160" cy="100" r="52" fill="${R}"/><rect x="122" y="92" width="76" height="16" rx="4" fill="#fff"/><path d="M60 40l20 20M260 40l-20 20M60 160l20-20M260 160l-20-20" stroke="${Y}" stroke-width="7" stroke-linecap="round"/>`],
+  ["verrou lock cadenas padlock schloss ferme fermer locked verrouille securise", [5,1], `<rect x="110" y="88" width="100" height="84" rx="12" fill="${Y}"/><path d="M128 88V66a32 32 0 0164 0v22" stroke="${W}" stroke-width="14" fill="none"/><circle cx="160" cy="122" r="11" fill="${D}"/><rect x="155" y="126" width="10" height="26" rx="4" fill="${D}"/>`],
+  ["parametrage parametre parametres settings setting configuration configurer reglage einstellung konfiguration options", [6,1], `<g transform="translate(130 100)"><circle r="44" fill="${W}"/>${rep(8,i=>`<rect x="-10" y="-60" width="20" height="24" rx="4" fill="${W}" transform="rotate(${i*45})"/>`)}<circle r="18" fill="${D}"/></g><g transform="translate(225 70)"><circle r="24" fill="${Y}"/>${rep(8,i=>`<rect x="-6" y="-34" width="12" height="14" rx="3" fill="${Y}" transform="rotate(${i*45+22})"/>`)}<circle r="9" fill="${D}"/></g>`],
+  ["propriete proprietes property properties eigenschaft attribut attribute valeur value onglet tab declarer declare echanges exchanges", [3,4], `<rect x="60" y="30" width="200" height="140" rx="10" fill="${W}"/><rect x="60" y="30" width="70" height="26" rx="8" fill="${B}"/><rect x="134" y="34" width="60" height="22" rx="6" fill="${S}"/>${rep(4,i=>`<rect x="76" y="${72+i*24}" width="60" height="10" rx="5" fill="${S}"/><rect x="150" y="${68+i*24}" width="94" height="18" rx="5" fill="#fff" stroke="${S}" stroke-width="2"/><rect x="156" y="${74+i*24}" width="${[50,30,70,40][i]}" height="6" rx="3" fill="${D}"/>`)}`],
+  ["evenement event events ereignis flux feed temps reel real time moniteur monitor journal log", [5,0], `<rect x="70" y="24" width="180" height="152" rx="12" fill="${W}"/>${rep(4,i=>`<rect x="84" y="${40+i*32}" width="152" height="24" rx="6" fill="#fff"/><circle cx="98" cy="${52+i*32}" r="6" fill="${[G,R,Y,B][i]}"/><rect x="112" y="${48+i*32}" width="${[90,70,100,60][i]}" height="8" rx="4" fill="${S}"/>`)}`],
+  ["historique history verlauf archive passe past consultation rapport report statistiques", [1,3], `<rect x="60" y="34" width="200" height="132" rx="10" fill="${W}"/>${rep(6,i=>`<rect x="${82+i*28}" y="${150-[40,70,55,90,62,100][i]}" width="18" height="${[40,70,55,90,62,100][i]}" rx="4" fill="${[B,G,Y,R,P,B][i]}"/>`)}<path d="M76 150h172" stroke="${D}" stroke-width="3"/>`],
+  ["etat status statut zustand remonter remontee etat ok defaut fault normal anomalie", [6,2], `${[[90,G,"✓"],[160,Y,"!"],[230,R,"✕"]].map(([x,c,s])=>`<circle cx="${x}" cy="100" r="32" fill="${c}"/><text x="${x}" y="114" font-family="sans-serif" font-weight="800" font-size="38" fill="#fff" text-anchor="middle">${s}</text>`).join("")}`],
+  ["telesurveilleur telesurveillance transmission teletransmission sia envoyer send remote monitoring fernuberwachung centrale", [0,7], `<rect x="40" y="90" width="70" height="60" rx="8" fill="${W}"/><circle cx="75" cy="112" r="8" fill="${R}"/><rect x="210" y="70" width="80" height="80" rx="8" fill="${W}"/><circle cx="250" cy="100" r="14" fill="${B}"/><path d="M228 140q22-26 44 0" fill="${B}"/><path d="M120 110q40-50 80-20" stroke="#fff" stroke-width="5" fill="none" stroke-dasharray="10 8"/><path d="M190 78l12 12-16 6z" fill="#fff"/><path d="M140 70h40v26h-40z" fill="${Y}"/><path d="M140 70l20 16 20-16" stroke="${D}" stroke-width="3" fill="none"/>`],
+  ["test cyclique cyclic periodique periodic verifier check controle controler tester essai prufung", [4,1], `<circle cx="140" cy="100" r="56" fill="none" stroke="#fff" stroke-width="10" stroke-dasharray="250 100"/><path d="M178 52l16 22-26 4z" fill="#fff"/><circle cx="140" cy="100" r="30" fill="${G}"/><path d="M126 100l10 10 18-20" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/><rect x="220" y="60" width="60" height="80" rx="8" fill="${W}"/>${rep(3,i=>`<rect x="230" y="${72+i*20}" width="10" height="10" rx="2" fill="${G}"/><rect x="246" y="${74+i*20}" width="26" height="6" rx="3" fill="${S}"/>`)}`],
+  ["combien nombre number how many wie viele maximum max quantite count compter", [7,0], `${[["1",80,B],["2",160,Y],["?",240,G]].map(([n,x,c])=>`<rect x="${x-34}" y="56" width="68" height="88" rx="14" fill="${c}"/><text x="${x}" y="124" font-family="sans-serif" font-weight="800" font-size="60" fill="${D}" text-anchor="middle">${n}</text>`).join("")}`],
+  ["oui non yes no ja nein possible impossible vrai faux true false peut on can", [6,2], `<rect x="50" y="50" width="100" height="100" rx="20" fill="${G}"/><path d="M76 100l18 18 32-36" stroke="#fff" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="170" y="50" width="100" height="100" rx="20" fill="${R}"/><path d="M198 78l44 44M242 78l-44 44" stroke="#fff" stroke-width="12" stroke-linecap="round"/>`],
+  ["plusieurs choix objectifs preconisations recommandations liste checklist multiple informations elements minimum", [1,4], `<rect x="90" y="24" width="140" height="156" rx="12" fill="${W}"/>${rep(4,i=>`<rect x="106" y="${44+i*32}" width="22" height="22" rx="5" fill="${i===2?"#fff":G}" stroke="${G}" stroke-width="3"/>${i!==2?`<path d="M111 ${55+i*32}l5 5 9-10" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/>`:""}<rect x="138" y="${50+i*32}" width="${[70,58,74,50][i]}" height="10" rx="5" fill="${S}"/>`)}`],
+  ["difference comparer compare versus vs entre between unterschied ou bien", [3,6], `<rect x="40" y="50" width="100" height="100" rx="16" fill="${B}"/><circle cx="220" cy="100" r="52" fill="${Y}"/><text x="160" y="118" font-family="sans-serif" font-weight="800" font-size="50" fill="#fff" text-anchor="middle">≠</text>`],
+  ["formation training quiz question apprendre schulung lernen cours", [7,3], `<circle cx="160" cy="100" r="64" fill="#ffffff22"/><text x="160" y="140" font-family="'Baloo 2',sans-serif" font-weight="800" font-size="120" fill="#fff" text-anchor="middle">?</text><circle cx="70" cy="60" r="14" fill="${Y}"/><rect x="238" y="40" width="26" height="26" rx="5" fill="${G}"/><path d="M60 150l16-28 16 28z" fill="${B}"/><path d="M252 150l6 12 13 2-10 9 3 13-12-7-12 7 3-13-10-9 13-2z" fill="${Y}"/>`],
+  ["idee idea astuce tip conseil ampoule bulb idee", [4,7], `<circle cx="160" cy="86" r="50" fill="${Y}"/><circle cx="160" cy="86" r="68" fill="${Y}" opacity=".25"/><rect x="138" y="132" width="44" height="14" rx="4" fill="${W}"/><rect x="142" y="148" width="36" height="12" rx="4" fill="${S}"/><path d="M146 92l14 14 14-14" stroke="${D}" stroke-width="5" fill="none" stroke-linecap="round"/>`]
+  ];
+  // liste à plat : chaque dessin, dans chacune de ses couleurs
+  const ALL = M.flatMap(([k,pals,d],m) => pals.map((p,v)=>({m, v, k, svg:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="480" height="300">${bg(PAL[p])}${d}</svg>`})));
+  const nrm = v => " " + String(v||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ß/g,"ss").replace(/[^a-z0-9]+/g," ") + " ";
+  const KW = M.map(([k]) => [...new Set(nrm(k).trim().split(" ").filter(w=>w.length>1))]);
+  function rank(q){
+    const tq = nrm(q.q), ta = nrm((q.r||[]).join(" "));
+    const has = (t,w) => t.includes(" "+w+(w.length<4?" ":""));
+    const sc = KW.map(ws => ws.reduce((s,w)=> s + (has(tq,w) ? 3 : 0) + (has(ta,w) ? 1 : 0), 0));
+    const order = M.map((_,m)=>m).sort((a,b)=>sc[b]-sc[a]||a-b);
+    // d'abord la 1re couleur des dessins pertinents, puis leurs autres couleurs, puis le reste
+    const hit = order.filter(m=>sc[m]>0), rest = order.filter(m=>!sc[m]);
+    const idx = (m,v) => ALL.findIndex(x=>x.m===m && x.v===v);
+    return [...hit.map(m=>idx(m,0)), ...hit.map(m=>idx(m,1)), ...rest.map(m=>idx(m,0)), ...rest.map(m=>idx(m,1))].filter(i=>i>=0);
+  }
+  const url = i => "data:image/svg+xml;charset=utf-8," + encodeURIComponent(ALL[i].svg);
+  async function toData(i){
+    const im = await new Promise((res,rej)=>{ const x=new Image(); x.onload=()=>res(x); x.onerror=rej; x.src=url(i); });
+    const c = document.createElement("canvas"); c.width=480; c.height=300; c.getContext("2d").drawImage(im,0,0,480,300);
+    return c.toDataURL("image/jpeg", .85);
+  }
+  return {rank, toData, url, n:ALL.length, motifs:M.length, ALL};
+})();
+
+/* Langue d'un quiz : détectée d'après le titre et les mots courants des questions */
+const STOP = {
+  fr:"le la les des du de un une est sont quel quelle quels quelles quoi que qui pour sur avec dans peut faut il elle on à au aux ce cette ou combien comment non oui".split(" "),
+  en:"the is are what which how a an of to can does do you with in on for it be by this that there yes no only".split(" "),
+  de:"der die das den dem des ist sind ein eine einen welche welcher welches wie was wo und mit für kann muss nicht nur ja nein im zu auf".split(" ")};
+function detectLang(qz){
+  const m=/^(EN|DE|FR)\b/.exec(qz.titre||""); if (m) return m[1].toLowerCase();
+  const words = [qz.titre, ...(qz.questions||[]).flatMap(q=>[q.q, ...(q.r||[])])].join(" ").toLowerCase().split(/[^a-zà-ÿœß]+/);
+  const sc = {fr:0,en:0,de:0}; for (const w of words) for (const l in STOP) if (STOP[l].includes(w)) sc[l]++;
+  if (/[äöüß]/.test(words.join(" "))) sc.de += 3; if (/[éèêàç]/.test(words.join(" "))) sc.fr += 3;
+  return Object.entries(sc).sort((a,b)=>b[1]-a[1])[0][1] ? Object.entries(sc).sort((a,b)=>b[1]-a[1])[0][0] : "fr";
+}
 const LIB = (() => {
   let db = null, list = null;
   const open = () => new Promise(res => {
@@ -687,8 +882,9 @@ const LIB = (() => {
       r.onsuccess = () => { db = r.result; res(); }; r.onerror = () => res(); } catch { res(); }
   });
   const tx = (mode, fn) => new Promise((res, rej) => { const t = db.transaction("quiz", mode); const st = t.objectStore("quiz"); const out = fn(st); t.oncomplete = () => res(out?.result); t.onerror = () => rej(t.error); });
-  async function load(){
-    if (list) return list;
+  let loading = null;
+  function load(){ return list ? Promise.resolve(list) : (loading ||= load1()); }
+  async function load1(){
     await open();
     if (db) list = await tx("readonly", st => st.getAll()) || [];
     else { try { list = JSON.parse(localStorage.getItem("quiz-lib")||"[]"); } catch { list = []; } }
@@ -703,6 +899,7 @@ const LIB = (() => {
     // Photo MLP2 plus nette (déc. 2026) : remplace l'ancienne dans le quiz d'origine, une seule fois
     let fixed=false; try { fixed = localStorage.getItem("quiz-fix-mlp2")==="1"; } catch {}
     if (!fixed) { for (const qz of list) { const q = qz.questions?.find(x=>x.q===QUIZ.questions[2].q && x.img); if (q && !qz.id.startsWith("seed-")) { q.img = IMG.mlp2; await save(qz); } } try { localStorage.setItem("quiz-fix-mlp2","1"); } catch {} }
+    for (const qz of list) if (!(qz.langue in I18N)) { qz.langue = detectLang(qz); await save(qz); }
     list.sort((a,b)=>a.titre.localeCompare(b.titre,"fr",{numeric:true}));
     return list;
   }
@@ -758,10 +955,10 @@ async function renderLib(){
   app.innerHTML = `<section class="card lib"><div class="qhead"><h2 style="font-size:clamp(28px,4vw,40px)">${t("myQuiz")}</h2><button id="lnew">${t("newQuiz")}</button></div>
     <p class="muted">${t("libHelp")}</p>
     <p class="err" id="libmsg" hidden></p>${H.busy?`<p class="warn">${t("busy",SALLE)}</p>`:""}<p class="waitp" id="libplayers">${libPlayersHTML()}</p>
-    <div class="qlist">${list.map(q=>`<div class="qitem ${q.id===H.quizId?"cur":""}"><div><b>${esc(q.titre)}</b><span class="muted">${t("qCount",q.questions.length,new Date(q.maj).toLocaleDateString(LOC()))}</span></div>
+    ${(()=>{ const nOther=list.filter(q=>q.langue!==LANG).length; return nOther?`<p class="muted">${t("otherLang",nOther)}</p>`:""; })()}<div class="qlist">${list.filter(q=>q.langue===LANG).map(q=>`<div class="qitem ${q.id===H.quizId?"cur":""}"><div><b>${esc(q.titre)}</b><span class="muted">${t("qCount",q.questions.length,new Date(q.maj).toLocaleDateString(LOC()))}</span></div>
       <div class="row"><button data-act="play" data-id="${q.id}">${t("play")}</button><button class="alt" data-act="edit" data-id="${q.id}">${t("edit")}</button><button class="alt" data-act="dup" data-id="${q.id}">${t("dup")}</button><button class="alt danger" data-act="del" data-id="${q.id}">${t("del")}</button></div></div>`).join("")}</div>
     <div class="row" style="margin-top:18px"><button class="alt" id="lexp">${t("exportAll")}</button><label class="alt btnlike" for="limp">${t("importF")}</label><input type="file" id="limp" accept=".json,application/json" hidden></div></section>`;
-  $("#lnew").addEventListener("click", async () => { const q = {id:LIB.uid(), titre:t("newQuiz"), questions:[{q:"",r:["","","",""],ok:0,img:null}]}; await LIB.save(q); H.editId=q.id; H.view="editor"; renderLib(); });
+  $("#lnew").addEventListener("click", async () => { const q = {id:LIB.uid(), titre:t("newQuiz"), langue:LANG, questions:[{q:"",r:["","","",""],ok:0,img:null}]}; await LIB.save(q); H.editId=q.id; H.view="editor"; renderLib(); });
   app.querySelectorAll("[data-act]").forEach(b => b.addEventListener("click", async () => {
     const q = list.find(x=>x.id===b.dataset.id); if (!q) return;
     if (b.dataset.act==="play") { const e = checkQuiz(q); if (e.length) return alertMsg(t("notReady")+e.join(" ")); useQuiz(q); H.view=null; broadcast(); renderHost(); }
@@ -778,8 +975,8 @@ async function renderLib(){
     try { const d = JSON.parse(await f.text()); const arr = Array.isArray(d?.quiz) ? d.quiz : [];
       let n = 0;
       for (const q of arr) { if (!q || typeof q.titre!=="string" || !Array.isArray(q.questions)) continue;
-        const clean = {id: typeof q.id==="string"&&/^[\w-]{1,40}$/.test(q.id) ? q.id : LIB.uid(), titre:q.titre.slice(0,80), questions:q.questions.filter(x=>x&&typeof x.q==="string"&&Array.isArray(x.r)).slice(0,60).map(x=>({q:x.q.slice(0,300), r:x.r.slice(0,4).map(s=>String(s??"").slice(0,150)).concat(["","","",""]).slice(0,4), ok:Array.isArray(x.ok)?x.ok.filter(n=>Number.isInteger(n)&&n>=0&&n<4):(Number.isInteger(x.ok)&&x.ok>=0&&x.ok<4?x.ok:0), ...(["texte","cases"].includes(x.type)?{type:x.type}:{}), img:typeof x.img==="string"&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(x.img)?x.img:null}))};
-        const old = LIB.list.find(x=>x.id===clean.id); if (old) Object.assign(old, clean), await LIB.save(old); else await LIB.save(clean); n++; }
+        const clean = {id: typeof q.id==="string"&&/^[\w-]{1,40}$/.test(q.id) ? q.id : LIB.uid(), titre:q.titre.slice(0,80), ...(q.langue in I18N?{langue:q.langue}:{}), questions:q.questions.filter(x=>x&&typeof x.q==="string"&&Array.isArray(x.r)).slice(0,60).map(x=>({q:x.q.slice(0,300), r:x.r.slice(0,4).map(s=>String(s??"").slice(0,150)).concat(["","","",""]).slice(0,4), ok:Array.isArray(x.ok)?x.ok.filter(n=>Number.isInteger(n)&&n>=0&&n<4):(Number.isInteger(x.ok)&&x.ok>=0&&x.ok<4?x.ok:0), ...(["texte","cases"].includes(x.type)?{type:x.type}:{}), img:typeof x.img==="string"&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(x.img)?x.img:null}))};
+        if (!clean.langue) clean.langue = detectLang(clean); const old = LIB.list.find(x=>x.id===clean.id); if (old) Object.assign(old, clean), await LIB.save(old); else await LIB.save(clean); n++; }
       renderLib(); setTimeout(()=>alertMsg(t("restored",n)), 50);
     } catch { alertMsg(t("badFile")); }
   });
@@ -790,19 +987,20 @@ function renderEditor(){
   const qz = LIB.list.find(q=>q.id===H.editId); if (!qz) { H.view="library"; return renderLib(); }
   const saveSoon = () => { clearTimeout(edTimer); edTimer = setTimeout(()=>{ LIB.save(qz); const s=$("#edsaved"); if(s) s.textContent=t("saved"); }, 400); const s=$("#edsaved"); if(s) s.textContent=t("saving"); };
   app.innerHTML = `<section class="card ed"><div class="qhead"><button class="alt" id="edback">${t("back")}</button><span class="muted" id="edsaved">${t("saved")}</span></div>
-    <label for="edtitle" style="margin-top:14px">${t("quizTitle")}</label><input id="edtitle" maxlength="80" value="${esc(qz.titre)}">
+    <label for="edtitle" style="margin-top:14px">${t("quizTitle")}</label><input id="edtitle" maxlength="80" value="${esc(qz.titre)}"><div class="row" style="margin-top:10px"><label for="edlang" style="margin:0">${t("quizLang")}</label><select id="edlang">${Object.entries(LANGS).map(([k,v])=>`<option value="${k}" ${qz.langue===k?"selected":""}>${v}</option>`).join("")}</select></div>
     <div id="edqs">${qz.questions.map((q,i)=>`<div class="qed" data-k="${i}">
       <div class="qhead"><h3>${t("qOf",i+1,qz.questions.length)}</h3><div class="row"><button class="alt sm" data-mv="-1" ${i?"":"disabled"} aria-label="${t("up")}">↑</button><button class="alt sm" data-mv="1" ${i<qz.questions.length-1?"":"disabled"} aria-label="${t("down")}">↓</button><button class="alt sm danger" data-rm>${t("del")}</button></div></div>
       <textarea data-f="q" rows="2" maxlength="300" placeholder="${t("qTextPh")}">${esc(q.q)}</textarea>
-      <div class="edimg">${q.img?`<img src="${q.img}" alt="">`:""}<label class="alt btnlike sm">${q.img?t("changeImg"):t("addImg")}<input type="file" accept="image/*" data-img hidden></label>${q.img?`<button class="alt sm" data-noimg>${t("removeImg")}</button>`:""}</div>
+      <div class="edimg">${q.img?`<img src="${q.img}" alt="">`:""}<label class="alt btnlike sm">${q.img?t("changeImg"):t("addImg")}<input type="file" accept="image/*" data-img hidden></label><button class="alt sm" data-sug>${t("suggestImg")}</button>${q.img?`<button class="alt sm" data-noimg>${t("removeImg")}</button>`:""}</div>${H.sugOpen===i?(()=>{ const r=ILL.rank(q), all=H.sugAll; return `<div class="sugbox"><p class="muted sm">${t("sugHelp")}</p><div class="suggrid">${(all?r:r.slice(0,12)).map(n=>`<button type="button" class="sugi" data-pick="${n}"><img src="${ILL.url(n)}" alt=""></button>`).join("")}</div><div class="row" style="margin-top:8px">${all?"":`<button type="button" class="alt sm" data-sugall>${t("sugAll",ILL.n)}</button>`}<button type="button" class="alt sm" data-sugclose>${t("close")}</button></div></div>`; })():""}
       <div class="row typ"><button type="button" class="sm ${!isTxt(q)&&!isCases(q)?"":"alt"}" data-type="choix">${t("typeChoice")}</button><button type="button" class="sm ${isCases(q)?"":"alt"}" data-type="cases">${t("typeCases")}</button><button type="button" class="sm ${isTxt(q)?"":"alt"}" data-type="texte">${t("typeText")}</button></div>
       ${isTxt(q) ? `<div class="edans">${[0,1,2,3].map(j=>`<label class="eda txt"><input type="text" data-r="${j}" maxlength="150" value="${esc(q.r[j]||"")}" placeholder="${j?t("altPh"):t("expectPh")}" style="text-transform:uppercase"></label>`).join("")}</div>
       <p class="muted sm">${t("txtHelp")}</p>`
       : `<div class="edans">${[0,1,2,3].map(j=>`<label class="eda a${j}"><input type="checkbox" data-ok="${j}" ${okList(q).includes(j)?"checked":""} aria-label="${t("okAria",L[j])}">${SH[j]}<input type="text" data-r="${j}" maxlength="150" value="${esc(q.r[j]||"")}" placeholder="${t("rPh",L[j],j>1)}"></label>`).join("")}</div>
       <p class="muted sm">${isCases(q)?t("casesHelp"):t("choiceHelp")}</p>`}</div>`).join("")}</div>
     <div class="row" style="margin-top:16px"><button id="edadd">${t("addQ")}</button><button class="alt" id="edtest">${t("testQuiz")}</button></div><p class="err" id="ederr" hidden></p></section>`;
-  $("#edback").addEventListener("click", () => { clearTimeout(edTimer); LIB.save(qz); H.view="library"; renderLib(); });
+  $("#edback").addEventListener("click", () => { clearTimeout(edTimer); H.sugOpen=null; LIB.save(qz); H.view="library"; renderLib(); });
   $("#edtitle").addEventListener("input", e => { qz.titre = e.target.value.slice(0,80); saveSoon(); });
+  $("#edlang").addEventListener("change", e => { qz.langue = e.target.value; saveSoon(); });
   $("#edadd").addEventListener("click", () => { qz.questions.push({q:"",r:["","","",""],ok:0,img:null}); LIB.save(qz); renderEditor(); app.querySelector(".qed:last-child textarea")?.focus(); });
   $("#edtest").addEventListener("click", () => { const e = checkQuiz(qz); if (e.length) { const m=$("#ederr"); m.textContent=e.join(" "); m.hidden=false; return; } useQuiz(qz); H.view=null; startSolo(); });
   const box = $("#edqs");
@@ -812,9 +1010,14 @@ function renderEditor(){
     if (e.target.dataset.ok!=null) { const sel=[...card.querySelectorAll("[data-ok]:checked")].map(x=>+x.dataset.ok); q.ok = sel.length===1 ? sel[0] : sel; saveSoon(); }
     if (e.target.dataset.img!=null && e.target.files[0]) { try { q.img = await imgToData(e.target.files[0]); await LIB.save(qz); renderEditor(); } catch { const m=$("#ederr"); m.textContent=t("imgErr"); m.hidden=false; } } });
   box.addEventListener("click", async e => { const b = e.target.closest("button"); if (!b) return; const card = b.closest(".qed"); const k = +card.dataset.k;
+    if (b.dataset.mv || b.dataset.rm!=null) H.sugOpen=null;
     if (b.dataset.mv) { const t = k + +b.dataset.mv; [qz.questions[k], qz.questions[t]] = [qz.questions[t], qz.questions[k]]; }
     else if (b.dataset.rm!=null) { if (!b.dataset.sure) { b.dataset.sure="1"; b.textContent=t("confirm"); return; } qz.questions.splice(k,1); }
     else if (b.dataset.noimg!=null) qz.questions[k].img = null;
+    else if (b.dataset.sug!=null) { H.sugOpen = H.sugOpen===k ? null : k; H.sugAll=false; return renderEditor(); }
+    else if (b.dataset.sugall!=null) { H.sugAll=true; return renderEditor(); }
+    else if (b.dataset.sugclose!=null) { H.sugOpen=null; return renderEditor(); }
+    else if (b.dataset.pick!=null) { try { qz.questions[k].img = await ILL.toData(+b.dataset.pick); } catch { const m=$("#ederr"); m.textContent=t("imgErr"); m.hidden=false; return; } H.sugOpen=null; }
     else if (b.dataset.type) { const q=qz.questions[k], want=b.dataset.type, cur=isTxt(q)?"texte":isCases(q)?"cases":"choix"; if (want===cur) return; if ((want==="texte")!==(cur==="texte")) [q.r, q.rAutre] = [q.rAutre||["","","",""], q.r]; if (want==="choix") delete q.type; else q.type=want; }
     else return;
     await LIB.save(qz); renderEditor(); });
@@ -835,7 +1038,7 @@ function renderHost() {
   const nb = S.players.length;
   let body = "";
   if (S.phase==="lobby") {
-    body = heroHTML(`<div class="card"><h3 style="font-size:24px">${t("youHost")}</h3>${H.busy?`<p class="warn">${t("busy",SALLE)}</p>`:""}<div class="row" style="margin-bottom:12px"><label for="salle" style="margin:0">${t("roomLbl")}</label><select id="salle">${[1,2,3,4,5].map(n=>`<option value="${n}" ${n===SALLE?"selected":""}>${t("room",n)}</option>`).join("")}</select><span class="muted">${t("roomHelp")}</span></div><label for="plink">${t("linkLbl")}</label><div class="link"><input id="plink" value="${esc(linkFor())}" placeholder="${t("linkPh")}"><button class="alt" type="button" id="cp">${t("copy")}</button></div><p class="muted">${t("projectHelp")}</p><p>${t("nPlayers",nb)}</p><div class="players">${S.players.map(chip).join("")}</div><div class="row" style="margin-top:16px"><label for="dur" style="margin:0">${t("timePerQ")}</label><select id="dur">${DUREES.map(d=>`<option value="${d}" ${d*1000===DUR?"selected":""}>${t("secs",d)}</option>`).join("")}</select></div><label class="chk"><input type="checkbox" id="dbl" ${DOUBLE?"checked":""}> ${t("dblOpt")}</label><div class="row" style="margin-top:16px"><button id="go" ${nb?"":"disabled"}>${t("launch")}</button><button class="alt" id="solo">${t("testAlone")}</button><button class="alt" id="chq">${t("changeQuiz")}</button></div></div>`);
+    body = heroHTML(`<div class="card"><h3 style="font-size:24px">${t("youHost")}</h3>${H.busy?`<p class="warn">${t("busy",SALLE)}</p>`:""}<div class="row" style="margin-bottom:12px"><label for="salle" style="margin:0">${t("roomLbl")}</label><select id="salle">${[1,2,3,4,5].map(n=>`<option value="${n}" ${n===SALLE?"selected":""}>${t("room",n)}</option>`).join("")}</select><span class="muted">${t("roomHelp")}</span></div><label for="plink">${t("linkLbl")}</label><div class="link"><input id="plink" value="${esc(linkFor())}" placeholder="${t("linkPh")}"><button class="alt" type="button" id="cp">${t("copy")}</button></div><p class="muted">${t("projectHelp")}</p><p>${t("nPlayers",nb)}</p>${nb?stageHTML(`<div class="dfloor">${S.players.slice(0,30).map(p=>`<div class="fd">${dancerHTML(p.av||[0,0])}<span>${esc(p.name)}</span></div>`).join("")}</div>${nb>30?`<div class="players">${S.players.slice(30).map(chip).join("")}</div>`:""}`, true):""}<div class="row" style="margin-top:16px"><label for="dur" style="margin:0">${t("timePerQ")}</label><select id="dur">${DUREES.map(d=>`<option value="${d}" ${d*1000===DUR?"selected":""}>${t("secs",d)}</option>`).join("")}</select></div><label class="chk"><input type="checkbox" id="dbl" ${DOUBLE?"checked":""}> ${t("dblOpt")}</label><div class="row" style="margin-top:16px"><button id="go" ${nb?"":"disabled"}>${t("launch")}</button><button class="alt" id="solo">${t("testAlone")}</button><button class="alt" id="chq">${t("changeQuiz")}</button></div></div>`);
   } else if (S.phase==="countdown") {
     body = cdHTML(S.left);
   } else if (S.phase==="question") {
@@ -1023,7 +1226,7 @@ function makeRoom(host){
       }
       const prevQ = S.qi, prevPhase = S.phase;
       S = {phase:["lobby","countdown","question","reveal","board","end"].includes(d.phase)?d.phase:"lobby", qi:Number.isInteger(d.qi)?Math.min(Math.max(d.qi,-1),N-1):-1, left:+d.left||0,
-           players:Array.isArray(d.players)?d.players.filter(p=>p&&typeof p.name==="string").map(p=>({peer:String(p.peer),name:p.name.slice(0,16),av:AV.ok(p.av)?p.av:[0,0],good:Number.isInteger(p.good)?p.good:null,score:+p.score||0,last:p.last&&{ok:!!p.last.ok,pts:+p.last.pts||0,t:Number.isFinite(p.last.t)?Math.round(p.last.t*10)/10:null}})):[],
+           players:Array.isArray(d.players)?d.players.filter(p=>p&&typeof p.name==="string").map(p=>({peer:String(p.peer),name:p.name.slice(0,16),av:AV.ok(p.av)?p.av:[0,0],good:Number.isInteger(p.good)?p.good:null,score:+p.score||0,up:Number.isInteger(p.up)&&p.up>0&&p.up<100?p.up:0,last:p.last&&{ok:!!p.last.ok,pts:+p.last.pts||0,t:Number.isFinite(p.last.t)?Math.round(p.last.t*10)/10:null}})):[],
            counts:Array.isArray(d.counts)?d.counts.map(n=>+n||0):[0,0,0,0], answered:+d.answered||0, correct:Array.isArray(d.correct)?d.correct.filter(Number.isInteger).slice(0,4):(Number.isInteger(d.correct)?[d.correct]:null)};
       if (!IS_HOST) DOUBLE = d.dbl===true;
       let langChanged = false;
