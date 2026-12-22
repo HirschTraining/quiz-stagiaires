@@ -189,10 +189,35 @@ p.sm{font-size:13px;margin:6px 0 0}
 .qitem>div.urow{display:flex;flex:1;min-width:280px;flex-wrap:nowrap;align-items:center}.urow input{flex:1;min-width:120px;width:auto}.urow .muted{white-space:nowrap}
 #unew input{width:auto}.warn .danger{background:#fff}.warn select{width:auto}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ===== Habillage bleu nuit / pétrole / vert vif (déc. 2026) ===== */
+:root{--bg:#021d2e;--lime:#93d500;--navy:#021d2e;--panel:light-dark(#ffffff,#0b2a3b);--ink:light-dark(#0a2433,#eaf6f8);--sub:light-dark(#4d6a77,#9fc1cc);--line:light-dark(#d7e5ea,#1d4a5c)}
+html{background:#021d2e}
+body{background:linear-gradient(180deg,#011b2b 0%,#022233 42%,#03384a 72%,#005d6e 100%) fixed;position:relative;isolation:isolate}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1920 1080' preserveAspectRatio='xMaxYMid slice'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2393d500'/%3E%3Cstop offset='.55' stop-color='%2393d500' stop-opacity='.55'/%3E%3Cstop offset='1' stop-color='%2393d500' stop-opacity='0'/%3E%3C/linearGradient%3E%3ClinearGradient id='b' x1='1' y1='1' x2='0' y2='0'%3E%3Cstop offset='0' stop-color='%2393d500'/%3E%3Cstop offset='.55' stop-color='%2393d500' stop-opacity='.55'/%3E%3Cstop offset='1' stop-color='%2393d500' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M1420 -20 L1475 -20 L1690 200 L1660 240 Z' fill='url(%23a)'/%3E%3Cpath d='M1900 -20 L1960 -20 L1960 60 L1235 1100 L1175 1100 Z' fill='%2393d500'/%3E%3Cpath d='M1570 760 L1600 735 L1960 1050 L1960 1100 L1920 1100 Z' fill='url(%23b)'/%3E%3C/svg%3E") right center/auto 100% no-repeat;opacity:.9}
+@media(max-width:760px){body::before{opacity:.35}}
+header h1{letter-spacing:.01em}.brand{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.brand img{height:40px;width:auto;display:block}.brand img+h1{padding-left:16px;border-left:2px solid #93d50088}@media(max-width:560px){.brand img{height:30px}.brand img+h1{font-size:22px;padding-left:12px}}
+.pill{background:#ffffff14}.pill.ok{background:#93d50026;color:#c9f27a}
+button{background:var(--lime);color:var(--navy)}
+button:focus-visible,input:focus-visible{outline-color:var(--lime)}
+.card{box-shadow:0 18px 40px #0007}
+.hero p{color:#cfe4ea}.hero .card p{color:var(--sub)}.hero .card p b{color:var(--ink)}
+.bar i{background:var(--lime)}
+.multi{background:var(--lime);color:var(--navy)}
+.board .r{background:light-dark(#eef5f7,#0f3446)}.board .r.me,.qitem.cur{outline-color:var(--lime)}
+.players span{background:light-dark(#e8f2f4,#0f3446)}
+.tabs button.on{background:var(--navy)}
+.cdn{color:var(--lime)}
+.lib .qitem{background:light-dark(#eef5f7,#0f3446)}
+.ucard{background:linear-gradient(160deg,#032a3c 0%,#04475a 70%,#00687a 100%);position:relative;overflow:hidden}
+.ucard::after{content:"";position:absolute;width:14px;height:180%;right:18%;top:-40%;background:var(--lime);transform:rotate(35deg);opacity:.9}
+.ucard>*{position:relative;z-index:1}.ucard .muted{color:#bfe0e8}
+.ucard:hover,.ucard:focus-visible{box-shadow:0 16px 30px #0009,0 0 0 3px var(--lime)}
+.warn .sm:not(.alt){background:#fff}
 </style>
 </head>
 <body>
-<header><h1>Quiz des stagiaires</h1><div class="row"><select id="langsel" class="hidden"><option value="fr">Français</option><option value="en">English</option><option value="de">Deutsch</option></select><button id="params" class="alt hidden" type="button">Paramètres</button><button id="snd" class="alt" type="button">Activer le son</button><span id="conn" class="pill">Connexion…</span></div></header>
+<header><div class="brand"><h1>Quiz des stagiaires</h1></div><div class="row"><select id="langsel" class="hidden"><option value="fr">Français</option><option value="en">English</option><option value="de">Deutsch</option></select><button id="params" class="alt hidden" type="button">Paramètres</button><button id="snd" class="alt" type="button">Activer le son</button><span id="conn" class="pill">Connexion…</span></div></header>
 <main id="app" class="stage"></main>
 
 <script>
@@ -1124,7 +1149,7 @@ function renderHost() {
   const nb = S.players.length;
   let body = "";
   if (S.phase==="lobby") {
-    body = heroHTML(`<div class="card"><h3 style="font-size:24px">${t("youHost")}</h3>${H.busy?`<p class="warn">${t("busy",SALLE)}</p>`:""}<div class="row" style="margin-bottom:12px"><label for="salle" style="margin:0">${t("roomLbl")}</label><select id="salle">${[1,2,3,4,5].map(n=>`<option value="${n}" ${n===SALLE?"selected":""}>${t("room",n)}</option>`).join("")}</select><span class="muted">${t("roomHelp")}</span></div><label for="plink">${t("linkLbl")}</label><div class="link"><input id="plink" value="${esc(linkFor())}" placeholder="${t("linkPh")}"><button class="alt" type="button" id="cp">${t("copy")}</button></div><p class="muted">${t("projectHelp")}</p><p>${t("nPlayers",nb)}</p>${nb?stageHTML(`<div class="dfloor">${S.players.slice(0,30).map(p=>`<div class="fd">${dancerHTML(p.av||[0,0],"",null,p.peer)}<span>${esc(p.name)}</span></div>`).join("")}</div>${nb>30?`<div class="players">${S.players.slice(30).map(chip).join("")}</div>`:""}`, true):""}<div class="row" style="margin-top:16px"><label for="dur" style="margin:0">${t("timePerQ")}</label><select id="dur">${DUREES.map(d=>`<option value="${d}" ${d*1000===DUR?"selected":""}>${t("secs",d)}</option>`).join("")}</select></div><label class="chk"><input type="checkbox" id="dbl" ${DOUBLE?"checked":""}> ${t("dblOpt")}</label><div class="row" style="margin-top:16px"><button id="go" ${nb?"":"disabled"}>${t("launch")}</button><button class="alt" id="solo">${t("testAlone")}</button><button class="alt" id="chq">${t("changeQuiz")}</button></div></div>`);
+    body = heroHTML(`<div class="card"><h3 style="font-size:24px">${t("youHost")}</h3>${H.busy?`<p class="warn">${t("busy",SALLE)}</p>`:""}<div class="row" style="margin-bottom:12px"><label for="salle" style="margin:0">${t("roomLbl")}</label><select id="salle">${[1,2,3,4,5].map(n=>`<option value="${n}" ${n===SALLE?"selected":""}>${t("room",n)}</option>`).join("")}</select></div><label for="plink">${t("linkLbl")}</label><div class="link"><input id="plink" value="${esc(linkFor())}" placeholder="${t("linkPh")}"><button class="alt" type="button" id="cp">${t("copy")}</button></div><p>${t("nPlayers",nb)}</p>${nb?stageHTML(`<div class="dfloor">${S.players.slice(0,30).map(p=>`<div class="fd">${dancerHTML(p.av||[0,0],"",null,p.peer)}<span>${esc(p.name)}</span></div>`).join("")}</div>${nb>30?`<div class="players">${S.players.slice(30).map(chip).join("")}</div>`:""}`, true):""}<div class="row" style="margin-top:16px"><label for="dur" style="margin:0">${t("timePerQ")}</label><select id="dur">${DUREES.map(d=>`<option value="${d}" ${d*1000===DUR?"selected":""}>${t("secs",d)}</option>`).join("")}</select></div><label class="chk"><input type="checkbox" id="dbl" ${DOUBLE?"checked":""}> ${t("dblOpt")}</label><div class="row" style="margin-top:16px"><button id="go" ${nb?"":"disabled"}>${t("launch")}</button><button class="alt" id="solo">${t("testAlone")}</button><button class="alt" id="chq">${t("changeQuiz")}</button></div></div>`);
   } else if (S.phase==="countdown") {
     body = cdHTML(S.left);
   } else if (S.phase==="question") {
