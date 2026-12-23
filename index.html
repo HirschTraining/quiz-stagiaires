@@ -193,7 +193,9 @@ p.sm{font-size:13px;margin:6px 0 0}
 
 /* Écran d'attente formateur : titre en haut, réglages à gauche, piste à droite */
 .hlobby{display:grid;gap:22px}
-.hltop{text-align:center;padding:4px 0 2px}.hltop h2{font-size:clamp(34px,5vw,58px);color:#fff}
+.hltop{text-align:center;padding:4px 0 2px;display:grid;grid-template-columns:200px minmax(0,1fr) 200px;gap:20px;align-items:center}.hltxt{grid-column:2}
+.qrbox{grid-column:3;margin:0;background:#fff;border-radius:18px;padding:10px 10px 8px;box-shadow:0 0 0 4px #93d500,0 14px 30px #0008;justify-self:end;width:190px}.qrbox svg{display:block;width:100%;height:auto}.qrbox figcaption{color:#021d2e;font-weight:800;font-size:14px;line-height:1.2;margin-top:4px}
+@media(max-width:900px){.hltop{grid-template-columns:minmax(0,1fr) 160px}.hltxt{grid-column:1}.qrbox{grid-column:2;width:160px}}.hltop h2{font-size:clamp(34px,5vw,58px);color:#fff}
 .hltop p{font-size:clamp(19px,2.2vw,24px);font-weight:700;color:#dff1f4;margin:10px auto 0;max-width:62ch}
 .hlgrid{display:grid;grid-template-columns:minmax(300px,420px) minmax(0,1fr);gap:24px;align-items:start}
 @media(max-width:820px){.hlgrid{grid-template-columns:minmax(0,1fr)}}
@@ -254,7 +256,7 @@ fr:{
  nobody:"Personne", ansAria:(l,t)=>`Réponse ${l} : ${t}`, ansPh:"TA RÉPONSE", ansPhAria:"Ta réponse (en majuscules)", validate:"Valider",
  qOf:(i,n)=>`Question ${i} / ${n}`, dblBadge:"Dernière question : points doublés !", pts:"pts", noAnsSmall:"pas de réponse", zeroPt:"0 pt", noPlayers:"Aucun joueur pour l'instant.",
  getReady:"Préparez-vous !", cdInfo:(n,s,d)=>`${n} questions · ${s} s chacune${d?" · dernière question à points doublés":""}`,
- heroInfo:(n,s)=>`${n} questions, ${s} secondes chacune. `, waitPlayers:"En attente des stagiaires…", rules:"Bonne réponse : de 50 à 100 points selon ta rapidité. Mauvaise réponse : 0 point.",
+ heroInfo:(n,s)=>`${n} questions, ${s} secondes chacune. `, waitPlayers:"En attente des stagiaires…", scanMe:"Scanne pour jouer avec ton téléphone", rules:"Bonne réponse : de 50 à 100 points selon ta rapidité. Mauvaise réponse : 0 point.",
  tabChar:"Personnage", tabAcc:"Accessoire", firstName:"Ton prénom", namePh:"Ex. Camille", avatar:"Ton avatar", join:"Rejoindre la partie", practice:"S'entraîner seul", joining:"Connexion à la salle en cours…",
  inRoom:"Et voilà, tu es dans la salle ! Ton prénom s'affiche sur l'écran du formateur. La partie démarre dès qu'il la lance.", rename:"Changer de prénom ou d'avatar",
  sentTxt:v=>`Réponse envoyée : <b>${v}</b>. Attends la fin du temps…`, sent:"Réponse envoyée, attends la fin du temps…", validSel:"Valider ma sélection",
@@ -295,7 +297,7 @@ en:{
  nobody:"Nobody", ansAria:(l,t)=>`Answer ${l}: ${t}`, ansPh:"YOUR ANSWER", ansPhAria:"Your answer (capital letters)", validate:"Submit",
  qOf:(i,n)=>`Question ${i} / ${n}`, dblBadge:"Last question: double points!", pts:"pts", noAnsSmall:"no answer", zeroPt:"0 pts", noPlayers:"No players yet.",
  getReady:"Get ready!", cdInfo:(n,s,d)=>`${n} questions · ${s} s each${d?" · last question scores double":""}`,
- heroInfo:(n,s)=>`${n} questions, ${s} seconds each. `, waitPlayers:"Waiting for trainees…", rules:"Correct answer: 50 to 100 points depending on your speed. Wrong answer: 0 points.",
+ heroInfo:(n,s)=>`${n} questions, ${s} seconds each. `, waitPlayers:"Waiting for trainees…", scanMe:"Scan to play on your phone", rules:"Correct answer: 50 to 100 points depending on your speed. Wrong answer: 0 points.",
  tabChar:"Character", tabAcc:"Accessory", firstName:"Your first name", namePh:"e.g. Alex", avatar:"Your avatar", join:"Join the game", practice:"Practise alone", joining:"Connecting to the room…",
  inRoom:"You're in the room! Your name appears on the trainer's screen. The game starts as soon as the trainer launches it.", rename:"Change name or avatar",
  sentTxt:v=>`Answer sent: <b>${v}</b>. Wait until time runs out…`, sent:"Answer sent, wait until time runs out…", validSel:"Submit my selection",
@@ -336,7 +338,7 @@ de:{
  nobody:"Niemand", ansAria:(l,t)=>`Antwort ${l}: ${t}`, ansPh:"DEINE ANTWORT", ansPhAria:"Deine Antwort (Großbuchstaben)", validate:"Senden",
  qOf:(i,n)=>`Frage ${i} / ${n}`, dblBadge:"Letzte Frage: doppelte Punkte!", pts:"Pkt.", noAnsSmall:"keine Antwort", zeroPt:"0 Pkt.", noPlayers:"Noch keine Spieler.",
  getReady:"Macht euch bereit!", cdInfo:(n,s,d)=>`${n} Fragen · je ${s} s${d?" · letzte Frage zählt doppelt":""}`,
- heroInfo:(n,s)=>`${n} Fragen, je ${s} Sekunden. `, waitPlayers:"Warten auf die Teilnehmer…", rules:"Richtige Antwort: 50 bis 100 Punkte, je nach Schnelligkeit. Falsche Antwort: 0 Punkte.",
+ heroInfo:(n,s)=>`${n} Fragen, je ${s} Sekunden. `, waitPlayers:"Warten auf die Teilnehmer…", scanMe:"Scannen und mit dem Handy spielen", rules:"Richtige Antwort: 50 bis 100 Punkte, je nach Schnelligkeit. Falsche Antwort: 0 Punkte.",
  tabChar:"Figur", tabAcc:"Zubehör", firstName:"Dein Vorname", namePh:"z. B. Lena", avatar:"Dein Avatar", join:"Dem Spiel beitreten", practice:"Allein üben", joining:"Verbindung zum Raum…",
  inRoom:"Geschafft, du bist im Raum! Dein Name erscheint auf dem Bildschirm des Trainers. Das Spiel beginnt, sobald es gestartet wird.", rename:"Name oder Avatar ändern",
  sentTxt:v=>`Antwort gesendet: <b>${v}</b>. Warte, bis die Zeit abgelaufen ist…`, sent:"Antwort gesendet, warte, bis die Zeit abgelaufen ist…", validSel:"Auswahl bestätigen",
@@ -835,6 +837,13 @@ function reveal() {
   S.phase="reveal"; H.revAt=Date.now(); S.correct=okList(q); M.reveal(); broadcast(); renderHost();
 }
 function linkFor(){ const u=playerUrl(); if(!u) return ""; return u.replace(/[?#].*$/,""); }
+function qrSVG(text){
+  if (!text || typeof qrcode!=="function") return "";
+  try { const q=qrcode(0,"M"); q.addData(text); q.make(); const n=q.getModuleCount(), m=4; let d="";
+    for (let r=0;r<n;r++) for (let c=0;c<n;c++) if (q.isDark(r,c)) d+=`M${c+m} ${r+m}h1v1h-1z`;
+    return `<svg viewBox="0 0 ${n+2*m} ${n+2*m}" shape-rendering="crispEdges" role="img" aria-label="QR code"><rect width="100%" height="100%" fill="#fff"/><path d="${d}" fill="#021d2e"/></svg>`;
+  } catch { return ""; }
+}
 function playerUrl(){ try{ const v=localStorage.getItem("quiz-lien"); if(v) return v; }catch{} return PLAYER_URL==="LIEN-JOUEURS"?"":PLAYER_URL; }
 function showBoard(){ if(S.phase!=="reveal") return; S.phase="board"; broadcast(); renderHost(); }
 
@@ -1170,7 +1179,7 @@ function renderHost() {
   const nb = S.players.length;
   let body = "";
   if (S.phase==="lobby") {
-    body = `<section class="hlobby"><div class="hltop"><h2>${esc(QUIZ.titre)}</h2><p>${N?t("heroInfo",N,DUR/1000):""} ${t("rules")}</p></div><div class="hlgrid"><div class="card hlset"><h3 style="font-size:24px">${t("youHost")}</h3>${H.busy?`<p class="warn">${t("busy",SALLE)}</p>`:""}<div class="row" style="margin-bottom:12px"><label for="salle" style="margin:0">${t("roomLbl")}</label><select id="salle">${[1,2,3,4,5].map(n=>`<option value="${n}" ${n===SALLE?"selected":""}>${t("room",n)}</option>`).join("")}</select></div><label for="plink">${t("linkLbl")}</label><div class="link"><input id="plink" value="${esc(linkFor())}" placeholder="${t("linkPh")}"><button class="alt" type="button" id="cp">${t("copy")}</button></div><div class="row" style="margin-top:16px"><label for="dur" style="margin:0">${t("timePerQ")}</label><select id="dur">${DUREES.map(d=>`<option value="${d}" ${d*1000===DUR?"selected":""}>${t("secs",d)}</option>`).join("")}</select></div><label class="chk"><input type="checkbox" id="dbl" ${DOUBLE?"checked":""}> ${t("dblOpt")}</label><label class="chk"><input type="checkbox" id="chg" ${CHG?"checked":""}> ${t("chgOpt")}</label><div class="row" style="margin-top:16px"><button id="go" ${nb?"":"disabled"}>${t("launch")}</button><button class="alt" id="solo">${t("testAlone")}</button><button class="alt" id="chq">${t("changeQuiz")}</button></div></div><div class="hlplay"><p>${t("nPlayers",nb)}</p>${nb?stageHTML(`<div class="dfloor">${S.players.slice(0,30).map(p=>`<div class="fd">${dancerHTML(p.av||[0,0],"",null,p.peer)}<span>${esc(p.name)}</span></div>`).join("")}</div>${nb>30?`<div class="players">${S.players.slice(30).map(chip).join("")}</div>`:""}`, true):stageHTML(`<p class="hlwait">${t("waitPlayers")}</p>`, true)}</div></div></section>`;
+    body = `<section class="hlobby"><div class="hltop"><div class="hltxt"><h2>${esc(QUIZ.titre)}</h2><p>${N?t("heroInfo",N,DUR/1000):""} ${t("rules")}</p></div><figure class="qrbox" id="qrbox" ${linkFor()?"":"hidden"}>${qrSVG(linkFor())}<figcaption>${t("scanMe")}</figcaption></figure></div><div class="hlgrid"><div class="card hlset"><h3 style="font-size:24px">${t("youHost")}</h3>${H.busy?`<p class="warn">${t("busy",SALLE)}</p>`:""}<div class="row" style="margin-bottom:12px"><label for="salle" style="margin:0">${t("roomLbl")}</label><select id="salle">${[1,2,3,4,5].map(n=>`<option value="${n}" ${n===SALLE?"selected":""}>${t("room",n)}</option>`).join("")}</select></div><label for="plink">${t("linkLbl")}</label><div class="link"><input id="plink" value="${esc(linkFor())}" placeholder="${t("linkPh")}"><button class="alt" type="button" id="cp">${t("copy")}</button></div><div class="row" style="margin-top:16px"><label for="dur" style="margin:0">${t("timePerQ")}</label><select id="dur">${DUREES.map(d=>`<option value="${d}" ${d*1000===DUR?"selected":""}>${t("secs",d)}</option>`).join("")}</select></div><label class="chk"><input type="checkbox" id="dbl" ${DOUBLE?"checked":""}> ${t("dblOpt")}</label><label class="chk"><input type="checkbox" id="chg" ${CHG?"checked":""}> ${t("chgOpt")}</label><div class="row" style="margin-top:16px"><button id="go" ${nb?"":"disabled"}>${t("launch")}</button><button class="alt" id="solo">${t("testAlone")}</button><button class="alt" id="chq">${t("changeQuiz")}</button></div></div><div class="hlplay"><p>${t("nPlayers",nb)}</p>${nb?stageHTML(`<div class="dfloor">${S.players.slice(0,30).map(p=>`<div class="fd">${dancerHTML(p.av||[0,0],"",null,p.peer)}<span>${esc(p.name)}</span></div>`).join("")}</div>${nb>30?`<div class="players">${S.players.slice(30).map(chip).join("")}</div>`:""}`, true):stageHTML(`<p class="hlwait">${t("waitPlayers")}</p>`, true)}</div></div></section>`;
   } else if (S.phase==="countdown") {
     body = cdHTML(S.left);
   } else if (S.phase==="question") {
@@ -1187,7 +1196,7 @@ function renderHost() {
   app.innerHTML = body;
   $("#go")?.addEventListener("click",()=>{ M.enable(); sndLabel(); H.scores={}; H.answers={}; H.good={}; H.cdEnd=Date.now()+CD; S.phase="countdown"; S.qi=-1; lastBeep=null; broadcast(); renderHost(); });
   $("#dur")?.addEventListener("change",e=>{ DUR=+e.target.value*1000; try{localStorage.setItem("quiz-duree",e.target.value)}catch{} broadcast(); renderHost(); });
-  $("#plink")?.addEventListener("input",e=>{ try{localStorage.setItem("quiz-lien",e.target.value.trim().replace(/[?#].*$/,""))}catch{} });
+  $("#plink")?.addEventListener("input",e=>{ try{localStorage.setItem("quiz-lien",e.target.value.trim().replace(/[?#].*$/,""))}catch{} const b=$("#qrbox"); if (b) { const u=linkFor(); b.hidden=!u; b.innerHTML=qrSVG(u)+`<figcaption>${t("scanMe")}</figcaption>`; } });
   $("#dbl")?.addEventListener("change",e=>{ DOUBLE=e.target.checked; try{localStorage.setItem("quiz-double",DOUBLE?"1":"0")}catch{} broadcast(); });
   $("#chg")?.addEventListener("change",e=>{ CHG=e.target.checked; try{localStorage.setItem("quiz-change",CHG?"1":"0")}catch{} broadcast(); });
   $("#salle")?.addEventListener("change",e=>{ const q=new URLSearchParams(location.search); q.set("salle",e.target.value); location.search=q.toString(); });
