@@ -704,6 +704,7 @@ const M = (() => {
   let ctx=null, out=null, mode="off", step=0, next=0, timer=null, noise=null, on=false;
   const hz = n => 440*2**((n-69)/12);
   function init(){
+    if (!IS_HOST) return false; // stagiaires : pas de musique ni de bruitages, seulement les voix des personnages
     if (ctx) return true;
     const AC = window.AudioContext||window.webkitAudioContext; if(!AC) return false;
     ctx = new AC(); out = ctx.createGain(); out.gain.value = .5;
@@ -1273,6 +1274,7 @@ setInterval(()=>{
 },250);
 
 document.addEventListener("input", e => { if (e.target.id==="txtv") { const el=e.target, p=el.selectionStart; el.value=el.value.toUpperCase(); try{el.setSelectionRange(p,p)}catch{} } });
+if (!IS_HOST) $("#snd").classList.add("hidden");
 $("#snd").addEventListener("click",()=>{ M.toggle(); sndLabel(); syncMusic(); });
 function stopGame(){ H.scores={}; H.answers={}; H.good={}; H.lastRes={}; H.up={}; solo=null; S.phase="lobby"; S.qi=-1; S.correct=null; H.view = UNIV.get(H.univ) ? "library" : "univers"; broadcast(); render(); }
 if (IS_HOST) { const lg=$(".brand img"); if (lg) { lg.style.cursor="pointer"; lg.tabIndex=0; lg.setAttribute("role","button");
