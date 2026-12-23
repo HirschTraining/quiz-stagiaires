@@ -203,6 +203,7 @@ p.sm{font-size:13px;margin:6px 0 0}
 @media(max-width:820px){.hlgrid{grid-template-columns:minmax(0,1fr)}}
 .hlplay>p{font-size:20px;color:#fff;margin:0 0 10px}.hlplay>p small{display:block;font-size:13px;color:#a9cbd4;font-weight:400}
 main:has(> .lib),main:has(> .hlobby){max-width:min(1700px,100%)}.lib .qitem>div:first-child{flex:1 1 320px}
+.shbar{margin:0 0 12px;padding:8px 14px;border-radius:12px;font-size:15px;font-weight:700;display:flex;flex-wrap:wrap;gap:10px;align-items:center}.shbar.off{background:light-dark(#eef5f7,#0f3446);color:var(--sub);font-weight:600}.shbar.on{background:light-dark(#eaf7d6,#1f3d1a);color:light-dark(#2d5a00,#c9f27a)}.shbar.warn2{background:#fff3cd;color:#6b4e00}.shbar .err2{color:#c62f24}
 .ctxmenu{position:fixed;z-index:50;background:#fff;border-radius:12px;padding:6px;box-shadow:0 12px 30px #0009}.ctxmenu button{background:#fff;color:#c62f24;min-height:42px;font-size:15px;white-space:nowrap}.ctxmenu button:hover,.ctxmenu button:focus-visible{background:#ffe9e7}
 .hlplay .stagebox{min-height:min(50vh,400px);display:flex;flex-direction:column;justify-content:center}.hlplay .stagein{width:100%}.hlplay .dfloor{grid-template-columns:repeat(5,minmax(0,1fr));gap:0 4px}.hlplay .fd .dancer{max-width:min(190px,100%)}.hlplay .fd{font-size:clamp(15px,1.3vw,20px);line-height:1.2}
 .hlwait{text-align:center;font-family:"Baloo 2";font-size:clamp(22px,3vw,30px);color:#fff;padding:90px 10px;margin:0;text-shadow:0 2px 8px #0006;animation:pulse 2s ease-in-out infinite}
@@ -254,13 +255,13 @@ const $ = s => document.querySelector(s);
 /* ===== Langues de l'interface (FR / EN / DE) ===== */
 const I18N = {
 fr:{
- title:"Quiz des stagiaires", quizLang:"Langue du quiz", suggestImg:"Propose une image", sugHelp:"Clique sur une illustration pour l'utiliser. Les plus proches de la question sont en premier.", sugAll:n=>`Tout afficher (${n})`, close:"Fermer", openRoom:n=>`Ouvrir la salle ${n}`, tapMe:"Clique sur ton personnage !", cheers:["Youpi !","Yeah !","Wouhou !","Trop fort !","Go go go !","Olé !"], upTip:n=>`Meilleure remontée : +${n} place${n>1?"s":""}`, otherLang:n=>`${n} quiz dans d'autres langues sont masqués : choisis la langue en haut pour les voir.`, colon:" : ", lang:"Langue", sndOn:"Son activé", sndOff:"Activer le son", connecting:"Connexion…",
+ title:"Quiz des stagiaires", quizLang:"Langue du quiz", suggestImg:"Propose une image", sugHelp:"Clique sur une illustration pour l'utiliser. Les plus proches de la question sont en premier.", sugAll:n=>`Tout afficher (${n})`, close:"Fermer", openRoom:n=>`Ouvrir la salle ${n}`, tapMe:"Clique sur ton personnage !", cheers:["Youpi !","Yeah !","Wouhou !","Trop fort !","Go go go !","Olé !"], cheersSay:["Youpiii !","Ouaiiis, yeah !","Wouhouuu !","Trop fort, trop fort !","Allez, go go go !","Olééé !"], upTip:n=>`Meilleure remontée : +${n} place${n>1?"s":""}`, otherLang:n=>`${n} quiz dans d'autres langues sont masqués : choisis la langue en haut pour les voir.`, colon:" : ", lang:"Langue", sndOn:"Son activé", sndOff:"Activer le son", connecting:"Connexion…",
  multi:"Plusieurs bonnes réponses : choisis-en une, chacune rapporte les points.",
  cases:"Plusieurs réponses à cocher : coche toutes les bonnes puis valide. Points seulement si ta sélection est exacte.",
  nobody:"Personne", ansAria:(l,t)=>`Réponse ${l} : ${t}`, ansPh:"TA RÉPONSE", ansPhAria:"Ta réponse (en majuscules)", validate:"Valider",
  qOf:(i,n)=>`Question ${i} / ${n}`, dblBadge:"Dernière question : points doublés !", pts:"pts", noAnsSmall:"pas de réponse", zeroPt:"0 pt", noPlayers:"Aucun joueur pour l'instant.",
  getReady:"Préparez-vous !", cdInfo:(n,s,d)=>`${n} questions · ${s} s chacune${d?" · dernière question à points doublés":""}`,
- heroInfo:(n,s)=>`${n} questions, ${s} secondes chacune. `, waitPlayers:"En attente des stagiaires…", quitBtn:"Quitter", quitAsk:"Quitter la partie ?", youQuit:"Tu as quitté la partie. Tu peux la rejoindre à nouveau quand tu veux.", youKicked:"Le formateur t'a retiré de la partie. Tu peux la rejoindre à nouveau si c'est une erreur.", kickMenu:n=>`Retirer « ${n} » de la partie`, kickTip:"Clic droit sur un joueur pour le retirer de la partie", scanMe:"Scanne pour jouer avec ton téléphone", rules:"Bonne réponse : de 50 à 100 points selon ta rapidité. Mauvaise réponse : 0 point.",
+ heroInfo:(n,s)=>`${n} questions, ${s} secondes chacune. `, shAskTitle:"Fichier commun des quiz", shAskHelp:"Ouvre le fichier commun des formateurs (quiz-formateurs.json, dans le même dossier que cette page) pour retrouver tous les quiz partagés.", shAskAgain:n=>`Le navigateur demande d'autoriser à nouveau le fichier commun « ${n} ».`, shAllow:n=>`Autoriser « ${n} »`, shOther:"Choisir un autre fichier", shSkip:"Continuer sans le fichier commun", shTitle:"Fichier commun des quiz", shHelp:"Pour partager les quiz entre formateurs, enregistre-les dans un fichier commun placé dans le même dossier que cette page. Chaque formateur choisit ce fichier une seule fois : ensuite, chaque création, modification ou suppression y est enregistrée, et les quiz des collègues apparaissent automatiquement. Les stagiaires n'y ont pas accès.", shCreate:"Créer le fichier commun", shOpen:"Ouvrir un fichier commun existant", shForget:"Ne plus utiliser ce fichier", shLocal:"Quiz enregistrés seulement sur ce PC. Pour les partager entre formateurs : ⚙ Paramètres → Fichier commun des quiz.", shNeed:n=>`Fichier commun « ${n} » : clique pour l'autoriser à nouveau.`, shReconnect:"Reconnecter", shOn:n=>`Fichier commun : ${n}`, shSynced:h=>`à jour (${h})`, shBadFile:"Ce fichier n'est pas un fichier commun de quiz.", shNoApi:"Le fichier commun nécessite Chrome ou Edge sur ordinateur.", waitPlayers:"En attente des stagiaires…", quitBtn:"Quitter", quitAsk:"Quitter la partie ?", youQuit:"Tu as quitté la partie. Tu peux la rejoindre à nouveau quand tu veux.", youKicked:"Le formateur t'a retiré de la partie. Tu peux la rejoindre à nouveau si c'est une erreur.", kickMenu:n=>`Retirer « ${n} » de la partie`, kickTip:"Clic droit sur un joueur pour le retirer de la partie", scanMe:"Scanne pour jouer avec ton téléphone", rules:"Bonne réponse : de 50 à 100 points selon ta rapidité. Mauvaise réponse : 0 point.",
  tabChar:"Personnage", tabAcc:"Accessoire", firstName:"Ton prénom", namePh:"Ex. Camille", avatar:"Ton avatar", join:"Rejoindre la partie", practice:"S'entraîner seul", joining:"Connexion à la salle en cours…",
  inRoom:"Et voilà, tu es dans la salle ! Ton prénom s'affiche sur l'écran du formateur. La partie démarre dès qu'il la lance.", rename:"Changer de prénom ou d'avatar",
  sentTxt:v=>`Réponse envoyée : <b>${v}</b>. Attends la fin du temps…`, sent:"Réponse envoyée, attends la fin du temps…", validSel:"Valider ma sélection",
@@ -275,8 +276,8 @@ fr:{
  nAnswers:(a,n)=>`${a} / ${n} réponses`, revealNow:"Révéler maintenant", seeBoard:"Voir le score et le classement", nextQ:"Question suivante", podium:"Voir le podium", newGame:"Nouvelle partie",
  alsoOk:"Aussi acceptées", noAnswers:"Aucune réponse.",
  libPlayers:(n,r,c)=>`<b>${n} stagiaire${n>1?"s":""} déjà dans la salle ${r}</b> : ${c} · clique sur « Lancer » pour ouvrir la partie.`, libNone:r=>`Salle ${r} : aucun stagiaire connecté pour l'instant.`,
- univTitle:"Choix de l'univers", univHelp:"Choisis l'univers de la formation pour voir ses quiz.", univCount:n=>n>1?`${n} quiz`:(n?"1 quiz":"Aucun quiz"), params:"Paramètres", backUniv:"← Univers", paramsTitle:"Univers de questions", paramsHelp:"Crée, renomme ou supprime les univers. Pour changer un quiz d'univers, utilise le menu « Univers » à côté du quiz dans la liste.", newUniv:"Nouvel univers", univName:"Nom de l'univers", univIcon:"Icône", create:"Créer", delUniv:"Supprimer", delEmpty:n=>`Supprimer l'univers « ${n} » ? Il ne contient aucun quiz.`, delFull:(n,k,q)=>`Attention : l'univers « ${n} » contient ${k} quiz (${q} questions).`, delAll:k=>k>1?`Supprimer l'univers et ses ${k} quiz (définitif)`:"Supprimer l'univers et son quiz (définitif)", moveThenDel:"Déplacer les quiz vers", moveDelBtn:"Déplacer puis supprimer", yesDel:"Oui, supprimer", cancel:"Annuler", lastUniv:"Il faut garder au moins un univers.", univOf:"Univers", backList:"Retour", nameTaken:"Ce nom existe déjà.", univRenamed:"Nom enregistré.", myQuiz:"Mes quiz", newQuiz:"Nouveau quiz", libHelp:"Enregistrés uniquement sur cet ordinateur, dans ce navigateur. Choisis le quiz à lancer.",
- qCount:(n,d)=>`${n} question${n>1?"s":""} · modifié le ${d}`, play:"Lancer", edit:"Modifier", dup:"Dupliquer", del:"Supprimer", confirmDel:"Confirmer la suppression",
+ univTitle:"Choix de l'univers", univHelp:"Choisis l'univers de la formation pour voir ses quiz.", univCount:n=>n>1?`${n} quiz`:(n?"1 quiz":"Aucun quiz"), params:"Paramètres", backUniv:"← Univers", paramsTitle:"Univers de questions", paramsHelp:"Crée, renomme ou supprime les univers. Pour changer un quiz d'univers, utilise le menu « Univers » à côté du quiz dans la liste.", newUniv:"Nouvel univers", univName:"Nom de l'univers", univIcon:"Icône", create:"Créer", delUniv:"Supprimer", delEmpty:n=>`Supprimer l'univers « ${n} » ? Il ne contient aucun quiz.`, delFull:(n,k,q)=>`Attention : l'univers « ${n} » contient ${k} quiz (${q} questions).`, delAll:k=>k>1?`Supprimer l'univers et ses ${k} quiz (définitif)`:"Supprimer l'univers et son quiz (définitif)", moveThenDel:"Déplacer les quiz vers", moveDelBtn:"Déplacer puis supprimer", yesDel:"Oui, supprimer", cancel:"Annuler", lastUniv:"Il faut garder au moins un univers.", univOf:"Univers", backList:"Retour", nameTaken:"Ce nom existe déjà.", univRenamed:"Nom enregistré.", myQuiz:"Mes quiz", newQuiz:"Nouveau quiz", libHelp:"Choisis le quiz à lancer.",
+ qCount:(n,d)=>`${n} question${n>1?"s":""}${d?` · modifié le ${d}`:""}`, play:"Lancer", edit:"Modifier", dup:"Dupliquer", del:"Supprimer", confirmDel:"Confirmer la suppression",
  exportAll:"Sauvegarder tous les quiz dans un fichier", importF:"Restaurer depuis un fichier", notReady:"Ce quiz n'est pas prêt : ", copySuffix:" (copie)",
  restored:n=>`${n} quiz restauré${n>1?"s":""}.`, badFile:"Ce fichier n'est pas une sauvegarde de quiz.", memFull:"Mémoire pleine : sauvegarde dans un fichier puis retire des images.",
  saved:"Enregistré", saving:"Enregistrement…", back:"← Mes quiz", quizTitle:"Titre du quiz", up:"Monter", down:"Descendre", qTextPh:"Texte de la question",
@@ -295,13 +296,13 @@ fr:{
  AC:["Aucun","Casquette","Lunettes","Lunettes de soleil","Couronne","Casque audio","Nœud papillon","Bonnet","Casque de chantier","Haut-de-forme","Chapeau de sorcier","Diplômé","Cowboy","Hélice","Cache-oreilles","Couronne de fleurs","Cœurs","Lunettes cœur","Lunettes de ski","Pirate","Moustache","Écharpe","Casque de vélo","Astronaute"]
 },
 en:{
- title:"Trainee Quiz", quizLang:"Quiz language", suggestImg:"Suggest an image", sugHelp:"Click an illustration to use it. The closest matches to the question come first.", sugAll:n=>`Show all (${n})`, close:"Close", openRoom:n=>`Open room ${n}`, tapMe:"Tap your character!", cheers:["Yay!","Woohoo!","Yeah!","Let's go!","Awesome!","Boom!"], upTip:n=>`Biggest climb: +${n} place${n>1?"s":""}`, otherLang:n=>`${n} quiz${n>1?"zes":""} in other languages hidden: choose the language at the top to see them.`, colon:": ", lang:"Language", sndOn:"Sound on", sndOff:"Turn sound on", connecting:"Connecting…",
+ title:"Trainee Quiz", quizLang:"Quiz language", suggestImg:"Suggest an image", sugHelp:"Click an illustration to use it. The closest matches to the question come first.", sugAll:n=>`Show all (${n})`, close:"Close", openRoom:n=>`Open room ${n}`, tapMe:"Tap your character!", cheers:["Yay!","Woohoo!","Yeah!","Let's go!","Awesome!","Boom!"], cheersSay:["Yaaay!","Woo-hooo!","Oh yeah!","Let's gooo!","Awesome, awesome!","Boom, baby!"], upTip:n=>`Biggest climb: +${n} place${n>1?"s":""}`, otherLang:n=>`${n} quiz${n>1?"zes":""} in other languages hidden: choose the language at the top to see them.`, colon:": ", lang:"Language", sndOn:"Sound on", sndOff:"Turn sound on", connecting:"Connecting…",
  multi:"Several correct answers: pick one, each of them scores the points.",
  cases:"Tick boxes: tick all the correct answers, then submit. Points only if your selection is exactly right.",
  nobody:"Nobody", ansAria:(l,t)=>`Answer ${l}: ${t}`, ansPh:"YOUR ANSWER", ansPhAria:"Your answer (capital letters)", validate:"Submit",
  qOf:(i,n)=>`Question ${i} / ${n}`, dblBadge:"Last question: double points!", pts:"pts", noAnsSmall:"no answer", zeroPt:"0 pts", noPlayers:"No players yet.",
  getReady:"Get ready!", cdInfo:(n,s,d)=>`${n} questions · ${s} s each${d?" · last question scores double":""}`,
- heroInfo:(n,s)=>`${n} questions, ${s} seconds each. `, waitPlayers:"Waiting for trainees…", quitBtn:"Leave", quitAsk:"Leave the game?", youQuit:"You left the game. You can join again whenever you like.", youKicked:"The trainer removed you from the game. You can join again if this was a mistake.", kickMenu:n=>`Remove “${n}” from the game`, kickTip:"Right-click a player to remove them from the game", scanMe:"Scan to play on your phone", rules:"Correct answer: 50 to 100 points depending on your speed. Wrong answer: 0 points.",
+ heroInfo:(n,s)=>`${n} questions, ${s} seconds each. `, shAskTitle:"Shared quiz file", shAskHelp:"Open the trainers' shared file (quiz-formateurs.json, in the same folder as this page) to get all shared quizzes.", shAskAgain:n=>`The browser asks you to allow the shared file “${n}” again.`, shAllow:n=>`Allow “${n}”`, shOther:"Choose another file", shSkip:"Continue without the shared file", shTitle:"Shared quiz file", shHelp:"To share quizzes between trainers, save them in a shared file placed in the same folder as this page. Each trainer picks this file once: after that, every creation, change or deletion is saved there, and colleagues' quizzes appear automatically. Trainees never see it.", shCreate:"Create the shared file", shOpen:"Open an existing shared file", shForget:"Stop using this file", shLocal:"Quizzes are saved on this PC only. To share them between trainers: ⚙ Settings → Shared quiz file.", shNeed:n=>`Shared file “${n}”: click to allow it again.`, shReconnect:"Reconnect", shOn:n=>`Shared file: ${n}`, shSynced:h=>`up to date (${h})`, shBadFile:"This file is not a shared quiz file.", shNoApi:"The shared file needs Chrome or Edge on a computer.", waitPlayers:"Waiting for trainees…", quitBtn:"Leave", quitAsk:"Leave the game?", youQuit:"You left the game. You can join again whenever you like.", youKicked:"The trainer removed you from the game. You can join again if this was a mistake.", kickMenu:n=>`Remove “${n}” from the game`, kickTip:"Right-click a player to remove them from the game", scanMe:"Scan to play on your phone", rules:"Correct answer: 50 to 100 points depending on your speed. Wrong answer: 0 points.",
  tabChar:"Character", tabAcc:"Accessory", firstName:"Your first name", namePh:"e.g. Alex", avatar:"Your avatar", join:"Join the game", practice:"Practise alone", joining:"Connecting to the room…",
  inRoom:"You're in the room! Your name appears on the trainer's screen. The game starts as soon as the trainer launches it.", rename:"Change name or avatar",
  sentTxt:v=>`Answer sent: <b>${v}</b>. Wait until time runs out…`, sent:"Answer sent, wait until time runs out…", validSel:"Submit my selection",
@@ -316,8 +317,8 @@ en:{
  nAnswers:(a,n)=>`${a} / ${n} answers`, revealNow:"Reveal now", seeBoard:"Show score and ranking", nextQ:"Next question", podium:"Show the podium", newGame:"New game",
  alsoOk:"Also accepted", noAnswers:"No answers.",
  libPlayers:(n,r,c)=>`<b>${n} trainee${n>1?"s":""} already in room ${r}</b>: ${c} · click “Start” to open the game.`, libNone:r=>`Room ${r}: no trainees connected yet.`,
- univTitle:"Choose a field", univHelp:"Choose the training field to see its quizzes.", univCount:n=>n>1?`${n} quizzes`:(n?"1 quiz":"No quiz"), params:"Settings", backUniv:"← Fields", paramsTitle:"Question fields", paramsHelp:"Create, rename or delete fields. To move a quiz to another field, use the « Field » menu next to the quiz in the list.", newUniv:"New field", univName:"Field name", univIcon:"Icon", create:"Create", delUniv:"Delete", delEmpty:n=>`Delete the field “${n}”? It contains no quiz.`, delFull:(n,k,q)=>`Warning: the field “${n}” contains ${k} quiz(zes) (${q} questions).`, delAll:k=>k>1?`Delete the field and its ${k} quizzes (permanent)`:"Delete the field and its quiz (permanent)", moveThenDel:"Move the quizzes to", moveDelBtn:"Move, then delete", yesDel:"Yes, delete", cancel:"Cancel", lastUniv:"You must keep at least one field.", univOf:"Field", backList:"Back", nameTaken:"This name already exists.", univRenamed:"Name saved.", myQuiz:"My quizzes", newQuiz:"New quiz", libHelp:"Saved only on this computer, in this browser. Choose the quiz to start.",
- qCount:(n,d)=>`${n} question${n>1?"s":""} · modified ${d}`, play:"Start", edit:"Edit", dup:"Duplicate", del:"Delete", confirmDel:"Confirm deletion",
+ univTitle:"Choose a field", univHelp:"Choose the training field to see its quizzes.", univCount:n=>n>1?`${n} quizzes`:(n?"1 quiz":"No quiz"), params:"Settings", backUniv:"← Fields", paramsTitle:"Question fields", paramsHelp:"Create, rename or delete fields. To move a quiz to another field, use the « Field » menu next to the quiz in the list.", newUniv:"New field", univName:"Field name", univIcon:"Icon", create:"Create", delUniv:"Delete", delEmpty:n=>`Delete the field “${n}”? It contains no quiz.`, delFull:(n,k,q)=>`Warning: the field “${n}” contains ${k} quiz(zes) (${q} questions).`, delAll:k=>k>1?`Delete the field and its ${k} quizzes (permanent)`:"Delete the field and its quiz (permanent)", moveThenDel:"Move the quizzes to", moveDelBtn:"Move, then delete", yesDel:"Yes, delete", cancel:"Cancel", lastUniv:"You must keep at least one field.", univOf:"Field", backList:"Back", nameTaken:"This name already exists.", univRenamed:"Name saved.", myQuiz:"My quizzes", newQuiz:"New quiz", libHelp:"Choose the quiz to start.",
+ qCount:(n,d)=>`${n} question${n>1?"s":""}${d?` · modified ${d}`:""}`, play:"Start", edit:"Edit", dup:"Duplicate", del:"Delete", confirmDel:"Confirm deletion",
  exportAll:"Save all quizzes to a file", importF:"Restore from a file", notReady:"This quiz is not ready: ", copySuffix:" (copy)",
  restored:n=>`${n} quiz${n>1?"zes":""} restored.`, badFile:"This file is not a quiz backup.", memFull:"Storage full: save to a file, then remove some images.",
  saved:"Saved", saving:"Saving…", back:"← My quizzes", quizTitle:"Quiz title", up:"Move up", down:"Move down", qTextPh:"Question text",
@@ -336,13 +337,13 @@ en:{
  AC:["None","Cap","Glasses","Sunglasses","Crown","Headphones","Bow tie","Beanie","Hard hat","Top hat","Wizard hat","Graduate","Cowboy","Propeller","Earmuffs","Flower crown","Hearts","Heart glasses","Ski goggles","Pirate","Moustache","Scarf","Bike helmet","Astronaut"]
 },
 de:{
- title:"Teilnehmer-Quiz", quizLang:"Sprache des Quiz", suggestImg:"Bild vorschlagen", sugHelp:"Klicke auf eine Illustration, um sie zu verwenden. Die passendsten stehen vorne.", sugAll:n=>`Alle anzeigen (${n})`, close:"Schließen", openRoom:n=>`Raum ${n} öffnen`, tapMe:"Tippe auf deine Figur!", cheers:["Juhu!","Yeah!","Super!","Los geht's!","Klasse!","Wow!"], upTip:n=>`Größter Aufstieg: +${n} Platz${n>1?"e":""}`, otherLang:n=>`${n} Quiz in anderen Sprachen ausgeblendet: Wähle oben die Sprache, um sie zu sehen.`, colon:": ", lang:"Sprache", sndOn:"Ton an", sndOff:"Ton einschalten", connecting:"Verbindung…",
+ title:"Teilnehmer-Quiz", quizLang:"Sprache des Quiz", suggestImg:"Bild vorschlagen", sugHelp:"Klicke auf eine Illustration, um sie zu verwenden. Die passendsten stehen vorne.", sugAll:n=>`Alle anzeigen (${n})`, close:"Schließen", openRoom:n=>`Raum ${n} öffnen`, tapMe:"Tippe auf deine Figur!", cheers:["Juhu!","Yeah!","Super!","Los geht's!","Klasse!","Wow!"], cheersSay:["Juhuuu!","Oh yeah!","Super, super!","Los geht's, los!","Klasse!","Wow, wow!"], upTip:n=>`Größter Aufstieg: +${n} Platz${n>1?"e":""}`, otherLang:n=>`${n} Quiz in anderen Sprachen ausgeblendet: Wähle oben die Sprache, um sie zu sehen.`, colon:": ", lang:"Sprache", sndOn:"Ton an", sndOff:"Ton einschalten", connecting:"Verbindung…",
  multi:"Mehrere richtige Antworten: Wähle eine, jede davon bringt die Punkte.",
  cases:"Zum Ankreuzen: Kreuze alle richtigen Antworten an und bestätige. Punkte nur, wenn deine Auswahl genau stimmt.",
  nobody:"Niemand", ansAria:(l,t)=>`Antwort ${l}: ${t}`, ansPh:"DEINE ANTWORT", ansPhAria:"Deine Antwort (Großbuchstaben)", validate:"Senden",
  qOf:(i,n)=>`Frage ${i} / ${n}`, dblBadge:"Letzte Frage: doppelte Punkte!", pts:"Pkt.", noAnsSmall:"keine Antwort", zeroPt:"0 Pkt.", noPlayers:"Noch keine Spieler.",
  getReady:"Macht euch bereit!", cdInfo:(n,s,d)=>`${n} Fragen · je ${s} s${d?" · letzte Frage zählt doppelt":""}`,
- heroInfo:(n,s)=>`${n} Fragen, je ${s} Sekunden. `, waitPlayers:"Warten auf die Teilnehmer…", quitBtn:"Verlassen", quitAsk:"Spiel verlassen?", youQuit:"Du hast das Spiel verlassen. Du kannst jederzeit wieder beitreten.", youKicked:"Der Trainer hat dich aus dem Spiel entfernt. Du kannst wieder beitreten, falls das ein Fehler war.", kickMenu:n=>`„${n}“ aus dem Spiel entfernen`, kickTip:"Rechtsklick auf einen Spieler, um ihn zu entfernen", scanMe:"Scannen und mit dem Handy spielen", rules:"Richtige Antwort: 50 bis 100 Punkte, je nach Schnelligkeit. Falsche Antwort: 0 Punkte.",
+ heroInfo:(n,s)=>`${n} Fragen, je ${s} Sekunden. `, shAskTitle:"Gemeinsame Quiz-Datei", shAskHelp:"Öffne die gemeinsame Datei der Trainer (quiz-formateurs.json, im selben Ordner wie diese Seite), um alle geteilten Quiz zu laden.", shAskAgain:n=>`Der Browser möchte, dass du die Datei „${n}“ erneut erlaubst.`, shAllow:n=>`„${n}“ erlauben`, shOther:"Andere Datei wählen", shSkip:"Ohne gemeinsame Datei weiter", shTitle:"Gemeinsame Quiz-Datei", shHelp:"Um Quiz zwischen Trainern zu teilen, speichere sie in einer gemeinsamen Datei im selben Ordner wie diese Seite. Jeder Trainer wählt die Datei einmal aus: Danach wird jede Änderung dort gespeichert, und die Quiz der Kollegen erscheinen automatisch. Teilnehmer haben keinen Zugriff.", shCreate:"Gemeinsame Datei anlegen", shOpen:"Bestehende Datei öffnen", shForget:"Datei nicht mehr verwenden", shLocal:"Quiz nur auf diesem PC gespeichert. Zum Teilen: ⚙ Einstellungen → Gemeinsame Quiz-Datei.", shNeed:n=>`Gemeinsame Datei „${n}“: zum erneuten Erlauben klicken.`, shReconnect:"Neu verbinden", shOn:n=>`Gemeinsame Datei: ${n}`, shSynced:h=>`aktuell (${h})`, shBadFile:"Diese Datei ist keine gemeinsame Quiz-Datei.", shNoApi:"Die gemeinsame Datei braucht Chrome oder Edge am Computer.", waitPlayers:"Warten auf die Teilnehmer…", quitBtn:"Verlassen", quitAsk:"Spiel verlassen?", youQuit:"Du hast das Spiel verlassen. Du kannst jederzeit wieder beitreten.", youKicked:"Der Trainer hat dich aus dem Spiel entfernt. Du kannst wieder beitreten, falls das ein Fehler war.", kickMenu:n=>`„${n}“ aus dem Spiel entfernen`, kickTip:"Rechtsklick auf einen Spieler, um ihn zu entfernen", scanMe:"Scannen und mit dem Handy spielen", rules:"Richtige Antwort: 50 bis 100 Punkte, je nach Schnelligkeit. Falsche Antwort: 0 Punkte.",
  tabChar:"Figur", tabAcc:"Zubehör", firstName:"Dein Vorname", namePh:"z. B. Lena", avatar:"Dein Avatar", join:"Dem Spiel beitreten", practice:"Allein üben", joining:"Verbindung zum Raum…",
  inRoom:"Geschafft, du bist im Raum! Dein Name erscheint auf dem Bildschirm des Trainers. Das Spiel beginnt, sobald es gestartet wird.", rename:"Name oder Avatar ändern",
  sentTxt:v=>`Antwort gesendet: <b>${v}</b>. Warte, bis die Zeit abgelaufen ist…`, sent:"Antwort gesendet, warte, bis die Zeit abgelaufen ist…", validSel:"Auswahl bestätigen",
@@ -357,8 +358,8 @@ de:{
  nAnswers:(a,n)=>`${a} / ${n} Antworten`, revealNow:"Jetzt auflösen", seeBoard:"Punkte und Rangliste zeigen", nextQ:"Nächste Frage", podium:"Podium zeigen", newGame:"Neues Spiel",
  alsoOk:"Ebenfalls akzeptiert", noAnswers:"Keine Antworten.",
  libPlayers:(n,r,c)=>`<b>${n} Teilnehmer bereits in Raum ${r}</b>: ${c} · klicke auf „Starten“, um das Spiel zu öffnen.`, libNone:r=>`Raum ${r}: noch keine Teilnehmer verbunden.`,
- univTitle:"Themenwelt wählen", univHelp:"Wähle die Themenwelt der Schulung, um ihre Quiz zu sehen.", univCount:n=>n>1?`${n} Quiz`:(n?"1 Quiz":"Kein Quiz"), params:"Einstellungen", backUniv:"← Themenwelten", paramsTitle:"Themenwelten", paramsHelp:"Themenwelten anlegen, umbenennen oder löschen. Um ein Quiz zu verschieben, nutze das Menü „Themenwelt“ neben dem Quiz in der Liste.", newUniv:"Neue Themenwelt", univName:"Name der Themenwelt", univIcon:"Symbol", create:"Anlegen", delUniv:"Löschen", delEmpty:n=>`Themenwelt „${n}“ löschen? Sie enthält kein Quiz.`, delFull:(n,k,q)=>`Achtung: Die Themenwelt „${n}“ enthält ${k} Quiz (${q} Fragen).`, delAll:k=>`Themenwelt und ihre ${k} Quiz löschen (endgültig)`, moveThenDel:"Quiz verschieben nach", moveDelBtn:"Verschieben, dann löschen", yesDel:"Ja, löschen", cancel:"Abbrechen", lastUniv:"Mindestens eine Themenwelt muss bleiben.", univOf:"Themenwelt", backList:"Zurück", nameTaken:"Dieser Name existiert bereits.", univRenamed:"Name gespeichert.", myQuiz:"Meine Quiz", newQuiz:"Neues Quiz", libHelp:"Nur auf diesem Computer, in diesem Browser gespeichert. Wähle das Quiz, das du starten willst.",
- qCount:(n,d)=>`${n} Frage${n>1?"n":""} · geändert am ${d}`, play:"Starten", edit:"Bearbeiten", dup:"Duplizieren", del:"Löschen", confirmDel:"Löschen bestätigen",
+ univTitle:"Themenwelt wählen", univHelp:"Wähle die Themenwelt der Schulung, um ihre Quiz zu sehen.", univCount:n=>n>1?`${n} Quiz`:(n?"1 Quiz":"Kein Quiz"), params:"Einstellungen", backUniv:"← Themenwelten", paramsTitle:"Themenwelten", paramsHelp:"Themenwelten anlegen, umbenennen oder löschen. Um ein Quiz zu verschieben, nutze das Menü „Themenwelt“ neben dem Quiz in der Liste.", newUniv:"Neue Themenwelt", univName:"Name der Themenwelt", univIcon:"Symbol", create:"Anlegen", delUniv:"Löschen", delEmpty:n=>`Themenwelt „${n}“ löschen? Sie enthält kein Quiz.`, delFull:(n,k,q)=>`Achtung: Die Themenwelt „${n}“ enthält ${k} Quiz (${q} Fragen).`, delAll:k=>`Themenwelt und ihre ${k} Quiz löschen (endgültig)`, moveThenDel:"Quiz verschieben nach", moveDelBtn:"Verschieben, dann löschen", yesDel:"Ja, löschen", cancel:"Abbrechen", lastUniv:"Mindestens eine Themenwelt muss bleiben.", univOf:"Themenwelt", backList:"Zurück", nameTaken:"Dieser Name existiert bereits.", univRenamed:"Name gespeichert.", myQuiz:"Meine Quiz", newQuiz:"Neues Quiz", libHelp:"Wähle das Quiz, das du starten willst.",
+ qCount:(n,d)=>`${n} Frage${n>1?"n":""}${d?` · geändert am ${d}`:""}`, play:"Starten", edit:"Bearbeiten", dup:"Duplizieren", del:"Löschen", confirmDel:"Löschen bestätigen",
  exportAll:"Alle Quiz in einer Datei sichern", importF:"Aus einer Datei wiederherstellen", notReady:"Dieses Quiz ist nicht fertig: ", copySuffix:" (Kopie)",
  restored:n=>`${n} Quiz wiederhergestellt.`, badFile:"Diese Datei ist keine Quiz-Sicherung.", memFull:"Speicher voll: In eine Datei sichern und dann Bilder entfernen.",
  saved:"Gespeichert", saving:"Speichern…", back:"← Meine Quiz", quizTitle:"Titel des Quiz", up:"Nach oben", down:"Nach unten", qTextPh:"Fragetext",
@@ -583,7 +584,7 @@ function sayCheer(text, key, force){
     const u = new SpeechSynthesisUtterance(text.replace(/\s*[!?]+\s*$/,"!")), lg = {fr:"fr-FR", en:"en-GB", de:"de-DE"}[LANG] || "fr-FR";
     const vs = ss.getVoices().filter(v => v.lang?.toLowerCase().startsWith(LANG)); if (vs.length) u.voice = vs.find(v=>/google|natural|online/i.test(v.name)) || vs[0];
     let h = 0; for (const c of String(key||Math.random())) h = (h*31 + c.charCodeAt(0)) >>> 0;
-    u.lang = lg; u.pitch = 1.45 + (h % 6) * 0.1; u.rate = 1.15 + (h % 3) * 0.05; u.volume = 1;
+    u.lang = lg; u.pitch = 1.35 + (h % 5) * 0.08; u.rate = 1.2 + (h % 3) * 0.05; u.volume = 1;
     if (ss.speaking) ss.cancel(); ss.speak(u);
   } catch {}
 }
@@ -592,7 +593,8 @@ function cheer(svg, mi, wi, force){
   if (!Number.isInteger(mi) || mi<0 || mi>2) mi = svg._n = ((svg._n ?? Math.floor(Math.random()*3)) + 1) % 3;
   const words=t("cheers"); if (!Number.isInteger(wi) || wi<0 || wi>=words.length) wi = Math.floor(Math.random()*words.length);
   const m=MOVES[mi], tx=svg.querySelector(".bub text"); if (tx) tx.textContent = words[wi];
-  svg.classList.add("rx", m); M.boing?.(m==="rx-win"); sayCheer(words[wi], svg.dataset.peer || svg.closest("[data-peer]")?.dataset.peer || (isHost ? null : myPeer), force);
+  const key = svg.dataset.peer || svg.closest("[data-peer]")?.dataset.peer || (isHost ? null : myPeer); let h=0; for (const c of String(key||"")) h=(h*31+c.charCodeAt(0))>>>0;
+  svg.classList.add("rx", m); M.boing?.(m==="rx-win"); M.joy?.(h); const said = t("cheersSay")[wi]||words[wi]; setTimeout(() => sayCheer(said, key, force), M.on ? 380 : 0);
   setTimeout(()=>svg.classList.remove("rx", m), 1400);
   return {m:mi, w:wi};
 }
@@ -704,7 +706,6 @@ const M = (() => {
   let ctx=null, out=null, mode="off", step=0, next=0, timer=null, noise=null, on=false;
   const hz = n => 440*2**((n-69)/12);
   function init(){
-    if (!IS_HOST) return false; // stagiaires : pas de musique ni de bruitages, seulement les voix des personnages
     if (ctx) return true;
     const AC = window.AudioContext||window.webkitAudioContext; if(!AC) return false;
     ctx = new AC(); out = ctx.createGain(); out.gain.value = .5;
@@ -756,9 +757,9 @@ const M = (() => {
     get on(){return on},
     toggle(){ if(!init()) return false; on=!on; if(on){ ctx.resume?.(); } else this.set("off"); return on; },
     enable(){ if(!init()) return; on=true; ctx.resume?.(); },
-    set(m, urg){ if(urg) urgent=urg; if(!on||!ctx) { mode="off"; return; } if(m===mode) return; mode=m; step=0; next=ctx.currentTime+.05; clearInterval(timer); if(m!=="off") timer=setInterval(tick,25); },
+    set(m, urg){ if(!IS_HOST) m="off"; /* stagiaires : pas de musique */ if(urg) urgent=urg; if(!on||!ctx) { mode="off"; return; } if(m===mode) return; mode=m; step=0; next=ctx.currentTime+.05; clearInterval(timer); if(m!=="off") timer=setInterval(tick,25); },
     boing(big){ if(!on||!ctx) return; const t=ctx.currentTime, o=ctx.createOscillator(), g=ctx.createGain(); o.type="sine"; o.frequency.setValueAtTime(big?330:240,t); o.frequency.exponentialRampToValueAtTime(big?990:760,t+.16); o.frequency.exponentialRampToValueAtTime(big?660:420,t+.34); g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(.22,t+.02); g.gain.exponentialRampToValueAtTime(.001,t+.42); o.connect(g); g.connect(out); o.start(t); o.stop(t+.45); if(big) [84,88,91].forEach((n,i)=>tone(n,t+.12+i*.07,.3,"sine",.06)); },
-    beep(final){ if(!on||!ctx) return; const t=ctx.currentTime; tone(final?84:76,t,final?.8:.25,"square",.12,4000); tone(final?72:64,t,final?.8:.25,"triangle",.15); if(final) kick(t,.6); },
+    beep(final){ if(!on||!ctx||!IS_HOST) return; const t=ctx.currentTime; tone(final?84:76,t,final?.8:.25,"square",.12,4000); tone(final?72:64,t,final?.8:.25,"triangle",.15); if(final) kick(t,.6); },
     jingle(good){ if(!on||!ctx) return; const t=ctx.currentTime+.02;
       if(good){ // bonne réponse : arpège majeur éclatant + carillon
         [72,76,79,84].forEach((n,i)=>{ tone(n,t+i*.07,.5,"square",.09,5000); tone(n+12,t+i*.07,.6,"sine",.12); });
@@ -774,7 +775,19 @@ const M = (() => {
         tone(55,t,.18,"square",.15,800); tone(54,t+.2,.18,"square",.15,800);
       } },
     reveal(){ if(!on||!ctx) return; const t=ctx.currentTime+.02; for(let i=0;i<8;i++) hat(t+i*.05,.04+i*.015,.05); kick(t+.42,.8); [60,64,67,72].forEach(n=>tone(n+12,t+.42,1,"sawtooth",.05,3000)); tone(36,t+.42,1,"triangle",.3); },
-    fanfare(){ if(!on||!ctx) return; const t=ctx.currentTime+.02; [[60,64,67],[62,65,69],[64,67,71],[65,69,72,77]].forEach((c,i)=>c.forEach(n=>tone(n+12,t+i*.22,i==3?1.6:.3,"sawtooth",.05,2500))); kick(t+.66,.6); }
+    // « Wouhou ! » de dessin animé : voix synthétique (deux formants) + clochettes, pour donner de la joie
+    joy(seed=0){ if(!on||!ctx) return; const t=ctx.currentTime+.01, f0=380+(seed%5)*45;
+      const src=ctx.createOscillator(); src.type="sawtooth"; const vib=ctx.createOscillator(), vg=ctx.createGain(); vib.frequency.value=7; vg.gain.value=f0*.04; vib.connect(vg); vg.connect(src.frequency);
+      src.frequency.setValueAtTime(f0*.8,t); src.frequency.exponentialRampToValueAtTime(f0*1.35,t+.16); src.frequency.exponentialRampToValueAtTime(f0*1.1,t+.24);
+      src.frequency.setValueAtTime(f0*1.05,t+.3); src.frequency.exponentialRampToValueAtTime(f0*1.9,t+.5); src.frequency.exponentialRampToValueAtTime(f0*1.6,t+.62);
+      const g=ctx.createGain(); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.28,t+.03); g.gain.setValueAtTime(.28,t+.22); g.gain.linearRampToValueAtTime(.05,t+.28); g.gain.linearRampToValueAtTime(.32,t+.33); g.gain.setValueAtTime(.3,t+.52); g.gain.exponentialRampToValueAtTime(.001,t+.7);
+      const f1=ctx.createBiquadFilter(), f2=ctx.createBiquadFilter(); f1.type=f2.type="bandpass"; f1.Q.value=6; f2.Q.value=8;
+      f1.frequency.setValueAtTime(320,t); f1.frequency.linearRampToValueAtTime(520,t+.2); f1.frequency.setValueAtTime(330,t+.3); f1.frequency.linearRampToValueAtTime(600,t+.55);
+      f2.frequency.setValueAtTime(800,t); f2.frequency.linearRampToValueAtTime(1100,t+.2); f2.frequency.setValueAtTime(850,t+.3); f2.frequency.linearRampToValueAtTime(1300,t+.55);
+      src.connect(f1); src.connect(f2); const m=ctx.createGain(); m.gain.value=2.6; f1.connect(m); f2.connect(m); m.connect(g); g.connect(out);
+      src.start(t); vib.start(t); src.stop(t+.75); vib.stop(t+.75);
+      [84,88,91,96].forEach((n,i)=>tone(n,t+.45+i*.06,.35,"sine",.08)); },
+    fanfare(){ if(!on||!ctx||!IS_HOST) return; const t=ctx.currentTime+.02; [[60,64,67],[62,65,69],[64,67,71],[65,69,72,77]].forEach((c,i)=>c.forEach(n=>tone(n+12,t+i*.22,i==3?1.6:.3,"sawtooth",.05,2500))); kick(t+.66,.6); }
   };
 })();
 function syncMusic(){
@@ -991,8 +1004,12 @@ const UNIV = (() => {
   save();
   return { get list(){ return list; }, save, ICONS:["🔐","🖥️","📹","🚨","🔥","🚪","🌐","🛠️","📡","🏢","🎓","⚡","📦","🔑","🛡️","💡"],
     get(id){ return list.find(u=>u.id===id); }, first(){ return list[0].id; },
-    add(nom, ico){ const u={id:"u"+Date.now().toString(36)+Math.random().toString(36).slice(2,5), nom, ico}; list.push(u); save(); return u; },
-    remove(id){ list = list.filter(u=>u.id!==id); save(); } };
+    add(nom, ico){ const u={id:"u"+Date.now().toString(36)+Math.random().toString(36).slice(2,5), nom, ico, maj:Date.now()}; list.push(u); save(); UNIV.onChange?.(); return u; },
+    touch(u){ u.maj = Date.now(); save(); UNIV.onChange?.(); },
+    remove(id){ list = list.filter(u=>u.id!==id); const ts=UNIV.tomb; ts[id]=Date.now(); try { localStorage.setItem("quiz-usuppr", JSON.stringify(ts)); } catch {} save(); UNIV.onChange?.(); },
+    get tomb(){ try { return JSON.parse(localStorage.getItem("quiz-usuppr")||"{}")||{}; } catch { return {}; } },
+    setTomb(ts){ try { localStorage.setItem("quiz-usuppr", JSON.stringify(ts)); } catch {} },
+    replace(arr){ if (arr.length) { list = arr; save(); } }, onChange:null };
 })();
 const LIB = (() => {
   let db = null, list = null;
@@ -1009,28 +1026,125 @@ const LIB = (() => {
     if (db) list = await tx("readonly", st => st.getAll()) || [];
     else { try { list = JSON.parse(localStorage.getItem("quiz-lib")||"[]"); } catch { list = []; } }
     if (!list.length) { // premier lancement : on importe le quiz d'origine
-      const q0 = {id:uid(), titre:QUIZ.titre, maj:Date.now(), questions:QUIZ.questions.map(q=>({q:q.q, r:[...q.r], ok:q.ok, img:q.img&&IMG[q.img]||null}))};
-      list = [q0]; await save(q0);
+      const q0 = {id:"seed-n1p1", titre:QUIZ.titre, maj:1, questions:QUIZ.questions.map(q=>({q:q.q, r:[...q.r], ok:q.ok, img:q.img&&IMG[q.img]||null}))};
+      list = [q0]; await put(q0);
     }
     // Quiz fournis : ajoutés une seule fois (si tu en supprimes un, il ne revient pas)
     for (const sq of SEEDS) { let done = false; try { done = localStorage.getItem("quiz-seed-"+sq.id)==="1" || localStorage.getItem("quiz-"+sq.id)==="1"; } catch {}
-      if (!done && !list.some(q=>q.id===sq.id)) await save(JSON.parse(JSON.stringify(sq)));
+      if (!done && !list.some(q=>q.id===sq.id)) await put({...JSON.parse(JSON.stringify(sq)), maj:1});
       try { localStorage.setItem("quiz-seed-"+sq.id,"1"); } catch {} }
     // Photo MLP2 plus nette (déc. 2026) : remplace l'ancienne dans le quiz d'origine, une seule fois
     let fixed=false; try { fixed = localStorage.getItem("quiz-fix-mlp2")==="1"; } catch {}
-    if (!fixed) { for (const qz of list) { const q = qz.questions?.find(x=>x.q===QUIZ.questions[2].q && x.img); if (q && !qz.id.startsWith("seed-")) { q.img = IMG.mlp2; await save(qz); } } try { localStorage.setItem("quiz-fix-mlp2","1"); } catch {} }
-    for (const qz of list) if (!(qz.langue in I18N)) { qz.langue = detectLang(qz); await save(qz); }
+    if (!fixed) { for (const qz of list) { const q = qz.questions?.find(x=>x.q===QUIZ.questions[2].q && x.img); if (q && !qz.id.startsWith("seed-")) { q.img = IMG.mlp2; await put(qz); } } try { localStorage.setItem("quiz-fix-mlp2","1"); } catch {} }
+    for (const qz of list) if (!(qz.langue in I18N)) { qz.langue = detectLang(qz); await put(qz); }
     // Univers (déc. 2026) : tous les quiz sans univers vont dans « Contrôle d'accès » (ou le premier univers)
-    for (const qz of list) if (!UNIV.get(qz.univ)) { qz.univ = UNIV.get("acces") ? "acces" : UNIV.first(); await save(qz); }
+    await fixUniv();
     list.sort((a,b)=>a.titre.localeCompare(b.titre,"fr",{numeric:true}));
     return list;
   }
-  async function save(q){ q.maj = Date.now(); if (!list.includes(q)) list.push(q);
+  async function fixUniv(){ for (const qz of list) if (!UNIV.get(qz.univ)) { qz.univ = UNIV.get("acces") ? "acces" : UNIV.first(); await put(qz); } }
+  // put : enregistre sans changer la date (seeds, migrations, fusion du fichier commun) ; save : vraie modification
+  async function put(q){ if (!list.includes(q)) list.push(q);
     if (db) await tx("readwrite", st => st.put(q)); else try { localStorage.setItem("quiz-lib", JSON.stringify(list)); } catch { alertMsg(t("memFull")); } }
-  async function del(id){ list = list.filter(q=>q.id!==id); if (db) await tx("readwrite", st => st.delete(id)); else try { localStorage.setItem("quiz-lib", JSON.stringify(list)); } catch {} }
+  async function save(q){ q.maj = Date.now(); await put(q); LIB.onChange?.(); }
+  async function drop(id){ list = list.filter(q=>q.id!==id); if (db) await tx("readwrite", st => st.delete(id)); else try { localStorage.setItem("quiz-lib", JSON.stringify(list)); } catch {} }
+  async function del(id){ await drop(id); const ts=tomb(); ts[id]=Date.now(); setTomb(ts); LIB.onChange?.(); }
+  const tomb = () => { try { return JSON.parse(localStorage.getItem("quiz-suppr")||"{}")||{}; } catch { return {}; } };
+  const setTomb = ts => { try { localStorage.setItem("quiz-suppr", JSON.stringify(ts)); } catch {} };
   const uid = () => "q" + Date.now().toString(36) + Math.random().toString(36).slice(2,7);
-  return {load, save, del, uid, get list(){ return list||[]; }};
+  const LIB = {load, save, put, del, drop, uid, tomb, setTomb, fixUniv, sort(){ list?.sort((a,b)=>a.titre.localeCompare(b.titre,"fr",{numeric:true})); }, get list(){ return list||[]; }, onChange:null};
+  return LIB;
 })();
+
+/* ===== Fichier commun des quiz (partagé entre formateurs, jamais publié) =====
+   La page lit et écrit un fichier JSON choisi par le formateur (dans le même dossier que la page, sur un dossier partagé).
+   Fusion à chaque enregistrement : la version la plus récente de chaque quiz gagne, les suppressions sont mémorisées. */
+const SHARED = (() => {
+  const ok = typeof window.showOpenFilePicker === "function" && typeof window.showSaveFilePicker === "function";
+  let handle = null, granted = false, busy = null, again = false, last = 0, err = "", timer = null;
+  const kv = (mode, fn) => new Promise((res) => { try { const r = indexedDB.open("quiz-commun", 1); r.onupgradeneeded = () => r.result.createObjectStore("kv");
+    r.onsuccess = () => { try { const t = r.result.transaction("kv", mode), st = t.objectStore("kv"), q = fn(st); t.oncomplete = () => res(q?.result); t.onerror = () => res(null); } catch { res(null); } }; r.onerror = () => res(null); } catch { res(null); } });
+  const types = [{description:"Quiz", accept:{"application/json":[".json"]}}];
+  const clone = o => JSON.parse(JSON.stringify(o));
+  const okQuiz = q => q && typeof q.id==="string" && /^[\w-]{1,40}$/.test(q.id) && typeof q.titre==="string" && Array.isArray(q.questions);
+  const okUniv = u => u && typeof u.id==="string" && /^[\w-]{1,40}$/.test(u.id) && typeof u.nom==="string";
+  async function init(){ if (!ok) return; try { handle = await kv("readonly", st => st.get("fichier")) || null;
+    if (handle) { granted = (await handle.queryPermission({mode:"readwrite"}))==="granted"; if (granted) await sync(); } } catch (e) { err = String(e?.message||e); } refresh(); }
+  async function use(h){ handle = h; await kv("readwrite", st => st.put(h, "fichier"));
+    granted = (await h.requestPermission({mode:"readwrite"}))==="granted"; if (granted) await sync(); refresh(); }
+  async function create(){ try { await use(await showSaveFilePicker({suggestedName:"quiz-formateurs.json", types})); } catch (e) { if (e?.name!=="AbortError") { err=String(e?.message||e); refresh(); } } }
+  async function openFile(){ try { const [h] = await showOpenFilePicker({types, multiple:false}); await use(h); } catch (e) { if (e?.name!=="AbortError") { err=String(e?.message||e); refresh(); } } }
+  async function reconnect(){ try { granted = (await handle.requestPermission({mode:"readwrite"}))==="granted"; if (granted) await sync(); } catch (e) { err=String(e?.message||e); } refresh(); }
+  async function forget(){ handle = null; granted = false; err = ""; await kv("readwrite", st => st.delete("fichier")); refresh(); }
+  function schedule(){ if (!handle || !granted) return; clearTimeout(timer); timer = setTimeout(sync, 700); }
+  function sync(){
+    if (!handle || !granted) return Promise.resolve();
+    if (busy) { again = true; return busy; }
+    busy = (async () => { try { await run(); err = ""; last = Date.now(); } catch (e) { err = String(e?.message||e); }
+      finally { busy = null; refresh(); if (again) { again = false; schedule(); } } })();
+    return busy;
+  }
+  async function run(){
+    await LIB.load();
+    const txt = await (await handle.getFile()).text(); let d = {};
+    if (txt.trim()) { try { d = JSON.parse(txt); } catch { throw new Error(t("shBadFile")); } if (d?.format!=="quiz-stagiaires-commun") throw new Error(t("shBadFile")); }
+    const fq = (Array.isArray(d.quiz)?d.quiz:[]).filter(okQuiz), fu = (Array.isArray(d.univers)?d.univers:[]).filter(okUniv);
+    const ts = LIB.tomb(), uts = UNIV.tomb;
+    for (const [k,v] of Object.entries(d.suppr||{})) ts[k] = Math.max(ts[k]||0, +v||0);
+    for (const [k,v] of Object.entries(d.usuppr||{})) uts[k] = Math.max(uts[k]||0, +v||0);
+    let changed = false;
+    // Quiz jamais modifiés sur ce PC (fournis d'office) déjà présents dans le fichier sous un autre identifiant : on garde ceux du fichier
+    const fileIds = new Set(fq.map(q=>q.id)), fileTitles = new Set(fq.map(q=>q.titre));
+    for (const q of [...LIB.list]) if (!fileIds.has(q.id) && (q.maj||0)<=1 && fileTitles.has(q.titre)) { await LIB.drop(q.id); changed = true; }
+    for (const f of fq) { const l = LIB.list.find(q=>q.id===f.id);
+      if (!l) { if (!((ts[f.id]||0) >= (f.maj||0))) { await LIB.put(clone(f)); changed = true; } }
+      else if ((f.maj||0) > (l.maj||0)) { for (const k of Object.keys(l)) delete l[k]; Object.assign(l, clone(f)); await LIB.put(l); changed = true; } }
+    for (const q of [...LIB.list]) if ((ts[q.id]||0) >= (q.maj||0)) { await LIB.drop(q.id); changed = true; }
+    LIB.setTomb(ts);
+    const ul = UNIV.list.map(u=>({...u}));
+    for (const f of fu) { const l = ul.find(u=>u.id===f.id); if (!l) { ul.push({...f}); changed = true; } else if ((f.maj||0) > (l.maj||0)) { Object.assign(l, f); changed = true; } }
+    let keep = ul.filter(u => !((uts[u.id]||0) >= (u.maj||0))); if (!keep.length) keep = ul;
+    if (JSON.stringify(keep)!==JSON.stringify(UNIV.list)) { UNIV.replace(keep); changed = true; }
+    UNIV.setTomb(uts);
+    await LIB.fixUniv(); LIB.sort();
+    const body = {univers:UNIV.list, quiz:LIB.list, suppr:ts, usuppr:uts};
+    if (JSON.stringify(body) !== JSON.stringify({univers:d.univers, quiz:d.quiz, suppr:d.suppr, usuppr:d.usuppr})) {
+      const w = await handle.createWritable(); await w.write(JSON.stringify({format:"quiz-stagiaires-commun", version:1, maj:Date.now(), ...body})); await w.close(); }
+    if (changed && isHost && !solo && S.phase==="lobby" && ["univers","library","params"].includes(H.view)) renderLib();
+  }
+  function bar(){
+    if (!ok) return "";
+    if (!handle) return `<p class="shbar off">💾 ${t("shLocal")}</p>`;
+    if (!granted) return `<p class="shbar warn2">💾 ${t("shNeed", esc(handle.name))} <button type="button" class="sm" data-sh="reconnect">${t("shReconnect")}</button></p>`;
+    return `<p class="shbar on">✓ ${t("shOn", esc(handle.name))}${last?` · ${t("shSynced", new Date(last).toLocaleTimeString(LOC(),{hour:"2-digit",minute:"2-digit"}))}`:""}${err?` <span class="err2">⚠ ${esc(err)}</span>`:""}</p>`;
+  }
+  function panel(){
+    if (!ok) return `<h3 style="margin-top:22px">💾 ${t("shTitle")}</h3><p class="muted">${t("shNoApi")}</p>`;
+    return `<h3 style="margin-top:22px">💾 ${t("shTitle")}</h3><p class="muted">${t("shHelp")}</p><div id="shbar">${bar()}</div>
+      <div class="row"><button type="button" data-sh="create">${t("shCreate")}</button><button type="button" class="alt" data-sh="open">${t("shOpen")}</button>${handle?`<button type="button" class="alt danger" data-sh="forget">${t("shForget")}</button>`:""}</div>`;
+  }
+  function refresh(){ document.querySelectorAll("#shbar").forEach(e => e.innerHTML = bar()); }
+  if (IS_HOST) {
+    document.addEventListener("click", e => { const b = e.target.closest?.("[data-sh]"); if (!b) return; const a = b.dataset.sh;
+      if (a==="create") create(); else if (a==="open") openFile(); else if (a==="reconnect") reconnect(); else if (a==="forget") forget().then(()=>H.view==="params"&&renderParams()); });
+    setInterval(() => { if (handle && granted && !busy && S.phase==="lobby" && ["univers","library","params"].includes(H.view)) sync(); }, 20000);
+  }
+  // À l'ouverture de la page : si le fichier commun n'est pas chargé, on demande de l'ouvrir
+  function ask(){
+    if (!ok || (handle && granted) || document.querySelector(".shask")) return;
+    const box = document.createElement("div"); box.className = "chooser shask";
+    box.innerHTML = `<div class="card"><h2 style="font-size:30px">💾 ${t("shAskTitle")}</h2><p class="muted">${handle ? t("shAskAgain", esc(handle.name)) : t("shAskHelp")}</p>
+      <div class="row" style="margin-top:14px">${handle ? `<button type="button" data-ask="reconnect">${t("shAllow", esc(handle.name))}</button><button type="button" class="alt" data-ask="open">${t("shOther")}</button>` : `<button type="button" data-ask="open">${t("shOpen")}</button><button type="button" class="alt" data-ask="create">${t("shCreate")}</button>`}</div>
+      <p style="margin:16px 0 0"><button type="button" class="alt sm" data-ask="skip">${t("shSkip")}</button></p></div>`;
+    document.body.append(box);
+    box.addEventListener("click", async e => { const a = e.target.closest("[data-ask]")?.dataset.ask; if (!a) return;
+      if (a==="reconnect") await reconnect(); else if (a==="open") await openFile(); else if (a==="create") await create();
+      if (a==="skip" || (handle && granted)) { box.remove(); if (handle && granted && isHost && S.phase==="lobby" && H.view) renderLib(); } });
+  }
+  return {init, sync, schedule, bar, panel, use, ask, get linked(){ return !!(handle && granted); }};
+})();
+LIB.onChange = () => SHARED.schedule();
+UNIV.onChange = () => SHARED.schedule();
 function alertMsg(t){ const m=$("#libmsg"); if(m){ m.textContent=t; m.hidden=false; } }
 
 /* Image : redimensionnée et compressée pour passer facilement par le réseau */
@@ -1079,9 +1193,9 @@ async function renderLib(){
   const U = UNIV.get(H.univ), all = list; list = list.filter(q=>q.univ===U.id);
   const univSel = q => UNIV.list.length>1 ? `<label class="usel"><span>${t("univOf")}</span><select data-move="${q.id}">${UNIV.list.map(u=>`<option value="${u.id}" ${u.id===q.univ?"selected":""}>${u.ico} ${esc(u.nom)}</option>`).join("")}</select></label>` : "";
   app.innerHTML = `<section class="card lib"><button class="alt sm" id="lback" type="button" style="margin-bottom:10px">${t("backUniv")}</button><div class="qhead"><h2 style="font-size:clamp(28px,4vw,40px)">${U.ico} ${esc(U.nom)}</h2><button id="lnew">${t("newQuiz")}</button></div>
-    <p class="muted">${t("libHelp")}</p>
+    <p class="muted">${t("libHelp")}</p><div id="shbar">${SHARED.bar()}</div>
     <p class="err" id="libmsg" hidden></p>${H.busy?`<div class="warn"><p style="margin:0 0 10px">${t("busy",SALLE)}</p><div class="row">${[1,2,3,4,5].filter(n=>n!==SALLE).map(n=>`<button type="button" class="sm" data-goroom="${n}">${t("openRoom",n)}</button>`).join("")}</div></div>`:""}<div class="row" style="margin:0 0 10px"><label for="libsalle" style="margin:0">${t("roomLbl")}</label><select id="libsalle">${[1,2,3,4,5].map(n=>`<option value="${n}" ${n===SALLE?"selected":""}>${t("room",n)}</option>`).join("")}</select></div><p class="waitp" id="libplayers">${libPlayersHTML()}</p>
-    ${(()=>{ const nOther=list.filter(q=>q.langue!==LANG).length; return nOther?`<p class="muted">${t("otherLang",nOther)}</p>`:""; })()}<div class="qlist">${list.filter(q=>q.langue===LANG).map(q=>`<div class="qitem ${q.id===H.quizId?"cur":""}"><div><b>${esc(q.titre)}</b><span class="muted">${t("qCount",q.questions.length,new Date(q.maj).toLocaleDateString(LOC()))}</span></div>
+    ${(()=>{ const nOther=list.filter(q=>q.langue!==LANG).length; return nOther?`<p class="muted">${t("otherLang",nOther)}</p>`:""; })()}<div class="qlist">${list.filter(q=>q.langue===LANG).map(q=>`<div class="qitem ${q.id===H.quizId?"cur":""}"><div><b>${esc(q.titre)}</b><span class="muted">${t("qCount",q.questions.length,(q.maj||0)>1?new Date(q.maj).toLocaleDateString(LOC()):"")}</span></div>
       <div class="row"><button data-act="play" data-id="${q.id}">${t("play")}</button><button class="alt" data-act="edit" data-id="${q.id}">${t("edit")}</button><button class="alt" data-act="dup" data-id="${q.id}">${t("dup")}</button><button class="alt danger" data-act="del" data-id="${q.id}">${t("del")}</button>${univSel(q)}</div></div>`).join("")||`<p class="muted">${t("univCount",0)}</p>`}</div>
     <div class="row" style="margin-top:18px"><button class="alt" id="lexp">${t("exportAll")}</button><label class="alt btnlike" for="limp">${t("importF")}</label><input type="file" id="limp" accept=".json,application/json" hidden></div></section>`;
   const goRoom = n => { const q=new URLSearchParams(location.search); q.set("salle",n); location.search=q.toString(); };
@@ -1105,7 +1219,7 @@ async function renderLib(){
     const f = e.target.files[0]; if (!f) return;
     try { const d = JSON.parse(await f.text()); const arr = Array.isArray(d?.quiz) ? d.quiz : [];
       let n = 0;
-      if (Array.isArray(d.univers)) for (const u of d.univers) if (u && typeof u.id==="string" && /^[\w-]{1,40}$/.test(u.id) && typeof u.nom==="string" && !UNIV.get(u.id)) { UNIV.list.push({id:u.id, nom:u.nom.slice(0,60), ico:UNIV.ICONS.includes(u.ico)?u.ico:"📦"}); UNIV.save(); }
+      if (Array.isArray(d.univers)) for (const u of d.univers) if (u && typeof u.id==="string" && /^[\w-]{1,40}$/.test(u.id) && typeof u.nom==="string" && !UNIV.get(u.id)) { UNIV.list.push({id:u.id, nom:u.nom.slice(0,60), ico:UNIV.ICONS.includes(u.ico)?u.ico:"📦", maj:Date.now()}); UNIV.save(); UNIV.onChange?.(); }
       for (const q of arr) { if (!q || typeof q.titre!=="string" || !Array.isArray(q.questions)) continue;
         const clean = {id: typeof q.id==="string"&&/^[\w-]{1,40}$/.test(q.id) ? q.id : LIB.uid(), titre:q.titre.slice(0,80), ...(q.langue in I18N?{langue:q.langue}:{}), questions:q.questions.filter(x=>x&&typeof x.q==="string"&&Array.isArray(x.r)).slice(0,60).map(x=>({q:x.q.slice(0,300), r:x.r.slice(0,4).map(s=>String(s??"").slice(0,150)).concat(["","","",""]).slice(0,4), ok:Array.isArray(x.ok)?x.ok.filter(n=>Number.isInteger(n)&&n>=0&&n<4):(Number.isInteger(x.ok)&&x.ok>=0&&x.ok<4?x.ok:0), ...(["texte","cases"].includes(x.type)?{type:x.type}:{}), img:typeof x.img==="string"&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(x.img)?x.img:null}))};
         clean.univ = UNIV.get(q.univ) ? q.univ : U.id;
@@ -1118,7 +1232,7 @@ async function renderLib(){
 function renderUnivers(){
   const list = LIB.list;
   app.innerHTML = `<section class="card lib"><div class="qhead"><h2 style="font-size:clamp(28px,4vw,40px)">${t("univTitle")}</h2></div>
-    <p class="muted">${t("univHelp")}</p><p class="err" id="libmsg" hidden></p>
+    <p class="muted">${t("univHelp")}</p><div id="shbar">${SHARED.bar()}</div><p class="err" id="libmsg" hidden></p>
     <div class="ugrid">${UNIV.list.map(u=>`<button type="button" class="ucard" data-univ="${u.id}"><span class="uico">${u.ico}</span><b>${esc(u.nom)}</b><span class="muted">${t("univCount",list.filter(q=>q.univ===u.id).length)}</span></button>`).join("")}</div></section>`;
   app.querySelectorAll("[data-univ]").forEach(b=>b.addEventListener("click",()=>{ H.univ=b.dataset.univ; H.view="library"; renderLib(); }));
 }
@@ -1133,11 +1247,11 @@ function renderParams(){
         ${UNIV.list.length>1?`<div class="row" style="margin-bottom:10px"><span>${t("moveThenDel")}</span><select id="udest">${UNIV.list.filter(x=>x.id!==u.id).map(x=>`<option value="${x.id}">${x.ico} ${esc(x.nom)}</option>`).join("")}</select><button class="sm" id="umovedel" type="button">${t("moveDelBtn")}</button></div>`:""}
         <div class="row"><button class="sm alt danger" id="udelall" type="button">${t("delAll",qs.length)}</button><button class="sm alt" id="ucancel" type="button">${t("cancel")}</button></div>`
         : `<p style="margin:0 0 10px">${t("delEmpty",esc(u.nom))}</p><div class="row"><button class="sm alt danger" id="udelall" type="button">${t("yesDel")}</button><button class="sm alt" id="ucancel" type="button">${t("cancel")}</button></div>`}</div>` : ""}</div>`; }).join("")}</div>
-    <h3 style="margin-top:22px">${t("newUniv")}</h3><form id="unew" class="row">${icoSel("new","📦")}<input id="unewname" maxlength="60" placeholder="${t("univName")}" required style="flex:1;min-width:200px"><button type="submit">${t("create")}</button></form></section>`;
+    <h3 style="margin-top:22px">${t("newUniv")}</h3><form id="unew" class="row">${icoSel("new","📦")}<input id="unewname" maxlength="60" placeholder="${t("univName")}" required style="flex:1;min-width:200px"><button type="submit">${t("create")}</button></form>${SHARED.panel()}</section>`;
   const msg = m => { const e=$("#libmsg"); e.textContent=m; e.hidden=false; };
   $("#pback").addEventListener("click",()=>{ H.delUniv=null; H.view = UNIV.get(H.univ) ? "library" : "univers"; renderLib(); });
-  app.querySelectorAll("[data-uname]").forEach(inp=>inp.addEventListener("change",()=>{ const u=UNIV.get(inp.dataset.uname), v=inp.value.trim(); if (!u) return; if (!v) { inp.value=u.nom; return; } if (UNIV.list.some(x=>x!==u && x.nom.toLowerCase()===v.toLowerCase())) { inp.value=u.nom; return msg(t("nameTaken")); } u.nom=v; UNIV.save(); }));
-  app.querySelectorAll("[data-uico]").forEach(sl=>sl.addEventListener("change",()=>{ const u=UNIV.get(sl.dataset.uico); if (u) { u.ico=sl.value; UNIV.save(); } }));
+  app.querySelectorAll("[data-uname]").forEach(inp=>inp.addEventListener("change",()=>{ const u=UNIV.get(inp.dataset.uname), v=inp.value.trim(); if (!u) return; if (!v) { inp.value=u.nom; return; } if (UNIV.list.some(x=>x!==u && x.nom.toLowerCase()===v.toLowerCase())) { inp.value=u.nom; return msg(t("nameTaken")); } u.nom=v; UNIV.touch(u); }));
+  app.querySelectorAll("[data-uico]").forEach(sl=>sl.addEventListener("change",()=>{ const u=UNIV.get(sl.dataset.uico); if (u) { u.ico=sl.value; UNIV.touch(u); } }));
   app.querySelectorAll("[data-udel]").forEach(b=>b.addEventListener("click",()=>{ if (UNIV.list.length<2) return msg(t("lastUniv")); H.delUniv=b.dataset.udel; renderParams(); }));
   $("#ucancel")?.addEventListener("click",()=>{ H.delUniv=null; renderParams(); });
   const finish = id => { UNIV.remove(id); if (H.univ===id) H.univ=null; H.delUniv=null; renderParams(); };
@@ -1274,7 +1388,7 @@ setInterval(()=>{
 },250);
 
 document.addEventListener("input", e => { if (e.target.id==="txtv") { const el=e.target, p=el.selectionStart; el.value=el.value.toUpperCase(); try{el.setSelectionRange(p,p)}catch{} } });
-if (!IS_HOST) $("#snd").classList.add("hidden");
+if (!IS_HOST) { $("#snd").classList.add("hidden"); document.addEventListener("pointerdown", () => M.enable(), {once:true}); }
 $("#snd").addEventListener("click",()=>{ M.toggle(); sndLabel(); syncMusic(); });
 function stopGame(){ H.scores={}; H.answers={}; H.good={}; H.lastRes={}; H.up={}; solo=null; S.phase="lobby"; S.qi=-1; S.correct=null; H.view = UNIV.get(H.univ) ? "library" : "univers"; broadcast(); render(); }
 if (IS_HOST) { const lg=$(".brand img"); if (lg) { lg.style.cursor="pointer"; lg.tabIndex=0; lg.setAttribute("role","button");
@@ -1397,7 +1511,7 @@ function makeRoom(host){
 (async () => {
   const conn = $("#conn");
   isHost = IS_HOST;
-  if (isHost) H.view = "univers";
+  if (isHost) { H.view = "univers"; LIB.load().then(()=>SHARED.init()).then(()=>SHARED.ask()); }
   render();
   try { room = await makeRoom(isHost); } catch { room = null; }
   if (!room) { conn.textContent = t("offline"); render(); return; }
