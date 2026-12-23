@@ -576,18 +576,29 @@ function dancerHTML(av, mode, medal, peer){
 const stageHTML = (inner, wide) => `<div class="stagebox${wide?" wide":""}"><div class="disco" aria-hidden="true"></div><div class="beams" aria-hidden="true"></div><span class="note n1" aria-hidden="true">♪</span><span class="note n2" aria-hidden="true">♫</span><span class="note n3" aria-hidden="true">♪</span><div class="floor" aria-hidden="true"></div><div class="stagein">${inner}</div></div>`;
 // Réaction au clic : saut périlleux, victoire ou toupie, avec étoiles et bulle
 const MOVES=["rx-hop","rx-win","rx-spin"];
-function cheer(svg, mi, wi){
+// Voix de bonne humeur (synthèse vocale du navigateur) : aiguë, rapide, une hauteur différente par joueur
+function sayCheer(text, key, force){
+  const ss = window.speechSynthesis; if (!ss || !text || !(force || M.on)) return;
+  try {
+    const u = new SpeechSynthesisUtterance(text.replace(/\s*[!?]+\s*$/,"!")), lg = {fr:"fr-FR", en:"en-GB", de:"de-DE"}[LANG] || "fr-FR";
+    const vs = ss.getVoices().filter(v => v.lang?.toLowerCase().startsWith(LANG)); if (vs.length) u.voice = vs.find(v=>/google|natural|online/i.test(v.name)) || vs[0];
+    let h = 0; for (const c of String(key||Math.random())) h = (h*31 + c.charCodeAt(0)) >>> 0;
+    u.lang = lg; u.pitch = 1.45 + (h % 6) * 0.1; u.rate = 1.15 + (h % 3) * 0.05; u.volume = 1;
+    if (ss.speaking) ss.cancel(); ss.speak(u);
+  } catch {}
+}
+function cheer(svg, mi, wi, force){
   if (!svg || svg.classList.contains("rx")) return null;
   if (!Number.isInteger(mi) || mi<0 || mi>2) mi = svg._n = ((svg._n ?? Math.floor(Math.random()*3)) + 1) % 3;
   const words=t("cheers"); if (!Number.isInteger(wi) || wi<0 || wi>=words.length) wi = Math.floor(Math.random()*words.length);
   const m=MOVES[mi], tx=svg.querySelector(".bub text"); if (tx) tx.textContent = words[wi];
-  svg.classList.add("rx", m); M.boing?.(m==="rx-win");
+  svg.classList.add("rx", m); M.boing?.(m==="rx-win"); sayCheer(words[wi], svg.dataset.peer || svg.closest("[data-peer]")?.dataset.peer || (isHost ? null : myPeer), force);
   setTimeout(()=>svg.classList.remove("rx", m), 1400);
   return {m:mi, w:wi};
 }
 // Le stagiaire qui clique sur son propre personnage l'envoie à l'écran du formateur, qui rejoue l'acrobatie en direct
 let cheerN = 0;
-function myCheer(svg){ const r = cheer(svg); if (r && !isHost && room && myName && (!svg.dataset.peer || svg.dataset.peer===myPeer)) room.presence({cheer:{n:++cheerN, m:r.m, w:r.w}}); }
+function myCheer(svg){ const r = cheer(svg, undefined, undefined, true); if (r && !isHost && room && myName && (!svg.dataset.peer || svg.dataset.peer===myPeer)) room.presence({cheer:{n:++cheerN, m:r.m, w:r.w}}); }
 function hostCheers(){
   H.cheerSeen ||= {};
   for (const p of (room?.peers()??[])) { const c=p.presence?.cheer; if (!c || !Number.isInteger(c.n) || H.cheerSeen[p.peer]===c.n) continue;
